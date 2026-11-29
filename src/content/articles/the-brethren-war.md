@@ -40,3 +40,11 @@ The Elysian entry into the war was expected by Hollosendian military command; ho
 The Hollosendians would eventually break the state of pause on the front at the [[battle-of-annesburg]], utilizing Chlorine gas to shock and break through the Elysian defensive positions around the city. The move was heavily criticized abroad and domestically, with some Hollosendian officials seeing the use of chemical weapons as dishonorable, while others saw their use as necessary to end the war. The USE, to avoid being overrun or flanked in the chaos, moved to new defensive positions behind the newly repurposed River Wall defensive network, digging in once more for further Hollosendian attacks. By this point, both sides were veritably exhausted from the war, quickly entering into peace talks, eventually resulting in the signing of the [[remington-wesley-treaty|Remington-Wesley Treaty]], named after the Foreign Ministers of both nations, resulting in the direct exit of both Hollosend and the USE from the Great War. Both sides would, however, continue providing material support for their continental allies.
 
 The war's inconclusive outcome was widely unpopular, with political actors utilizing it as material for their campaigning efforts. Particularly in Elysia, where former Army captain and business owner Vincent Stone would utilize a populist platform rooted in discontent with the war to take power, his actions eventually ignited the [[elysian-civil-war]] within the USE.
+
+## Etymology
+
+The name "Brethren War" was first used by then-President Marilyn F. Rushvelt of the U.S.E., describing the conflict as a clash of two brotherly peoples brought upon by unfortunate circumstances. Attitudes such as this had been echoed multiple times in the past, due to the common origin of the Elysian and Hollosendian states in the aftermath of the [[elysian-revolutionary-war]].
+
+While the name has been almost unanimously adopted by both sides of the conflict after the fact, the conflict has gone by multiple other names by multiple other sources, including the Elysian Civil War, the Elysian Front, and the First Elysian-Hollosendian War.
+
+## Background

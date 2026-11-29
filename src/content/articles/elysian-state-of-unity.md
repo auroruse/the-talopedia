@@ -9,7 +9,7 @@ infobox:
   - { label: "Capital", value: "Nexus" }
   - { label: "Largest City", value: "[[axiom]] (Formerly Metro Regima)" }
   - { section: "Administration" }
-  - { label: "Government", value: "Totalitarian [[gestaltist]] dictatorship" }
+  - { label: "Government", value: "Totalitarian [[gestaltism|Gestaltist]] dictatorship" }
   - { label: "Supreme Protector", sub: true, value: "[[arianne-malloran]]" }
   - label: "Ministers of Note"
     sub: true
@@ -25,9 +25,10 @@ infobox:
   - { label: "Density", sub: true, value: "48,8 / km²" }
   - label: "Ethnic Groups"
     value:
-      - "86.9% Elysian"
-      - "5.13% Native populace (Lamanick, Frishan, Thram, Quinar)"
-      - "8.24% Other (Testu, Acadian, Calverian)"
+      - "53.05% Elysian"
+      - "33,95% Calverian"
+      - "7% Native populace (Lamanick, Frishan, Thram, Quinar)"
+      - "6% Other (Testu, Acadian, Calverian)"
   - label: "Religion"
     value:
       - "50.3% Nazarism (Ameiastic)"
@@ -50,7 +51,7 @@ infobox:
   - { label: "Alpha-3 Code", value: "ESU" }
 ---
 
-**The Elysian State of Unity** (abbreviated as the **E.S.U**), commonly known as the **Unity State**, is a country in Northeastern [[elysia]]. It is bordered on the North by Acadia and the Thule Governorate, Hollosend to the West and South, and the Sahara Sea to the East. The Unity State covers over 3 million square kilometers and has an estimated population of over 151 million people, making it the second most populous single nation in Elysia after Hollosend. The Unity State is a one-party state ruled by [[arianne-malloran]], acting as the flagship [[gestaltist]] state in the world. Its capital city is Nexus.
+**The Elysian State of Unity** (abbreviated as the **E.S.U**), commonly known as the **Unity State**, is a country in Northeastern [[elysia]]. It is bordered on the North by Acadia and the Thule Governorate, Hollosend to the West and South, and the Sahara Sea to the East. The Unity State covers over 3 million square kilometers and has an estimated population of over 151 million people, making it the second most populous single nation in Elysia after Hollosend. The Unity State is a one-party state ruled by [[arianne-malloran]], acting as the flagship [[gestaltism|Gestaltist]] state in the world. Its capital city is Nexus.
 
 The earliest signs of human settlementation in North-Eastern Elysia date back to around 4200 BCE with the arrival and settlement of hunter-gatherer tribes in the region, which would later go on to form the native tribes of the area, most prominently the Thram. Remaining isolated and without much advancement, the earliest signs of agricultural practices in the region date only to around 200 BCE, only a few centuries before Rumaic settlement and colonization of the region. With the collapse of the Rumaic Empire, and the waning authority of the Triumvirate, any remnants of former Rumaic authority in the region collapsed with the arrival of Evrian refugees escaping the Black Death’s subsequent chaos to Elysia. The chaos was exploited by multiple Evrian powers to establish colonies and authority in the region, most notably for Northeastern Elysia being [[elvester]], who founded the Commonwealth of Elysia in 1582. However, over the years, ideas of self-governance and Enlightenment era ideas began taking root in the Commonwealth, eventually culminating in a total revolt against their Elvesterian overlords in the Elysian Revolutionary War. Following their independence from Elvester, the newly founded United States of Elysia saw an incredible era of economic growth, eventually becoming one of the foremost nations spearheading the industrial revolution. And while not yet a great power by 1900, the USE still maintained great power and influence over Northern Elysia and the world stage at large.
 
@@ -106,7 +107,7 @@ In 1918, Vincent Stone, a former business magnate and Captain in the Army, was v
 
 This eventually culminated in 1919, with the “Capitol of Truth” speech, where he claimed that the socialist members of congress were plotting with Evrian governments to further destabilize the Republic, enacting emergency powers for himself, and ordering the arrest of hundreds of socialist politicians. This point is often seen as the beginning of the Years of Oppression. The arrests slowly began ramping up from hardliner socialists to social democrats, to native minorities, to sexual minorities and eventually even plain liberals. He accrued a position of de-facto dictatorship, which he used to rule over Elysia with an iron fist. Most of the arrested were transported to the nation’s varying prison complexes, or hastily constructed labor camps, the conditions of which were often harsh and the work grueling.
 
-### [[the-elysian-civil-war-1920-1922|The Elysian Civil War (1920-1922)]]
+### [[elysian-civil-war|The Elysian Civil War (1920-1922)]]
 
 The official beginning of the civil war is often disputed, with the official formation of the Revolutionary Guard being seen by some as the start, while others see the first prison camp uprisings as the start. Whatever the position, the prison populations of the government’s prison camps began multiple uprisings in the countryside, using the arms and bases of support in the Northern countryside to begin a popular uprising against the government. While branded as a socialist uprising by the government, the newly founded Revolutionary Guard was generally composed of everyone from the political spectrum against the Stone administration, wishing to see him removed from his position as president. Besides the 26 labor camps, the Guard began disarming Army garrisons in the nearby cities of Moose Pen and Starfell, gaining a considerable amount of arms for use. In some cases, entire battalions straight up joined the cause of the Revolutionary Guard, either generally disloyal to the government or horrified by the inhumane treatment of the prisoners in the camps.
 
@@ -126,7 +127,7 @@ At the forefront of this power struggle emerged Archer Maine, former Captain in 
 
 On the 25th of July 1922, along with approval from the newly created Gestaltist parliament, Archer Maine was voted in nearly unanimously as the Supreme Protector of the Elysian State of Unity, a dictatorial position with powers to surpass the legislative decisions of parliament’s upper and lower executive organs. Maine immediately began instituting policies to rebuild the ravaged nation back to its former glory, instituting a period of near total political isolation from the rest of the world, with Elysian political relations being reopened for the first time in 1925. He began improving the state’s welfare, healthcare, educational and infrastructural conditions, reforming the dollar into the chit, and migrating people from the hard to supply areas of the countryside into the cities, with newly available jobs in industrial, educational, and construction sectors, as well as cheap housing and easily available services. This began a fundamental demographic shift in Elysia, where all aspects of life began steadily centering around the cities, with even agriculture being shifted to large greenhouses and large farms just outside city limits.
 
-<figure><img src="/assets/old-media/media/elysian-state-of-unity-2.jpg" alt="A student of electrical engineering studying at the Axiom Institute of Technology."><figcaption>A student of electrical engineering studying at the Axiom Institute of Technology.</figcaption></figure>
+<figure class="float float-right" style="width:320px"><img src="/assets/old-media/media/elysian-state-of-unity-2.jpg" alt="A student of electrical engineering studying at the Axiom Institute of Technology."><figcaption>A student of electrical engineering studying at the Axiom Institute of Technology.</figcaption></figure>
 
 In 1927, the Unity State would pursue the establishment of a permanent base on the continent of [[hyperborea]]. The events related to this venture would result in a brief period of tension with the Miyamoto Shogunate over an Elysian reconnaissance squad’s intrusion into Nichirian base territory in Hyperborea. The negotiations regarding which would prove to be the beginning of a conflict known only as the [[majesty]] Crisis, wherein a branch of the Elysian Office of Naval Intelligence would split off into its own separate entity. The conflict would prove to be a nightmare for the Unity State, now forced to chase a mostly formless enemy across the globe, leading them to send military expeditions into [[shivon]] and finally [[rudania]], after which the organization would scatter and disband.
 
@@ -134,7 +135,7 @@ The Unity State would see the first successes of its ideals through their invita
 
 ## Military
 
-The [[grand-army-of-the-unity-state]] composes the total strength of the armed forces of the E.S.U, and is administered by the Ministry of Defense in Nexus. The Grand Army is made up of 4 service branches, being the Army, Ranger Corps, Navy, and Air Force, with the Coast Guard being under the administration of the Ministry of the Interior during peacetime, however can be transferred under the Department of the Navy during wartime. The Supreme Protector acts as Commander-in-Chief during peacetime, however can appoint a different individual to occupy the role during wartime.
+The [[grand-army-of-unity|Grand Army of the Unity State]] composes the total strength of the armed forces of the E.S.U, and is administered by the Ministry of Defense in Nexus. The Grand Army is made up of 4 service branches, being the Army, Ranger Corps, Navy, and Air Force, with the Coast Guard being under the administration of the Ministry of the Interior during peacetime, however can be transferred under the Department of the Navy during wartime. The Supreme Protector acts as Commander-in-Chief during peacetime, however can appoint a different individual to occupy the role during wartime.
 
 The total strength of the Grand Army is ~4 million personnel in active duty, with 1.3 million in the Army, 500 thousand in the Ranger Corps, 1 million in the Navy, 300 thousand in the Coast Guard and 900 thousand in the Air Force, with an additional 3 million trained in the reserve.
 
