@@ -11,8 +11,8 @@ infobox:
   - { label: "Founded", value: "Late 19th Century (1874-1892), Third Republic of Carestur" }
   - { label: "Founder", value: "Armand Castelnaud (1824-1898)" }
   - { label: "Key Figures", value: "Armand Castelnaud, Henri-Laurent de Montcalm, Jean-Baptiste Cazals" }
-  - { label: "Influenced by", value: "Roman Republican constitutionalism, Saint-Simonianism, Auguste Comte's positivism, Bonapartism" }
-  - { label: "Associated Parties", value: "*Federacion Republicana e Patrimonala* (FDT), *Alianca Democratica e Tecnocratica* (ADT)" }
+  - { label: "Influenced by", value: "Rumaic Republican constitutionalism, Saint-Simonianism, Auguste Comte's positivism, Bonapartism" }
+  - { label: "Associated Parties", value: "*Federacion Republicana e Patrimonala* (FDT), *Alian*ç*a Democratica e Tecnocratica* (ADT)" }
 ---
 
 ## Castelnaudisme
