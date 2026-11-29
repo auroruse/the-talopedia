@@ -19,6 +19,9 @@ groups:
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
       - label: "Elections in Carestur"
+      - label: "Ideology"
+        items:
+          - "castelnaudisme"
   - label: "Geography"
     rows:
       - label: "Administrative divisions of Carestur"
