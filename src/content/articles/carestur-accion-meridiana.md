@@ -57,7 +57,7 @@ Confronted with strict public-order statutes enforced by the new regime, which t
 
 <figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/eEP75oI.jpeg" alt="***Maurici Valette Speaking at the Tribune***"><figcaption>***Maurici Valette Speaking at the Tribune***</figcaption></figure>
 
-**Integral Nationalism and Executive Authoritarianism:** Accion Meridiana rejects liberal parliamentarism and political pluralism, advocating a centralized, authoritarian state ordered around traditional hierarchy, military strength, and cultural unity. Its doctrinal publications routinely attack both the ***Partit Socialista de Doas Ribas*** **(PSDR)** and the moderate republicanism of the **FRP** and **ADT**.
+**Integral Nationalism and Executive Authoritarianism:** Accion Meridiana rejects liberal parliamentarism and political pluralism, advocating a centralized, authoritarian state ordered around traditional hierarchy, military strength, and cultural unity. Its doctrinal publications routinely attack both the ***Partit Socialista Obrièr Caresturian*** **(PSOC)** and the moderate republicanism of the **FRP** and **ADT**.
 
 **Economic Corporatism:** Opposing both Marxist class struggle and laissez-faire financial capitalism, AM promotes a corporatist economic model in which employers and workers are organized into state-supervised vertical syndicates, alongside high protective tariffs for Caresturian agriculture and heavy industry.
 
