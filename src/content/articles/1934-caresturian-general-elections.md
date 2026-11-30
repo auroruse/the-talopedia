@@ -41,13 +41,13 @@ Consequently, the centre-ground [[partit-radical-constructor|Partit Radical-Cons
 
 <table class="sortable">
 <tr><th>Party</th><th>Ideology</th><th>Leader</th><th>Vote %</th><th>Seats</th><th>Change</th></tr>
-<tr><td>**ADT**</td><td>**Neo-Castelnaudism**</td><td>**Marcelin Rouanet (Post-Elections)**</td><td>**28.0%**</td><td>**162**</td><td>**New**</td></tr>
-<tr><td>**PRC**</td><td>**Civic radicalism**</td><td>**Edouard Delmas**</td><td>**19.0%**</td><td>**110**</td><td>**New**</td></tr>
-<tr><td>**FRP**</td><td>**Orthodox Castelnaudism**</td><td>**Guilhem-Marie de Roquevert (Post-Elections)**</td><td>**17.0%**</td><td>**98**</td><td>**New**</td></tr>
-<tr><td>**PSOC**</td><td>**Democratic Socialism**</td><td>**Camille Sebatier**</td><td>**13.0%**</td><td>**75**</td><td>**New**</td></tr>
-<tr><td>**UASD**</td><td>**Social Democracy**</td><td>**Raimon Alibert**</td><td>**11.0%**</td><td>**63**</td><td>**New**</td></tr>
-<tr><td>**PCSC**</td><td>**Communism**</td><td>**Peire Vidal**</td><td>**7.0%**</td><td>**40**</td><td>**New**</td></tr>
-<tr><td>**AM**</td><td>**Integral Nationalism**</td><td>**Maurici Valette**</td><td>**5.0%**</td><td>**29**</td><td>**New**</td></tr>
+<tr><td>**ADT**</td><td>**Neo-Castelnaudism**</td><td>**Marcelin Rouanet (Post-Elections)**</td><td>**28.0%**</td><td>**97**</td><td>**New**</td></tr>
+<tr><td>**PRC**</td><td>**Civic radicalism**</td><td>**Edouard Delmas**</td><td>**19.0%**</td><td>**66**</td><td>**New**</td></tr>
+<tr><td>**FRP**</td><td>**Orthodox Castelnaudism**</td><td>**Guilhem-Marie de Roquevert (Post-Elections)**</td><td>**17.0%**</td><td>**59**</td><td>**New**</td></tr>
+<tr><td>**PSOC**</td><td>**Democratic Socialism**</td><td>**Camille Sebatier**</td><td>**12.9%**</td><td>**45**</td><td>**New**</td></tr>
+<tr><td>**UASD**</td><td>**Social Democracy**</td><td>**Raimon Alibert**</td><td>**10.9%**</td><td>**38**</td><td>**New**</td></tr>
+<tr><td>**PCSC**</td><td>**Communism**</td><td>**Peire Vidal**</td><td>**7.3%**</td><td>**26**</td><td>**New**</td></tr>
+<tr><td>**AM**</td><td>**Integral Nationalism**</td><td>**Maurici Valette**</td><td>**4.9%**</td><td>**17**</td><td>**New**</td></tr>
 </table>
 
 ### Government Formation
