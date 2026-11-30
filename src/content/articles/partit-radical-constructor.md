@@ -27,7 +27,7 @@ infobox:
 
 ## Partit Radical-Constructor
 
-The ***Partit Radical-Constructor*** (**PRC**) is the leading centre party in the Republic of Carestur. Founded in 1899 by liberal lawyers, town modernisers and anti-clerical republicans, it remains an impartial party and thus operates as an autonomous intermediary between the ruling Castelnaudist bloc (**ADT-FRP**) and the opposition, which is both left-wing and far-right authoritarians.
+The ***Partit Radical-Constructor*** (**PRC**) is the leading centre party in the Republic of Carestur. Founded in 1901 by liberal lawyers, town modernisers and anti-clerical republicans, it remains an impartial party and thus operates as an autonomous intermediary between the ruling Castelnaudist bloc (**ADT-FRP**) and the opposition, which is both left-wing and far-right authoritarians.
 
 Under the guidance of experienced politician and ex-town mayor **Edouard Delmas**, the PRC is the second largest party in the Lower House with 110 members. It is also well represented in the Upper House with 66 members. Its influence is further strengthened by its extensive connections with mayors and departmental councillors.
 
