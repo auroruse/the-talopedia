@@ -57,5 +57,6 @@ As Leader of *Accion Meridiana* and chairman of its parliamentary caucus, Valett
 Valette's political doctrine blends integral Caresturian nationalism, traditionalist social hierarchy, and state corporatism:
 
 - **Anti-Parliamentarism:** Valette argues that multi-party legislatures inherently fracture national unity and favor sectional interests over state authority, advocating instead for a strong, non-partisan executive supported by consultative professional estates.
-- **Corporatist Economics:** Rejecting both the democratic socialism of the ***Partit Socialista de Doas Ribas*** **(PSDR) and the orthodox financial liberalism of the** **FRP**, he favors compulsory, state-arbitrated syndicates uniting employers and workers alongside strict tariff protection for domestic agriculture and industry.
+- **Corporatist Economics:** Rejecting both the democratic socialism of the 
+***Partit Socialista Obrièr Caresturian*** **(PSOC) and the orthodox financial liberalism of the** **FRP**, he favors compulsory, state-arbitrated syndicates uniting employers and workers alongside strict tariff protection for domestic agriculture and industry.
 - **Colonial Integration:** Valette opposes administrative devolution in overseas territories, maintaining that **Numidia** must remain an indivisible department governed directly from Tolosa under metropolitan legal supremacy.

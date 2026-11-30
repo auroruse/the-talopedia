@@ -12,7 +12,7 @@ infobox:
   - { label: "Founder", value: "Armand Castelnaud (1824-1898)" }
   - { label: "Key Figures", value: "Armand Castelnaud, Henri-Laurent de Montcalm, Jean-Baptiste Cazals" }
   - { label: "Influenced by", value: "Roman Republican constitutionalism, Saint-Simonianism, Auguste Comte's positivism, Bonapartism" }
-  - { label: "Associated Parties", value: "*Federacion Republicana e Patrimonala* (FDT), *Alianca Democratica e Tecnocratica* (ADT)" }
+  - { label: "Associated Parties", value: "*Federacion Republicana e Patrimoniala* (FRP), *Alianca Democratica e Tecnocratica* (ADT)" }
 ---
 
 ## Castelnaudisme
@@ -21,10 +21,7 @@ infobox:
 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/016S8kw/armand-castelnaud-nobg.png" alt="Armand Castelnaud (1824-1898)"><figcaption>Armand Castelnaud (1824-1898)</figcaption></figure>
 
-This ideology was first articulated as a cure to the parliamentary instability and partisan patronage that had characterized the first decades of the Third Republic of Carestur. However, it underwent a major ideological revival in the 1920s, and became the basis of the *Federacion Democratica e Tecnocratica* (FDT), and 
-*Aliança Democratica e Tecnocratica*
-
- (ADT)
+This ideology was first articulated as a cure to the parliamentary instability and partisan patronage that had characterized the first decades of the Third Republic of Carestur. However, it underwent a major ideological revival in the 1920s, and became the basis of the *Federacion Republicana e Patrimoniala* **(FRP)**, and  *Aliança Democratica e Tecnocratica (ADT)*
 
 ### Historical Origins
 
@@ -59,13 +56,13 @@ By separating technical and legal governance from electoral politics, Castelnaud
 
 ### Branches in 1930s Caresturian Politics
 
-<figure class="float float-right" style="width:170px"><img src="https://i.ibb.co/wFV8hBqy/de-moncalm.png" alt="de moncalm" alt="Henri-Laurent de Montcalm, 1935"><figcaption>Henri-Laurent de Montcalm, 1935</figcaption></figure>
+<figure class="float float-right" style="width:170px"><img src="https://i.ibb.co/wFV8hBqy/de-moncalm.png" alt="Henri-Laurent de Montcalm, 1935"><figcaption>Henri-Laurent de Montcalm, 1935</figcaption></figure>
 
 By 1936, Castelnaud's legacy is divided between two major constitutional movements representing different interpretations of his balance between moral authority, democracy, and technocracy:
 
 #### Othordox Castelnaudism
 
-Orthodox Castelnaudists are traditionalist in their interpretation of the nineteenth century Castelnaudian constitution. They promote the importance of institutions, public service and social stability and uphold auctoritas as the key element for the president. Until recently the orthodox movement was most associated with the *Federacion Republicana Patrimonala* (FRP). It had its star performer in **Henri-Laurent de Montcalm**, who is now President of the Republic. As an orthodox president, he displays the key orthodox trait of being an impartial moral authority above the divided parliament.
+Orthodox Castelnaudists are traditionalist in their interpretation of the nineteenth century Castelnaudian constitution. They promote the importance of institutions, public service and social stability and uphold auctoritas as the key element for the president. Until recently the orthodox movement was most associated with the *Federacion Republicana Patrimoniala* (FRP). It had its star performer in **Henri-Laurent de Montcalm**, who is now President of the Republic. As an orthodox president, he displays the key orthodox trait of being an impartial moral authority above the divided parliament.
 
 <figure class="float float-right" style="width:170px"><img src="https://i.ibb.co/ZzCFLkQH/cazals.png" alt="Jean-Baptiste Cazals, 1935"><figcaption>Jean-Baptiste Cazals, 1935</figcaption></figure>
 
