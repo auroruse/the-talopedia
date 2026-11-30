@@ -5,7 +5,7 @@ type: organization
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.imgur.com/jkYxe3a.png", caption: "Official Emblem of *Accion Meridiana*" }
+  - { image: "https://i.ibb.co/1GNVgTgw/AM-nobg.png", caption: "Official Emblem of Accion Meridiana" }
   - { label: "Leader", value: "[[maurici-valette]]" }
   - label: "Founded"
     value:
