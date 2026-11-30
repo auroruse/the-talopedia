@@ -43,6 +43,8 @@ The combination of ‘Radical’ and ‘Constructor’ emphasised the innovatory
 
 Following the 1934 constitution which both created the modern republic and for the first time put into practice Armand Castelnaud's constitutional doctrine, Caresturian political parties were compelled to re-orientate. Rather than supporting either the new Castelnaudist-led government or the opposition, ***Edouard Delmas*** (who became PRC president in 1931) led the party from a firm position of non-partisanism.
 
+<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/mr4K76BD/delmas.png" alt="Edouard Delmas, 1931"><figcaption>Edouard Delmas, 1931</figcaption></figure>
+
 Whilst recognising that the 1 June 1934 constitution was an essential step towards social cohesion, the PRC sought to act as an autonomous, positive, mediating force within the new political structure. It analysed the government's laws solely in terms of their social and local impact.
 
 ### Ideology and Platform
