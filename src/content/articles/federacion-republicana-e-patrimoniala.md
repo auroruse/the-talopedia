@@ -20,7 +20,7 @@ infobox:
       - "Anti-Socialism"
   - { label: "Political Position", value: "Right-wing" }
   - { label: "Colors", value: "Navy Blue, Crimson" }
-  - { label: "Coalition", value: "Aliança Democratica e Tecnocratica (ADT)" }
+  - { label: "Coalition", value: "[[alianca-democratica-e-tecnocratica|Aliança Democratica e Tecnocratica]] (ADT)" }
   - { section: "Share in Parlament" }
   - { label: "Assemblada Nacionala", value: "98/577" }
   - { label: "Conselh de la Republica", value: "59/348" }
@@ -69,6 +69,6 @@ The FRP led by Guilhem-Marie de Roquevert is divided into two wings:
 
 Having 98 members in the Lower House and a particularly large 59 member group in the Upper House, where members are indirectly elected and so tend to favour local ‘old-line’ figures, the FRP exerts great power in 1936.
 
-Within the Castelnaudist factions, Roquevert is part of an official parliamentary alliance with the ***Aliança Democratica e Tecnocratica*** (ADT) which is the Neo-Castelnaudist movement historically associated with Jean-Baptiste Cazals. Both parties uphold the constitution as devised by Armand Castelnaud and are devoted to President Montcalm’s government. They combine traditional policies of economic and legal conservatism with selective government sponsored development and innovation so as to establish a solid Castelnaudist parliamentary majority.
+Within the Castelnaudist factions, Roquevert is part of an official parliamentary alliance with the [[alianca-democratica-e-tecnocratica|Aliança Democratica e Tecnocratica]] (ADT) which is the Neo-Castelnaudist movement historically associated with Jean-Baptiste Cazals. Both parties uphold the constitution as devised by Armand Castelnaud and are devoted to President Montcalm’s government. They combine traditional policies of economic and legal conservatism with selective government sponsored development and innovation so as to establish a solid Castelnaudist parliamentary majority.
 
 Simultaneously, the FRP is highly critical of the far right [[carestur-accion-meridiana|Accion Meridiana]] which is headed by [[maurici-valette]]. Despite a small group of junior FRP members who are in favour of working in a co-operative, anti-socialist capacity with nationalist leagues, both Roquevert and the FRP leadership strongly disapprove of Accion Meridiana's paramilitary and popular activities which they regard as an assault on the rule of law and *auctoritas*.
