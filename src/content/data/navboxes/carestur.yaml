@@ -22,6 +22,8 @@ groups:
           - "alianca-democratica-e-tecnocratica|Alianca Democratica e Tecnocratica (ADT)"
           - "partit-radical-constructor|Partit Radical-Constructor (PRC)"
       - label: "Elections in Carestur"
+        items:
+          - "1934-caresturian-general-elections|1934 General Elections"
       - label: "Ideology"
         items:
           - "castelnaudisme"
