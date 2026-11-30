@@ -18,8 +18,9 @@ groups:
       - label: "Political Parties in Carestur"
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
-          - "federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimoniala"
-          - "alianca-democratica-e-tecnocratica|Alianca Democratica e Tecnocratica"
+          - "federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimoniala (FRP)"
+          - "alianca-democratica-e-tecnocratica|Alianca Democratica e Tecnocratica (ADT)"
+          - "partit-radical-constructor|Partit Radical-Constructor (PRC)"
       - label: "Elections in Carestur"
       - label: "Ideology"
         items:
