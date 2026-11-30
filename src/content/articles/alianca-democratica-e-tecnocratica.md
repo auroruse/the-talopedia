@@ -4,9 +4,9 @@ sidebarTitle: "Aliança Democratica e Tecnocratica (ADT)"
 type: organization
 nation: carestur
 authors: [carestur]
+movedFrom: [alian-a-democratica-e-tecnocratica]
 infobox:
-  - { image: "https://i.ibb.co/8Dkz1qSc/ADT-Emblem-nobg.png", caption: "Official Emblem of 
-Aliança Democratica e Tecnocratica" }
+  - { image: "https://i.ibb.co/8Dkz1qSc/ADT-Emblem-nobg.png", caption: "Official Emblem of Aliança Democratica e Tecnocratica" }
   - { label: "Leader", value: "Marcelin Rouanet" }
   - { label: "Former Leaders", value: "Jean-Baptiste Cazals" }
   - { label: "Founded", value: "18 March 1921" }
@@ -44,6 +44,8 @@ In 1921, progressive groups combined various local civic leagues and technical b
 ### The Cazals Era and Premiership
 
 It was under Jean-Baptiste Cazals, a leading constitutional economist and former cabinet member that the party rose to national prominence. Cazals developed the Neo-Castelnaudist doctrine. He wished to transform Armand Castelnaud’s Conselh Superior dels Enginhaires e Juristas so that it carried out not only its original remit of providing a conservative oversight of parliament, but also became a key planning body to steer the country’s modernisation.
+
+<figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/5gz5dhSq/ROUANET.png" alt="Marcelin Rouanet, 1936"><figcaption>Marcelin Rouanet, 1936</figcaption></figure>
 
 Cazals saw ADT membership boom within professional, civil service, mercantile and tradesman groups and thus make it into the largest single group in the Lower House, surpassing even the FRP. When Cazals became Prime Minister and led the Castelnaudist coalition government he abided by Castelnaudist practice which separated party and state roles and so relinquished his position as party president. He then handed over the party chairmanship to his good friend and parliamentary coordinator, **Marcelin Rouanet**.
 
