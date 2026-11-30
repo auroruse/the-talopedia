@@ -18,6 +18,8 @@ groups:
       - label: "Political Parties in Carestur"
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
+          - "federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimoniala"
+          - "alianca-democratica-e-tecnocratica|Alianca Democratica e Tecnocratica"
       - label: "Elections in Carestur"
       - label: "Ideology"
         items:
