@@ -1,5 +1,5 @@
 ---
-title: "Federacion Republicana e Patrimoniala"
+title: "Federacion Republicana e Patrimoniala (Political Party)"
 sidebarTitle: "Federacion Republicana e Patrimoniala (FRP)"
 type: organization
 nation: carestur
@@ -49,7 +49,7 @@ On becoming President of the Republic of Carestur, Montcalm respected Castelnaud
 
 ### Ideology and Platform
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/V0t3dS04/ROQUEVERT.png" alt="ROQUEVERT" alt="Guilhem-Marie de Roquevert, 1936"><figcaption>Guilhem-Marie de Roquevert, 1936</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/V0t3dS04/ROQUEVERT.png" alt="Guilhem-Marie de Roquevert, 1936"><figcaption>Guilhem-Marie de Roquevert, 1936</figcaption></figure>
 
 As the guardian of **Orthodox Castelnaudism**, the FRP adheres closely to Armand Castelnaud's nineteenth-century treatises, emphasizing continuity, institutional restraint, and social hierarchy over radical experimentation:
 
