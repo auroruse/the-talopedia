@@ -31,7 +31,8 @@ groups:
     rows:
       - label: "Caresturian Armed Forces"
         items:
-          - "estat-major-de-las-forcas-armadas|Estat Major de las Fòrças Armadas"
+          - "estat-major-de-las-forcas-armadas"
+          - "armada-de-terra-caresturiana|Armada de Tèrra"
       - label: "Military Installations in Carestur"
       - label: "Wars and Campaigns Involving Carestur"
       - label: "Caresturian Military Personnel"
