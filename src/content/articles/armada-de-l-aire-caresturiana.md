@@ -16,13 +16,10 @@ infobox:
     value:
       - "77,000 active personnel *(including Coastal Anti-Aircraft Artillery)*"
       - "1,420 aircraft *(1,040 combat; 380 trainer and transport)*"
-  - { label: "Headquarters", value: "*Palais de l'Aire*, Barcino" }
+  - { label: "Headquarters", value: "*Palais de l'Aire*, Tolosa" }
   - { label: "Colors", value: "Sky Blue, White, and Crimson" }
   - { label: "Chief of the Air Staff", value: "*General d'Armada Aeriana* Étienne-Marcel Vauquelin" }
-  - label: "Commander, Air Defense & Tactical Air Forces"
-    value:
-      - "*General de Corps Aerian* Auguste-René"
-      - "Garrigues"
+  - { label: "Commander, Air Defense & Tactical Air Forces", value: "*General de Corps Aerian* Auguste-René Garrigues" }
   - { label: "Principal Bases", value: "Rusćine-Rivesaltes, Tolosa-Francazal, Istre-Le Tubé, Al-Gilfah" }
 ---
 
