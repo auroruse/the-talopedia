@@ -7,12 +7,12 @@ nation: carestur
 authors: [carestur]
 infobox:
   - { image: "https://i.ibb.co/JwfTJ1Dz/armada-de-terra-caresturiana-nobg.png", caption: "Official Emblem of the ATC" }
-  - { label: "Abbreviation", value: "ATC" }
-  - { label: "Branch of", value: "*Fòrças Armadas Caresturianas (FAC)*" }
+  - { label: "Motto", value: "*Per la Republica e la Tèrra*" }
   - label: "Founded"
     value:
       - "1818 (United Provinces Army)"
       - "1934 (Fourth Republic unified structure)"
+  - { label: "Branch of", value: "*Fòrças Armadas Caresturianas (FAC)*" }
   - { label: "Headquarters", value: "*Quartier General de l'Armada de Tèrra*, Tolosa" }
   - { label: "Commander-in-Chief", value: "Henri-Laurent de Montcalm" }
   - { label: "Chief of the General Staff", value: "*General d'Armada* Clément-Victorien Lavergne" }
