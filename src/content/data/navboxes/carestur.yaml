@@ -27,6 +27,12 @@ groups:
       - label: "Ideology"
         items:
           - "castelnaudisme"
+  - label: "Military"
+    rows:
+      - label: "Caresturian Armed Forces"
+      - label: "Military Installations in Carestur"
+      - label: "Wars and Campaigns Involving Carestur"
+      - label: "Caresturian Military Personnel"
   - label: "Geography"
     rows:
       - label: "Administrative divisions of Carestur"
