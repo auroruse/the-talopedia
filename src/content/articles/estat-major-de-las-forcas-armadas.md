@@ -9,14 +9,14 @@ infobox:
   - { image: "https://i.ibb.co/cS7ptbr3/emfa.png", caption: "Official Emblem of the EMFA" }
   - { label: "Abbreviation", value: "EMFA" }
   - { label: "Established", value: "12 July 1934" }
-  - { label: "Headquarters", value: "Palais de l'Estat Major, Tolosa" }
+  - { label: "Headquarters", value: "*Palais de l'Estat Major*, Tolosa" }
   - { section: "Leadership" }
-  - { label: "Commander-in-Chief", value: "**Henri-Laurent de Montcalm**" }
-  - { label: "Chief of General Staff", value: "**General d'Armada Clément-Victorien Lavergne**" }
+  - { label: "Commander-in-Chief", value: "Henri-Laurent de Montcalm" }
+  - { label: "Chief of General Staff", value: "*General d'Armada* Clément-Victorien Lavergne" }
   - label: "Deputy Chiefs of Staff"
     value:
-      - "**Amiral Octave-Marius Géraud** (Maritime & Litoral)"
-      - "**General de Division Aèria Siméon-Paul Castex** (Air & Technical)"
+      - "*Amiral* Octave-Marius Géraud (Maritime & Litoral)"
+      - "*General de Division* *Aeriana* Siméon-Paul Castex (Air & Technical)"
   - label: "Civilian Oversight"
     value:
       - "Ministry of Defense"
@@ -84,6 +84,6 @@ Below the EMFA, there are four staffs in charge of implementing EMFA decisions:
 <tr><th>Position</th><th>Rank & Name</th><th>Branch</th><th>Appointed</th><th></th></tr>
 <tr><td>*Cap d'Estat Major de las Fòrças Armadas<br>* (Chief of General Staff)<br><br><br><br><br></td><td>*General d'Armada<br>* Clément-Victorien Lavergne</td><td>Army</td><td>July 1934</td><td>:img[https://i.ibb.co/Q30Bn787/lavergerne.png|96]</td></tr>
 <tr><td>*Primièr Sotz-Cap d'Estat Major<br>* (First Deputy Chief - Maritime)</td><td>*Amiral<br>* Octave-Marius Géraud</td><td>Navy</td><td>July 1934</td><td>:img[https://i.ibb.co/nNmJy3bT/geraud.png|96] <br></td></tr>
-<tr><td>*Segond Sotz-Cap d'Estat Major<br>* (Second Deputy Chief - Air & Technical)</td><td>*General de Division Aèria<br>* Siméon-Paul Castex</td><td>Air Force</td><td>September 1934</td><td>:img[https://i.ibb.co/wrCTQtL3/castex.png|96]<br></td></tr>
+<tr><td>*Segond Sotz-Cap d'Estat Major<br>* (Second Deputy Chief - Air & Technical)</td><td>*General de Division Aeriana<br>* Siméon-Paul Castex</td><td>Air Force</td><td>September 1934</td><td>:img[https://i.ibb.co/wrCTQtL3/castex.png|96]<br></td></tr>
 <tr><td>*Cap del Quatren Burèu<br>* (Director of Logistics & Mobilization)</td><td>*General de Corps d'Armada<br>* Hèctor-Jean Fauré</td><td>Army</td><td>July 1934</td><td>:img[https://i.ibb.co/hJCvfDWz/faure.png|96]</td></tr>
 </table>
