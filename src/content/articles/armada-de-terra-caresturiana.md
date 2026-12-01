@@ -7,12 +7,12 @@ nation: carestur
 authors: [carestur]
 infobox:
   - { image: "https://i.ibb.co/JwfTJ1Dz/armada-de-terra-caresturiana-nobg.png", caption: "Official Emblem of the ATC" }
-  - { label: "Motto", value: "*Per la Republica e la Tèrra*" }
+  - { label: "Abbreviation", value: "ATC" }
+  - { label: "Branch of", value: "*Fòrças Armadas Caresturianas (FAC)*" }
   - label: "Founded"
     value:
       - "1818 (United Provinces Army)"
       - "1934 (Fourth Republic unified structure)"
-  - { label: "Branch of", value: "*Fòrças Armadas Caresturianas (FAC)*" }
   - { label: "Headquarters", value: "*Quartier General de l'Armada de Tèrra*, Tolosa" }
   - { label: "Commander-in-Chief", value: "Henri-Laurent de Montcalm" }
   - { label: "Chief of the General Staff", value: "*General d'Armada* Clément-Victorien Lavergne" }
@@ -44,15 +44,15 @@ The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General 
 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/4wtBN6MM/bellegarde-updated.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
 
-- **I Corps d’Armada (Tolosa):** Strategic reserve. Includes 2 motorised infantry divisions and *1a Brigada Leugièra Mecanizada.*
-- **II Corps d’Armada (Marsillia):** Southern and *Mare Internum* coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Marselha and Ais de Provença.
-- **III Corps d’Armada (Barcino):** Eastern Pyrenees and Septimanian border force. Includes fortress infantry regiments and mountain *Caçaires Pirenencs* brigades.
-- **IV Corps d’Armada (Bordigal):** Western Pyrenees and Gulf of Euscara defence. Provides defence for Arctic ports and western mountain passes.
-- **Comandament Territorial de Numidia (Algernon):** Has a force of 45,000 comprising 3 colonial infantry brigades, Algernon and Bogia coast defence batteries and motorised *Companhiás Saharianas* which patrol the *Territòris del Sud* region centred on Ghardaïa in the desert.
+- ***I Corps d’Armada* (Tolosa):** Strategic reserve. Includes 2 motorised infantry divisions and *1a Brigada Leugièra Mecanizada.*
+- ***II Corps d’Armada* (Marsillia):** Southern and *Mare Internum* coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Marselha and Ais de Provença.
+- ***III Corps d’Armada* (Barcino):** Eastern Pyrenees and Septimanian border force. Includes fortress infantry regiments and mountain *Caçaires Pirenencs* brigades.
+- ***IV Corps d’Armada* (Bordigal):** Western Pyrenees and Gulf of Euscara defence. Provides defence for Arctic ports and western mountain passes.
+- ***Comandament Territorial de Numidia* (Algernon):** Has a force of 45,000 comprising 3 colonial infantry brigades, Algernon and Bogia coast defence batteries and motorised *Companhiás Saharianas* which patrol the *Territòris del Sud* region centred on Al-Sabkha in the desert.
 
 ### Rank Structure and Forms of Address
 
-Personnel fall into four legally recognised classes: **Tropa (Enlisted)**, **Sotz-Officièrs (Non-Commissioned Officers)**, **Officièrs Subaltèrnes e Superiors (Commissioned Officers)**, and **Officièrs Generals (General Officers)**.
+Personnel fall into four legally recognised classes: ***Tropa* (Enlisted)**, ***Sotz-Officièrs* (Non-Commissioned Officers)**, ***Officièrs Subaltèrnes e Superiors* (Commissioned Officers)**, and ***Officièrs Generals* (General Officers)**.
 
 <table class="sortable">
 <tr><th>Category</th><th>Rank</th><th>Insignia</th><th>Role</th></tr>
