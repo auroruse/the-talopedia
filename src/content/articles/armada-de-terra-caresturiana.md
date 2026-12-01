@@ -30,7 +30,7 @@ In July 1934, the Army was restructured under the guidance of the [[estat-major-
 
 ### History and 1934 Reorganization
 
-Descended from the federal land forces of the *Treaty of Pestelliére* (1818), the Army grew considerably during both the 19th Century Numidian Campaigns and the early 20 th Century industrial mobilisations. Throughout the Third Republic (1875-1934) metropolitan and colonial forces were maintained as distinct entities; the former continuing to be subject to local recruitment committees and the latter possessing its own officer advancement system and supply network.
+Descended from the federal land forces of the *Treaty of Pestelliére* (1818), the Army grew considerably during both the 19th Century Numidian Campaigns and the early 20th Century industrial mobilisations. Throughout the Third Republic (1875-1934) metropolitan and colonial forces were maintained as distinct entities; the former continuing to be subject to local recruitment committees and the latter possessing its own officer advancement system and supply network.
 
 With the 1934 Constitution and Military Unification Decree (12 July 1934):
 
@@ -42,7 +42,7 @@ With the 1934 Constitution and Military Unification Decree (12 July 1934):
 
 The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General d’Armada ***Théodore-Antòni Bellegarde***, is responsible for directing operations. The Army is organised in peacetime into 4 metropolitan field corps, a specialised mountain and fortress forces, and a Numidian garrison force:
 
-<figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/zWjmRbYd/bellegarde.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
+<figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/4wtBN6MM/bellegarde-updated.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
 
 - **I Corps d’Armada (Tolosa):** Strategic reserve. Includes 2 motorised infantry divisions and *1a Brigada Leugièra Mecanizada.*
 - **II Corps d’Armada (Marsillia):** Southern and *Mare Internum* coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Marselha and Ais de Provença.
@@ -56,11 +56,11 @@ Personnel fall into four legally recognised classes: **Tropa (Enlisted)**, **Sot
 
 <table class="sortable">
 <tr><th>Category</th><th>Rank</th><th>Insignia</th><th>Role</th></tr>
-<tr><td>Officièrs Generals</td><td>Marescal de Carestur</td><td>Seven silver stars & baton</td><td>Constitutional wartime dignity (Vacant in peacetime)</td></tr>
-<tr><td></td><td>General d'Armada</td><td>Five silver stars</td><td>Chief of the General Staff (EMFA); Chief of the Army Staff</td></tr>
-<tr><td></td><td>General de Corps d'Armada</td><td>Four silver stars</td><td>Field Army Corps (I–IV Corps); EMFA Bureau Chief</td></tr>
-<tr><td></td><td>General de Division</td><td>Three silver stars</td><td>Infantry, Mountain, or Mechanized Division</td></tr>
-<tr><td></td><td>General de Brigada</td><td>Two silver stars</td><td>Infantry or Armored Brigade; Military District</td></tr>
+<tr><td>Officièrs Generals</td><td>Marescal de Carestur</td><td>Five silver stars & baton</td><td>Constitutional wartime dignity (Vacant in peacetime)</td></tr>
+<tr><td></td><td>General d'Armada</td><td>Four silver stars</td><td>Chief of the General Staff (EMFA); Chief of the Army Staff</td></tr>
+<tr><td></td><td>General de Corps d'Armada</td><td>Three silver stars</td><td>Field Army Corps (I–IV Corps); EMFA Bureau Chief</td></tr>
+<tr><td></td><td>General de Division</td><td>Two silver stars</td><td>Infantry, Mountain, or Mechanized Division</td></tr>
+<tr><td></td><td>General de Brigada</td><td>One silver star</td><td>Infantry or Armored Brigade; Military District</td></tr>
 <tr><td>Officièrs Superiors</td><td>Colonel</td><td>Five gold/silver bars</td><td>Regiment; Fortress Sector</td></tr>
 <tr><td></td><td>Lòctenent-Colonel</td><td>Four alternating bars</td><td>Deputy Regimental Commander; Chief of Divisional Staff</td></tr>
 <tr><td></td><td>Comandant</td><td>Three gold/silver bars</td><td>Infantry or Artillery Battalion</td></tr>
