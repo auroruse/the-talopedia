@@ -9,7 +9,7 @@ infobox:
   - { image: "https://i.ibb.co/Vpz1LqYY/mnc-nobg.png", caption: "Official Emblem of MNC" }
   - { label: "Motto", value: "*Per la Patria e la Mar*" }
   - { label: "Founded", value: "July 1934" }
-  - { label: "Branch of", value: "Fòrças Armadas Caresturianas" }
+  - { label: "Branch of", value: "*Fòrças Armadas Caresturianas*" }
   - { label: "Type", value: "Navy" }
   - { label: "Role", value: "Maritime defense, sea-lane protection, coastal denial, expeditionary support" }
   - label: "Size"
@@ -27,7 +27,7 @@ infobox:
 
 The *Marina Nacionala Caresturiana* (MNC), also known as the Caresturian Navy, is the Caresturian Armed Force's naval element. Founded in July 1934 as part of the 1934 Constitutional Reform, which amalgamated the maritime provincial authorities for the Gulf Euscara and *Mare Internum* and naval bodies of the former colonial Armada de Numidia, the MNC has the role of protecting Carestur's four different coastal regions, ensuring the security of key sea lanes and promoting Carestur's principle of military neutrality in both Western and Southern Evria.
 
-In 1936, the MNC employed 98,000 personnel and had a fleet of 185 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat-Major de la Marina*) under the leadership of the Chief of the General Staff (Cap d'Estat Major de las Fòrças Armadas, [[estat-major-de-las-forcas-armadas|EMFA]]).
+In 1936, the MNC employed 98,000 personnel and had a fleet of 185 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat-Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
 
 ### History and Doctrine
 
@@ -35,9 +35,9 @@ Before July 1934, Carestur had three separate navy commands; one operating in th
 
 Supported by substantial expenditure under the **1935–1939 Naval Modernization Program**, Carestur’s navy focuses on four areas:
 
-- Two-Ocean Blue-Water Strategy: To match the battlefleet strength of rival nations and to defend Carestur’s merchant shipping in both the *Mare Internum* and Arctic Sea (through the Gulf Euscara) from blockading and raiding operations.
-- Saharan Sea Presence: The MNC maintains a specialised southern fleet of cruisers, long-range submarines and avisos (colonial sloops), based at Nouvelle Havre, the main port city in the Numidian Southern region. This fleet is used to defend Saharan Sea shipping routes and related facilities.
-- Tethys Sea Littoral Defence: Given that Carestur’s Tethys Sea coastline near Cannas is merely 14km wide and does not allow capital ships to operate effectively, the navy places particular importance on mine, speedboat, submarine and land-based heavy artillery defences. These are integrated with the Army.
+- **Two-Ocean Blue-Water Strategy:** To match the battlefleet strength of rival nations and to defend Carestur’s merchant shipping in both the *Mare Internum* and Arctic Sea (through the Gulf Euscara) from blockading and raiding operations.
+- **Saharan Sea Presence:** The MNC maintains a specialised southern fleet of cruisers, long-range submarines and *avisos* (colonial sloops), based at **Nouvelle Havre**, the main port city in the Numidian Southern region. This fleet is used to defend Saharan Sea shipping routes and related facilities.
+- **Tethys Sea Littoral Defence:** Given that Carestur’s Tethys Sea coastline near **Cannas** is merely 14km wide and does not allow capital ships to operate effectively, the navy places particular importance on mine, speedboat, submarine and land-based heavy artillery defences. These are integrated with the Army.
 
 ### Organization and Maritime Commands
 
