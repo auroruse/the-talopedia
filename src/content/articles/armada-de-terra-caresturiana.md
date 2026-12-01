@@ -58,7 +58,7 @@ Personnel fall into four legally recognised classes: **Tropa (Enlisted)**, **Sot
 <tr><th>Category</th><th>Rank</th><th>Insignia</th><th>Role</th></tr>
 <tr><td>Officièrs Generals</td><td>Marescal de Carestur</td><td>Five silver stars & baton</td><td>Constitutional wartime dignity (Vacant in peacetime)</td></tr>
 <tr><td></td><td>General d'Armada</td><td>Four silver stars</td><td>Chief of the General Staff (EMFA); Chief of the Army Staff</td></tr>
-<tr><td></td><td>General de Corps d'Armada</td><td>Three silver stars</td><td>Field Army Corps (I–IV Corps); EMFA Bureau Chief</td></tr>
+<tr><td></td><td>General de Corps</td><td>Three silver stars</td><td>Field Army Corps (I–IV Corps); EMFA Bureau Chief</td></tr>
 <tr><td></td><td>General de Division</td><td>Two silver stars</td><td>Infantry, Mountain, or Mechanized Division</td></tr>
 <tr><td></td><td>General de Brigada</td><td>One silver star</td><td>Infantry or Armored Brigade; Military District</td></tr>
 <tr><td>Officièrs Superiors</td><td>Colonel</td><td>Five gold/silver bars</td><td>Regiment; Fortress Sector</td></tr>
