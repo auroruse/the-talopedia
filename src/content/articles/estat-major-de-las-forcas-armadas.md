@@ -64,7 +64,7 @@ EMFA is structured including a secretariat and four joint bureaux. These are sup
 
 #### Four Joint Bureaus
 
-- **Primièr Burèu (Personnel and Mobilisation):** Oversees the 19-year-old annual conscription process, officer training college admissions and develops mobilisation schedules for the 310,000 member Active Reserve and technical civil defence force.
+- **Primièr Burèu (Personnel and Mobilisation):** Oversees the 19-year-old annual conscription process, officer training college admissions and develops mobilisation schedules for the 585,000 member Active Reserve and technical civil defence force.
 - **Segond Burèu (Military Intelligence and Reconnaissance):** Directs strategic intelligence, cryptographic security, naval and aerial reconnaissance across the *Mare Internum*, and cartographic surveys of border zones and the *Territòris del Sud*.
 - **Tresen Burèu (Operations, Doctrine and Fortifications):** Prepares national defence and armed neutrality strategies. It also organises combined fleet and air force manoeuvres, and is in charge of the preparedness of the Pyrenean, Alpine and coastal defences.
 - **Quatren Burèu (Logistics, Transport and Normalisation):** controls key rail routes between Tolosa, Barcino, Marsillia and Bordigal. It also regulates the storage of oil and ordnance and liaises with the *Conselh Superior de la Competéncia* on the normalisation of military equipment.
@@ -74,7 +74,7 @@ EMFA is structured including a secretariat and four joint bureaux. These are sup
 Below the EMFA, there are four staffs in charge of implementing EMFA decisions:
 
 - **Estat Major de l’Armada de Tèrra (Army General Staff, Tolosa): H**as responsibility for all land forces (infantry, special forces and mechanised) and coastal fortress artillery.
-- **Estat Major de la Marina Nacionala (Naval General Staff, Barcino):** Controls the *Mare Internum* Battle Fleet, Arctic Squadron (based at Bordigal) and coastal navy stations.
+- **Estat Major de la Marina Nacionala (Naval General Staff, Tolosa):** Controls the *Mare Internum* Battle Fleet, Arctic Squadron (based at Bordigal) and coastal navy stations.
 - **Estat Major de l’Armada de l’Aire (Air General Staff, Tolosa):** Is in charge of fighter wings, coastal air defence and naval reconnaissance.
 - **Comandament Territorial de Numidia (Numidian Territorial Command, Algernon):** Holds overall responsibility for garrisons, coastal batteries and southern desert protection in both Autonomous Numidia and the *Territòris del Sud.*
 
