@@ -49,7 +49,7 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Étiencourt</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>27 May 1934</td><td>Escadra de l'Artic</td></tr>
 <tr><td>Cavares</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>14 October 1935</td><td>Flòta de la Mar Sahariana</td></tr>
 <tr><td>Narbona</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>19 March 1936</td><td>Escadra de l'Artic</td></tr>
-<tr><td>Avinhon</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>Under Construction (est. Autumn 1936)</td><td>-</td></tr>
+<tr><td>Valença</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>Under Construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Carcassona</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1937)</td><td>-</td></tr>
 <tr><td>Montlionne</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1938)</td><td>-</td></tr>
 <tr><td>Algernon</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1938)</td><td>-</td></tr>
@@ -70,7 +70,7 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Tarracon</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>16 March 1933</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Montalban</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>8 September 1933</td><td>Flòta de la Mar Saharian</td></tr>
 <tr><td>Caors</td><td>Tarracon-class</td><td>Light cruiser (flotilla leader)</td><td>24 January 1934</td><td>Flòtilha de la Mar Tetis</td></tr>
-<tr><td>llerde</td><td>Tarracon-class</td><td>Light cruiser (flotilla leader)</td><td>19 June 1934</td><td>Flòtilha de la Mar Tetis</td></tr>
+<tr><td>Llerde</td><td>Tarracon-class</td><td>Light cruiser (flotilla leader)</td><td>19 June 1934</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>Arle</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>12 November 1934</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Tarba</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>3 April 1935</td><td>Escadra de l'Artic</td></tr>
 <tr><td>Tortosa</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>14 September 1935</td><td>Escadra de la Mar Intèrna</td></tr>
