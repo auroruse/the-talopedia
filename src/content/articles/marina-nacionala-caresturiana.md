@@ -47,7 +47,7 @@ The operational forces are organised into four 'naval areas’, one for each of 
 | --- | --- | --- | --- |
 | Mare Internum Fleet | *Escadra de la Mar Intèrna* | Barcino | Primary Battlefleet |
 | Arctic Fleet | *Escadra de l'Artic* | Bordigal | Ocean-going Battle Squadron |
-| Saharan Sea Fleet | *Flòta de la Mar Sahariana* | Nouvelle Havre | Strategic Souther Command |
+| Saharan Sea Fleet | *Flòta de la Mar Sahariana* | Nouvelle Havre | Strategic Southern Command |
 | Tethys Maritime Sector | *Flòtilha de la Mar Tetis* | Cannas | Littoral Defense Force |
 | Naval Aviation | *Aeronavala Caresturiana* | Barcino & Bordigal | Carrier Air Groups; Floatplanes |
 | Naval Infantry | *Fusilièrs Marins* | Bordigal | Naval Base Security |

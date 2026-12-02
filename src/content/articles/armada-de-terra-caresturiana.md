@@ -87,7 +87,7 @@ Stocks of arms will also be held in all urban companies, the *Comandament Territ
 <tr><td>Manpower</td><td>Fit-for-Service</td><td>-</td><td>-</td><td>7,420,000</td></tr>
 <tr><td></td><td>Active Personnel</td><td>315,000</td><td>-</td><td>315,000</td></tr>
 <tr><td></td><td>Reserve Personnel</td><td>-</td><td>585,000</td><td>585,000</td></tr>
-<tr><td></td><td>Paramilitiary</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td></td><td>Paramilitary</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>Armor</td><td>Cavalry</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td></td><td>Armored Cars</td><td>450</td><td>450</td><td>900</td></tr>
 <tr><td></td><td>Tankettes</td><td>120</td><td>130</td><td>250</td></tr>

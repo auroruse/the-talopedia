@@ -61,11 +61,11 @@ Confronted with strict public-order statutes enforced by the new regime, which t
 
 **Economic Corporatism:** Opposing both Marxist class struggle and laissez-faire financial capitalism, AM promotes a corporatist economic model in which employers and workers are organized into state-supervised vertical syndicates, alongside high protective tariffs for Caresturian agriculture and heavy industry.
 
-*Hardline Colonialism and Opposition to the* Acte d'Algernon: **A central pillar of AM's platform in 1936 is uncompromising opposition to the** *Acte d'Algernon* **of** 23 January 1936 **. The party condemns the transformation of** Numidia **into a self-governing** Autonomous Territory **, the establishment of a bilingual** Assemblada Territoriala, and the recognition of Arabic and Berber as co-official languages, demanding instead the restoration of direct metropolitan rule and unrestricted European settlement.
+Hardline Colonialism and Opposition to the *Acte d'Algernon*: A central pillar of AM's platform in 1936 is uncompromising opposition to the *Acte d'Algernon* of 23 January 1936 . The party condemns the transformation of Numidia into a self-governing Autonomous Territory, the establishment of a bilingual Assemblada Territoriala, and the recognition of Arabic and Berber as co-official languages, demanding instead the restoration of direct metropolitan rule and unrestricted European settlement.
 
 ## Organization and Electoral Base
 
-### Party Apparatus and Statuory Firewalls
+### Party Apparatus and Statutory Firewalls
 
 <figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/uzJ9v7o.jpeg" alt="***National Headquarters of* Accion Meridiana *in Tolosa***"><figcaption>***National Headquarters of* Accion Meridiana *in Tolosa***</figcaption></figure>
 
