@@ -9,7 +9,7 @@ infobox:
   - { image: "https://i.imgur.com/SjvXjyH.jpeg", caption: "*Constitution of Carestur: Enacted June 1, 1934*" }
   - { label: "Jurisdiction", value: "Republic of Carestur :img[https://i.imgur.com/ANOVVlW.png|outline]" }
   - { label: "Drafted", value: "Spring 1934" }
-  - { label: "Authors", value: "Meridian Renewal Movement jurists and delagates" }
+  - { label: "Authors", value: "Meridian Renewal Movement jurists and delegates" }
   - { label: "Enacted/Effective", value: "June 1, 1934" }
   - { label: "System", value: "Unitary semi-presidential constitutional republic" }
   - label: "Executive"
@@ -21,7 +21,7 @@ infobox:
       - "Parliament of Carestur"
       - "• Council of the Republic"
       - "• National Assembly"
-  - { label: "Constitutional Review", sub: true, value: "Conseil Supérieur de la Compétence" }
+  - { label: "Constitutional Review", sub: true, value: "Conselh Superior de la Competéncia" }
   - { label: "Supersedes", sub: true, value: "Constitutional Laws of 1875 *(Third Republic)*" }
   - { label: "Location of Original", value: "National Archives of Carestur, Tolosa" }
 ---
@@ -36,7 +36,7 @@ Designed to end decades of ministerial instability and legislative gridlock, the
 
 ### Historical Background and Drafting
 
-Under the Constitutional Laws of 1875, supreme authority had rested with the **Third Caresturian Assembly**, reducing the head of state to a largely ceremonial role and leaving cabinets vulnerable to shifting parliamentary coalitions. Following the Great War, sovereign debt crises, postwar inflation, and industrial strike waves repeatedly paralyzed the legislature. By the early 1930s, street clashes between militant labor syndicates and uniformed nationalist leagues;coupled with mounting unrest in Numidia;eroded confidence in the 1875 institutional order.
+Under the Constitutional Laws of 1875, supreme authority had rested with the **Third Caresturian Assembly**, reducing the head of state to a largely ceremonial role and leaving cabinets vulnerable to shifting parliamentary coalitions. Following the Great War, sovereign debt crises, postwar inflation, and industrial strike waves repeatedly paralyzed the legislature. By the early 1930s, street clashes between militant labor syndicates and uniformed nationalist leagues, coupled with mounting unrest in Numidia;eroded confidence in the 1875 institutional order.
 
 In response, a cross-partisan coalition of constitutional jurists, reformist economists, and senior civil engineers formed the **Meridian Renewal Movement**. Convening in Tolosa in the spring of 1934, the delegates of the **Constitutional Convention of Tolosa** drafted a single codified charter to replace the fragmented constitutional acts of the Third Republic. The completed text entered into force on **1 June 1934**, formally inaugurating the Fourth Republic.
 
@@ -46,7 +46,7 @@ In response, a cross-partisan coalition of constitutional jurists, reformist eco
 
 The Constitution is organized into a **Preamble** and **Eight Titles**, establishing the principles of national sovereignty, the separation of powers, and the territorial structure of the Republic.
 
-### Preamble and Title I: Sovereignity and the Republic
+### Preamble and Title I: Sovereignty and the Republic
 
 The Preamble affirms the republican traditions of the 1818 unification while emphasizing civic order, national solidarity, and constitutional continuity. **Title I** defines Carestur as an indivisible, secular, democratic, and social republic with **Tolosa** as its permanent seat of government. It designates **Caresturian** and **Septimanian** as the official languages of the Republic while providing constitutional recognition for regional linguistic heritage and statutory co-officiality for **Arabic** and **Berber** within Autonomous Numidia.
 
@@ -74,7 +74,7 @@ The Preamble affirms the republican traditions of the 1818 unification while emp
 
 **Council of the Republic (***Conselh de la Republica*): The upper chamber of **348 councillors**, elected indirectly to represent metropolitan regions and territorial communities, serving staggered six-year terms divided into two regional series.
 
-### Title V: Relations between Parlianment and Government
+### Title V: Relations between Parliament and Government
 
 **Title V** introduces rules of rationalized parliamentarism intended to prevent the rapid cabinet collapses of the Third Republic. It defines the respective domains of statutory law and executive decree, grants the Government priority in setting the legislative agenda, restricts motions of censure to formal recorded votes, and imposes strict procedural limits on private members' bills that would increase public expenditure or reduce state revenue without offsetting funding.
 
@@ -84,7 +84,7 @@ One of the signature innovations of the 1934 charter, **Title VI** creates the *
 
 ### Title VII: Territorial Organization and Autonomous Numidia
 
-**Title VII** affirms the unitary administrative structure of Metropolitan Carestur while creating a distinct constitutional category for overseas territories. Under these provisions, Numidia was reorganized from a directly administered colony into a self-governing **Autonomous Territory**, governed in detail by an organic statute;the **Act of Algernon** of 23 January 1936;which established its 180-seat bilingual **Territorial Assembly**, dual-college electoral rules, the office of the **High Commissioner**, and statutory firewalls separating electoral parties from trade unions and paramilitary leagues.
+**Title VII** affirms the unitary administrative structure of Metropolitan Carestur while creating a distinct constitutional category for overseas territories. Under these provisions, Numidia was reorganized from a directly administered colony into a self-governing **Autonomous Territory**, governed in detail by an organic statute, the **Act of Algernon** of 23 January 1936;which established its 180-seat bilingual **Territorial Assembly**, dual-college electoral rules, the office of the **High Commissioner**, and statutory firewalls separating electoral parties from trade unions and paramilitary leagues.
 
 ### Title VIII: Constitutional Revision
 
