@@ -85,7 +85,7 @@ The MNC has a 5 star system. Commissioned line officers wear gold coloured strip
 
 <table class="sortable">
 <tr><th>Vessel / Aircraft Type</th><th>Active (1936)</th><th>Building</th><th>Specifications & Notes</th></tr>
-<tr><td>Battleships</td><td>6</td><td>2</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 9×330 mm guns); two fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
+<tr><td>Battleships</td><td>6</td><td>2</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 8×330 mm guns); two fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
 <tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>1</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; one fleet carrier under construction</td></tr>
 <tr><td>Heavy Cruisers</td><td>8</td><td>2</td><td>10,000 tons; 8×203 mm guns; 32.5 knots</td></tr>
 <tr><td>Light Cruisers</td><td>14</td><td>4</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
