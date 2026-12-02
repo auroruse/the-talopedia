@@ -14,8 +14,8 @@ infobox:
   - { label: "Role", value: "Air superiority, coastal air defense, tactical and strategic bombing, reconnaissance, air transport" }
   - label: "Size"
     value:
-      - "77,000 active personnel *(including Coastal Anti-Aircraft Artillery)*"
-      - "1,420 aircraft *(1,040 combat; 380 trainer and transport)*"
+      - "92,000 active personnel *(including Coastal Anti-Aircraft Artillery)*"
+      - "2,600 aircraft *(1,960 combat; 640 trainer and transport)*"
   - { label: "Headquarters", value: "*Palais de l'Aire*, Tolosa" }
   - { label: "Colors", value: "Sky Blue, White, and Crimson" }
   - { label: "Chief of the Air Staff", value: "*General d'Armada Aeriana* Étienne-Marcel Vauquelin" }
