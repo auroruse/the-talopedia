@@ -27,7 +27,7 @@ infobox:
 
 The ***Armada de l'Aire Caresturiana*** (AAC) or, more commonly, Caresturian Air Force is the Caresturian Armed Forces' branch for air and anti-aircraft capabilities. Formed as a separate service in July 1934 as part of the 1934 Constitutional Reform which also separated the Army's *Aeronautica Miliciana* from military aviation and incorporated the colonial air units of the *Armada de Numidia*, the AAC has responsibility for protecting Caresturian air space, coordinating joint land and maritime anti-aircraft defences, assisting both land and sea forces, and ensuring the security of air communications in the Mare Internum and Saharan Sea.
 
-It has 77,000 personnel and 1,420 aircraft in 1936. These are divided into air districts, bomber and fighter groups and static anti-aircraft units. The Defence Directorate of the *Conselh Superior de la Competéncia* and the Ministry of Defence share responsibilty for defence policy and aircraft normalisation. However, the Air General Staff (*Estat-Major de l'Aire*) reports to the [[estat-major-de-las-forcas-armadas|Joint General Staff (EMFA)]] and is responsible for command and control.
+It has 92,000 personnel and 2,600 aircraft in 1936. These are divided into air districts, bomber and fighter groups and static anti-aircraft units. The Defence Directorate of the *Conselh Superior de la Competéncia* and the Ministry of Defence share responsibilty for defence policy and aircraft normalisation. However, the Air General Staff (*Estat-Major de l'Aire*) reports to the [[estat-major-de-las-forcas-armadas|Joint General Staff (EMFA)]] and is responsible for command and control.
 
 ### History and 1936 Doctrine
 
