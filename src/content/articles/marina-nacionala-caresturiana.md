@@ -14,8 +14,8 @@ infobox:
   - { label: "Role", value: "Maritime defense, sea-lane protection, coastal denial, expeditionary support" }
   - label: "Size"
     value:
-      - "98,000 active personnel *(including Aeronavala and Fusilièrs Marins)*"
-      - "185 commissioned warships; 280 naval aircraft"
+      - "118,000 active personnel *(including Aeronavala and Fusilièrs Marins)*"
+      - "251 commissioned warships; 480 naval aircraft"
   - { label: "Headquarters", value: "*Palais de l'Amiraltat*, Tolosa" }
   - { label: "Colors", value: "Navy Blue, White, and Crimson" }
   - { label: "Chief of Naval Staff", value: "*Amiral* Raymond-Émile Delacroix" }
