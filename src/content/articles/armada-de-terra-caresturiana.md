@@ -17,8 +17,8 @@ infobox:
   - { label: "Commander-in-Chief", value: "Henri-Laurent de Montcalm" }
   - { label: "Chief of the General Staff", value: "*General d'Armada* Clément-Victorien Lavergne" }
   - { label: "Chief of Army Staff", value: "*General d'Armada* Théodore-Antòni Bellegarde" }
-  - { label: "Active Personnel", value: "**255,000** *(210,000 Metropolitan; 45,000 Numidian Command)*" }
-  - { label: "Reserve Personnel", value: "**245,000** (First-line mobilization reserve)" }
+  - { label: "Active Personnel", value: "**315,000** *(270,000 Metropolitan; 45,000 Numidian Command)*" }
+  - { label: "Reserve Personnel", value: "**585,000** (First-line mobilization reserve)" }
   - { label: "Conscription", value: "Universal at age **19** *(9 months active service)*" }
 ---
 
@@ -85,21 +85,21 @@ Stocks of arms will also be held in all urban companies, the *Comandament Territ
 <table class="sortable">
 <tr><th>Category</th><th>Type</th><th>Active</th><th>Reserve / Stockpile</th><th>Total</th></tr>
 <tr><td>Manpower</td><td>Fit-for-Service</td><td>-</td><td>-</td><td>7,420,000</td></tr>
-<tr><td></td><td>Active Personnel</td><td>255,000</td><td>-</td><td>255,000</td></tr>
-<tr><td></td><td>Reserve Personnel</td><td>-</td><td>245,000</td><td>245,000</td></tr>
+<tr><td></td><td>Active Personnel</td><td>315,000</td><td>-</td><td>315,000</td></tr>
+<tr><td></td><td>Reserve Personnel</td><td>-</td><td>585,000</td><td>585,000</td></tr>
 <tr><td></td><td>Paramilitiary</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>Armor</td><td>Cavalry</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td></td><td>Armored Cars</td><td>220</td><td>280</td><td>500</td></tr>
+<tr><td></td><td>Armored Cars</td><td>450</td><td>450</td><td>900</td></tr>
 <tr><td></td><td>Tankettes</td><td>120</td><td>130</td><td>250</td></tr>
-<tr><td></td><td>Light Tanks</td><td>320</td><td>380</td><td>700</td></tr>
-<tr><td></td><td>Medium Tanks</td><td>180</td><td>270</td><td>450</td></tr>
-<tr><td></td><td>Heavy Tanks</td><td>20</td><td>40</td><td>60</td></tr>
-<tr><td>Artillery</td><td>Field Guns</td><td>850</td><td>1,050</td><td>1,900</td></tr>
-<tr><td></td><td>Heavy/Siege Artillery</td><td>240</td><td>310</td><td>550</td></tr>
-<tr><td></td><td>Anti-Aircraft Guns</td><td>360</td><td>490</td><td>850</td></tr>
-<tr><td></td><td>Anti-Tank Guns</td><td>280</td><td>420</td><td>700</td></tr>
-<tr><td></td><td>Mortars</td><td>950</td><td>1,350</td><td>2,300</td></tr>
-<tr><td>Support</td><td>Vehicles (Trucks, Tractors & Motorcycles)</td><td>54,000</td><td>24,000</td><td>78,000</td></tr>
-<tr><td></td><td>Engineers (Combat & Fortress Personnel)</td><td>18,500</td><td>16,000</td><td>34,500</td></tr>
-<tr><td></td><td>Signal Corps (Communications Personnel)</td><td>12,000</td><td>9,500</td><td>21,500</td></tr>
+<tr><td></td><td>Light Tanks</td><td>500</td><td>550</td><td>1,050</td></tr>
+<tr><td></td><td>Medium Tanks</td><td>420</td><td>480</td><td>900</td></tr>
+<tr><td></td><td>Heavy Tanks</td><td>50</td><td>70</td><td>120</td></tr>
+<tr><td>Artillery</td><td>Field Guns</td><td>1,450</td><td>1,550</td><td>3,000</td></tr>
+<tr><td></td><td>Heavy/Siege Artillery</td><td>420</td><td>480</td><td>900</td></tr>
+<tr><td></td><td>Anti-Aircraft Guns</td><td>950</td><td>1,050</td><td>2,000</td></tr>
+<tr><td></td><td>Anti-Tank Guns</td><td>850</td><td>950</td><td>1,800</td></tr>
+<tr><td></td><td>Mortars</td><td>1,600</td><td>2,000</td><td>3,600</td></tr>
+<tr><td>Support</td><td>Vehicles (Trucks, Tractors & Motorcycles)</td><td>95,000</td><td>45,000</td><td>140,000</td></tr>
+<tr><td></td><td>Engineers (Combat & Fortress Personnel)</td><td>28,000</td><td>24,000</td><td>52,000</td></tr>
+<tr><td></td><td>Signal Corps (Communications Personnel)</td><td>18,000</td><td>15,000</td><td>33,000</td></tr>
 </table>
