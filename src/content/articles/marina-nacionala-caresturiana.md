@@ -92,6 +92,6 @@ The MNC has a 5 star system. Commissioned line officers wear gold coloured strip
 <tr><td>Destroyers</td><td>72</td><td>18</td><td>30 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 42 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
 <tr><td>Submarines</td><td>76</td><td>20</td><td>32 long-range ocean submarines (1,420 tons submerged; Arctic and Saharan patrols) and 44 coastal submarines (650 tons submerged; Mare Internum and Tethys littoral defense)</td></tr>
 <tr><td>Colonial Sloops (*Avisos*)</td><td>24</td><td>6</td><td>2,000 tons; 3×138 mm guns; built for long-endurance patrols across the Saharan Sea and Numidian coast</td></tr>
-<tr><td>Minelayers & Patrol Craft</td><td>42</td><td>14</td><td>10 fast minelayers and escorts (900 tons) and 16 high-speed coastal patrol and torpedo boats guarding the Tethys corridor and harbor approaches</td></tr>
+<tr><td>Minelayers & Patrol Craft</td><td>42</td><td>14</td><td>14 fast minelayers and escorts (900 tons) and 28 high-speed coastal patrol and torpedo boats guarding the Tethys corridor and harbor approaches</td></tr>
 <tr><td>Naval Aircraft (*Aeronavala*)</td><td>480</td><td>-</td><td>110 long-range flying boats and maritime patrol bombers, 95 carrier and coastal torpedo-bombers and fighters, and 75 shipboard catapult floatplanes</td></tr>
 </table>
