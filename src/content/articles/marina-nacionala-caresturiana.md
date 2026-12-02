@@ -85,13 +85,13 @@ The MNC has a 5 star system. Commissioned line officers wear gold coloured strip
 
 <table class="sortable">
 <tr><th>Vessel / Aircraft Type</th><th>Active (1936)</th><th>Building</th><th>Specifications & Notes</th></tr>
-<tr><td>Battleships</td><td>6</td><td>2</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 8×330 mm guns); two fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
-<tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>1</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; one fleet carrier under construction</td></tr>
-<tr><td>Heavy Cruisers</td><td>8</td><td>2</td><td>10,000 tons; 8×203 mm guns; 32.5 knots</td></tr>
-<tr><td>Light Cruisers</td><td>14</td><td>4</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
-<tr><td>Destroyers</td><td>54</td><td>12</td><td>22 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 32 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
-<tr><td>Submarines</td><td>56</td><td>14</td><td>24 long-range ocean submarines (1,420 tons submerged; Arctic and Saharan patrols) and 32 coastal submarines (650 tons submerged; Mare Internum and Tethys littoral defense)</td></tr>
-<tr><td>Colonial Sloops (*Avisos*)</td><td>18</td><td>4</td><td>2,000 tons; 3×138 mm guns; built for long-endurance patrols across the Saharan Sea and Numidian coast</td></tr>
-<tr><td>Minelayers & Patrol Craft</td><td>26</td><td>8</td><td>10 fast minelayers and escorts (900 tons) and 16 high-speed coastal patrol and torpedo boats guarding the Tethys corridor and harbor approaches</td></tr>
-<tr><td>Naval Aircraft (*Aeronavala*)</td><td>280</td><td>-</td><td>110 long-range flying boats and maritime patrol bombers, 95 carrier and coastal torpedo-bombers and fighters, and 75 shipboard catapult floatplanes</td></tr>
+<tr><td>Battleships</td><td>6</td><td>4</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 8×330 mm guns); four fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
+<tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>2</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; two fleet carrier under construction</td></tr>
+<tr><td>Heavy Cruisers</td><td>10</td><td>4</td><td>10,000 tons; 8×203 mm guns; 32.5 knots</td></tr>
+<tr><td>Light Cruisers</td><td>18</td><td>6</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
+<tr><td>Destroyers</td><td>72</td><td>18</td><td>30 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 42 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
+<tr><td>Submarines</td><td>76</td><td>20</td><td>32 long-range ocean submarines (1,420 tons submerged; Arctic and Saharan patrols) and 44 coastal submarines (650 tons submerged; Mare Internum and Tethys littoral defense)</td></tr>
+<tr><td>Colonial Sloops (*Avisos*)</td><td>24</td><td>6</td><td>2,000 tons; 3×138 mm guns; built for long-endurance patrols across the Saharan Sea and Numidian coast</td></tr>
+<tr><td>Minelayers & Patrol Craft</td><td>42</td><td>14</td><td>10 fast minelayers and escorts (900 tons) and 16 high-speed coastal patrol and torpedo boats guarding the Tethys corridor and harbor approaches</td></tr>
+<tr><td>Naval Aircraft (*Aeronavala*)</td><td>480</td><td>-</td><td>110 long-range flying boats and maritime patrol bombers, 95 carrier and coastal torpedo-bombers and fighters, and 75 shipboard catapult floatplanes</td></tr>
 </table>

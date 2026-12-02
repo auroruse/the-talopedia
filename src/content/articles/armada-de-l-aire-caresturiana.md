@@ -86,11 +86,11 @@ Besides the air force, the AAC also has 34 heavy and light AA batteries which ar
 
 <table class="sortable">
 <tr><th>Aircraft Type</th><th>Active</th><th>On  Order</th><th>Specifications</th></tr>
-<tr><td>Single-Seat Fighters</td><td>360</td><td>140</td><td>All-metal low-wing monoplanes and late-series gull-wing monoplanes; armed with 20mm hub cannons and 7.5mm wing machine guns; assigned to metropolitan air defense</td></tr>
-<tr><td>Twin-Engine Heavy Fighters</td><td>95</td><td>45</td><td>Three-seat multi-role combat aircraft (*multiplaças de combat*); armed with forward 20mm cannons and defensive turrets; used for long-range escort and night interception</td></tr>
-<tr><td>Medium Bombers</td><td>210</td><td>80</td><td>Twin-engine monoplane day and night bombers; 1,200 kg bomb load; 380 km/h cruising speed; stationed in Septimania, Gulf Euscara, and Numidia</td></tr>
-<tr><td>Heavy Bombers</td><td>85</td><td>35</td><td>Twin- and four-engine long-range night bombers; 2,200 kg bomb load; strategic deterrence squadrons based at Barcino and Bordigal</td></tr>
-<tr><td>Reconnaissance & Army Cooperation</td><td>170</td><td>30</td><td>Two-seat high-wing monoplanes and colonial multi-purpose aircraft; equipped for aerial photography, artillery spotting, and Saharan frontier patrol</td></tr>
-<tr><td>Colonial & Heavy Transports</td><td>120</td><td>25</td><td>Trimotor monoplane transports and ambulance aircraft maintaining the Barcino–Nouvelle Havre air bridge and supplying remote Adrar outposts</td></tr>
-<tr><td>Trainers & Liaison Aircraft</td><td>380</td><td>60</td><td>Primary biplane trainers, advanced fighter/bomber conversion trainers, and light liaison monoplanes</td></tr>
+<tr><td>Single-Seat Fighters</td><td>720</td><td>280</td><td>All-metal low-wing monoplanes and late-series gull-wing monoplanes; armed with 20mm hub cannons and 7.5mm wing machine guns; assigned to metropolitan air defense</td></tr>
+<tr><td>Twin-Engine Heavy Fighters</td><td>180</td><td>90</td><td>Three-seat multi-role combat aircraft (*multiplaças de combat*); armed with forward 20mm cannons and defensive turrets; used for long-range escort and night interception</td></tr>
+<tr><td>Medium Bombers</td><td>400</td><td>160</td><td>Twin-engine monoplane day and night bombers; 1,200 kg bomb load; 380 km/h cruising speed; stationed in Septimania, Gulf Euscara, and Numidia</td></tr>
+<tr><td>Heavy Bombers</td><td>160</td><td>70</td><td>Twin- and four-engine long-range night bombers; 2,200 kg bomb load; strategic deterrence squadrons based at Barcino and Bordigal</td></tr>
+<tr><td>Reconnaissance & Army Cooperation</td><td>280</td><td>80</td><td>Two-seat high-wing monoplanes and colonial multi-purpose aircraft; equipped for aerial photography, artillery spotting, and Saharan frontier patrol</td></tr>
+<tr><td>Colonial & Heavy Transports</td><td>220</td><td>60</td><td>Trimotor monoplane transports and ambulance aircraft maintaining the Barcino–Nouvelle Havre air bridge and supplying remote Adrar outposts</td></tr>
+<tr><td>Trainers & Liaison Aircraft</td><td>640</td><td>160</td><td>Primary biplane trainers, advanced fighter/bomber conversion trainers, and light liaison monoplanes</td></tr>
 </table>
