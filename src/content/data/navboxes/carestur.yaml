@@ -35,6 +35,7 @@ groups:
           - "armada-de-terra-caresturiana|Armada de Tèrra"
           - "marina-nacionala-caresturiana|Marina Nacionala"
           - "armada-de-l-aire-caresturiana|Armada de l'Aire"
+          - "list-of-mnc-vessels|MN Vessels"
       - label: "Military Installations in Carestur"
       - label: "Wars and Campaigns Involving Carestur"
       - label: "Caresturian Military Personnel"
