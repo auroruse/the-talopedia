@@ -14,7 +14,7 @@ infobox:
       - "**Conselh de la Republica** *(Upper house)*"
       - "**Assemblada Nacionala** *(Lower house)*"
   - { label: "Established", value: "1 June 1934" }
-  - { label: "Precedeb by", value: "Third Caresturian Assembly (1875-1934)" }
+  - { label: "Preceded by", value: "Third Caresturian Assembly (1875-1934)" }
   - label: "Seats"
     value:
       - "**925** Total"
@@ -33,8 +33,6 @@ infobox:
 ---
 
 ## Parliament of Carestur
-
-### Parliament of Carestur
 
 The **Parliament of Carestur** (*Parlament de Carestur* in Caresturian; *Parlement de Carestur* in Septimanian) is the bicameral national legislature of the [[carestur|Republic of Carestur]]. Established under **Title IV** of the [[constitution-of-carestur|Constitucion de Carestur]] on **1 June 1934**, it consists of an upper chamber, the ***Conselh de la Republica*** (*Council of the Republic*), and a lower chamber, the ***Assemblada Nacionala*** (*National Assembly*). Both chambers convene in the national capital of **Tolosa**.
 
