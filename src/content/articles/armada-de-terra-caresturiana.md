@@ -24,7 +24,7 @@ infobox:
 
 ## Armada de Tèrra Caresturiana
 
-The ***Armada de Tèrra Caresturiana*** (Caresturian Army, abbreviated ATC) is the land component of the *Fòrças Armadas Caresturianas (FAC)*. It is the biggest of Carestur’s three armed forces. The Army, comprising 255,000 regulars and 245,000 active reserves, is tasked with defending the country’s internal borders, fighting in the Pyrenees and Alps, manning coastal batteries and garrisoning various areas within Autonomous Numidia.
+The ***Armada de Tèrra Caresturiana*** (Caresturian Army, abbreviated ATC) is the land component of the *Fòrças Armadas Caresturianas (FAC)*. It is the biggest of Carestur’s three armed forces. The Army, comprising 315,000 regulars and 585,000 active reserves, is tasked with defending the country’s internal borders, fighting in the Pyrenees and Alps, manning coastal batteries and garrisoning various areas within Autonomous Numidia.
 
 In July 1934, the Army was restructured under the guidance of the [[estat-major-de-las-forcas-armadas|Estat Major de las Fòrças Armadas (EMFA)]] and a centralised national personnel system was established in place of the former, more dispersed, local militias that had existed in the Third Republic. The Army’s strategy is based on a defensive approach which utilises fixed border defences. This is then supplemented by mobile infantry and light armoured units which are deployed to repel potential enemy land or seaborne attacks.
 
@@ -44,7 +44,7 @@ The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General 
 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/4wtBN6MM/bellegarde-updated.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
 
-- *I Corps d’Armada* (Tolosa): Strategic reserve. Includes 2 motorised infantry divisions and *1a Brigada Leugièra Mecanizada*.
+- *I Corps d’Armada* (Tolosa): Strategic reserve. Includes 4 motorised infantry divisions and *1a Brigada Leugièra Mecanizada*.
 - *II Corps d’Armada* (Marsillia): Southern *and* Mare Internum coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Marselha and Ais de Provença.
 - *III Corps d’Armada* (Barcino): Eastern Pyrenees and Septimanian border force. Includes fortress infantry regiments and mountain *Caçaires Pirenencs* brigades.
 - *IV Corps d’Armada* (Bordigal): Western Pyrenees and Gulf of Euscara defence. Provides defence for Arctic ports and western mountain passes.
@@ -52,7 +52,7 @@ The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General 
 
 ### Rank Structure and Forms of Address
 
-Personnel fall into four legally recognised classes: ***Tropa* (Enlisted), *Sotz-Officièrs* (Non-Commissioned Officers), *Officièrs Subaltèrnes e Superiors* (Commissioned Officers)**, and** *Officièrs Generals* (General Officers)**.
+Personnel fall into four legally recognised classes: *Tropa* (Enlisted), *Sotz-Officièrs* (Non-Commissioned Officers), *Officièrs Subaltèrnes e Superiors* (Commissioned Officers), and *Officièrs Generals* (General Officers).
 
 <table class="sortable">
 <tr><th>Category</th><th>Rank</th><th>Insignia</th><th>Role</th></tr>

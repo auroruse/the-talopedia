@@ -27,7 +27,7 @@ infobox:
 
 The *Marina Nacionala Caresturiana* (MNC), also known as the Caresturian Navy, is the Caresturian Armed Force's naval element. Founded in July 1934 as part of the 1934 Constitutional Reform, which amalgamated the maritime provincial authorities for the Gulf Euscara and *Mare Internum* and naval bodies of the former colonial Armada de Numidia, the MNC has the role of protecting Carestur's four different coastal regions, ensuring the security of key sea lanes and promoting Carestur's principle of military neutrality in both Western and Southern Evria.
 
-In 1936, the MNC employes 98,000 personnel and has a fleet of 185 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat-Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
+In 1936, the MNC employes 118,000 personnel and has a fleet of 251 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat-Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
 
 ### History and Doctrine
 
