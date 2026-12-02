@@ -49,7 +49,7 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Étiencourt</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>27 May 1934</td><td>Escadra de l'Artic</td></tr>
 <tr><td>Cavares</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>14 October 1935</td><td>Flòta de la Mar Sahariana</td></tr>
 <tr><td>Narbona</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>19 March 1936</td><td>Escadra de l'Artic</td></tr>
-<tr><td>Avinhon</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>Under Construction (est. Autumn 1936)</td><td>Flòta de la Mar Sahariana</td></tr>
+<tr><td>Avinhon</td><td>Pestelliére-class</td><td>Heavy cruiser</td><td>Under Construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Carcassona</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1937)</td><td>-</td></tr>
 <tr><td>Montlionne</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1938)</td><td>-</td></tr>
 <tr><td>Algernon</td><td>Carcassona-class</td><td>Heavy cruiser</td><td>Under construction (est. 1938)</td><td>-</td></tr>
@@ -76,8 +76,8 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Tortosa</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>14 September 1935</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Avinhon</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>12 January 1936</td><td>Escadra de l'Artic</td></tr>
 <tr><td>Bona</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>18 February 1936</td><td>Flòta de la Mar Sahariana</td></tr>
-<tr><td>Massilia</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. Spring 1936)</td><td>Flòta de la Mar Sahariana</td></tr>
-<tr><td>Baiona</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. Summer 1936)</td><td>Escadra de l'Artic</td></tr>
+<tr><td>Massilia</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. Spring 1936)</td><td>-</td></tr>
+<tr><td>Baiona</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. Summer 1936)</td><td>-</td></tr>
 <tr><td>Albi</td><td>Albi-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Rodés</td><td>Albi-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. 1937)</td><td>-</td></tr>
 <tr><td>Castres</td><td>Albi-class</td><td>Light cruiser (squadron scout)</td><td>Under construction (est. 1937)</td><td>-</td></tr>
@@ -118,10 +118,10 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Lo Fantasc</td><td>Audaciós-class</td><td>Large destroyer</td><td>19 April 1935</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Lo Fulgurant</td><td>Audaciós-class</td><td>Large destroyer</td><td>27 September 1935</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>L'Invencible</td><td>Audaciós-class</td><td>Large destroyer</td><td>14 February 1936</td><td>Flòtilha de la Mar Tetis</td></tr>
-<tr><td>Lo Supèrb</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Spring 1936)</td><td>Escadra de la Mar Intèrna</td></tr>
-<tr><td>Lo Temerari</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Spring 1936)</td><td>Escadra de l'Artic</td></tr>
-<tr><td>Lo Valhent</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Summer 1936)</td><td>Flòta de la Mar Sahariana</td></tr>
-<tr><td>Lo Gloriós</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Autumn 1936)</td><td>Flòtilha de la Mar Tetis</td></tr>
+<tr><td>Lo Supèrb</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Spring 1936)</td><td>-</td></tr>
+<tr><td>Lo Temerari</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Spring 1936)</td><td>-</td></tr>
+<tr><td>Lo Valhent</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Summer 1936)</td><td>-</td></tr>
+<tr><td>Lo Gloriós</td><td>Audaciós-class</td><td>Large destroyer</td><td>Under construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Lo Vengedor</td><td>Vengedor-class</td><td>Large destroyer</td><td>Under construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Lo Redobtable</td><td>Vengedor-class</td><td>Large destroyer</td><td>Under construction (est. 1937)</td><td>-</td></tr>
 <tr><td>Lo Formidable</td><td>Vengedor-class</td><td>Large destroyer</td><td>Under construction (est. 1937)</td><td>-</td></tr>
@@ -169,10 +169,10 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>La Baioneta</td><td>Sabre-class</td><td>Fleet destroyer</td><td>19 September 1935</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>Lo Gladi</td><td>Sabre-class</td><td>Fleet destroyer</td><td>12 February 1936</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>La Pica</td><td>Sabre-class</td><td>Fleet destroyer</td><td>24 March 1936</td><td>Escadra de la Mar Intèrna</td></tr>
-<tr><td>L'Alabarda</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under construction (est. Spring 1936)</td><td>Flòta de la Mar Sahariana</td></tr>
-<tr><td>La Maça</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under construction (est. Summer 1936)</td><td>Flòta de la Mar Sahariana</td></tr>
-<tr><td>L'Estòc</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under Construction (est. Summer 1936)</td><td>Escadra de l'Artic</td></tr>
-<tr><td>La Partesana</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under Construction (est. Summer 1936)</td><td>Flòtilha de la Mar Tetis</td></tr>
+<tr><td>L'Alabarda</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under construction (est. Spring 1936)</td><td>-</td></tr>
+<tr><td>La Maça</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under construction (est. Summer 1936)</td><td>-</td></tr>
+<tr><td>L'Estòc</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under Construction (est. Summer 1936)</td><td>-</td></tr>
+<tr><td>La Partesana</td><td>Sabre-class</td><td>Fleet destroyer</td><td>Under Construction (est. Summer 1936)</td><td>-</td></tr>
 <tr><td>L'Alèrta</td><td>L'Alèrta-class</td><td>Fleet destroyer</td><td>Under construction (est. Autumn 1936)</td><td>-</td></tr>
 <tr><td>Lo Leugièr</td><td>L'Alèrta-class</td><td>Fleet destroyer</td><td>Under construction (est. Autumn 1936)</td><td>-<br></td></tr>
 <tr><td>Lo Vivoç</td><td>L'Alèrta-class</td><td>Fleet destroyer</td><td>Under construction (est. Winter 1936)</td><td>-</td></tr>
