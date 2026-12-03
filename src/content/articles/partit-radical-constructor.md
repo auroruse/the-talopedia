@@ -61,7 +61,7 @@ The PRC combines 19th century civic humanism with 20th century social modernisat
 Edouard Delmas is an experienced local politician famed for a calm debating style. He has strong links with both teaching unions and country mayors. He brings together the two major strands of the PRC:
 
 - **Liberal Municipalist Wing:** Based largely within the Upper House and in provincial centres, this group emphasises the importance of maintaining an even council finances, private property and free enterprise alongside careful regulation of central government bodies.
-- **Social Radical Wing:** Most pronounced in Barcino, Marsillia and along river industrial areas, this wing supports enhanced workers’ rights, increased public spending and ad hoc joint working with the centre-left **Union Autonomista e Social-Democrata (UASD)** on individual policy issues.
+- **Social Radical Wing:** Most pronounced in Barcino, Massilia and along river industrial areas, this wing supports enhanced workers’ rights, increased public spending and ad hoc joint working with the centre-left **Union Autonomista e Social-Democrata (UASD)** on individual policy issues.
 
 ### Position in Caresturian Politics
 
