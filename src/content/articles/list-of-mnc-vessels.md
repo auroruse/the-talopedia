@@ -12,7 +12,7 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 ### Battleships
 
 <table class="sortable">
-<tr><th>Ship Name</th><th>Ship Class</th><th>Type</th><th>Commision Date</th><th>Fleet</th></tr>
+<tr><th>Ship Name</th><th>Ship Class</th><th>Type</th><th>Commission Date</th><th>Fleet</th></tr>
 <tr><td>Septimània</td><td>Septimània-class</td><td>Modernized dreadnought</td><td>19 November 1913 (modernized 1928)</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Lengadòc</td><td>Septimània-class</td><td>Modernized dreadnought</td><td>1 August 1914 (modernized 1929)</td><td>Escadra de la Mar Intèrna</td></tr>
 <tr><td>Gasconha</td><td>Septimània-class</td><td>Modernized dreadnought</td><td>15 June 1915 (modernized 1930)</td><td>Escadra de la Mar Intèrna</td></tr>
@@ -68,7 +68,7 @@ The following list of ships of the [[marina-nacionala-caresturiana|Marina Nacion
 <tr><td>Constància</td><td>Besièrs-class</td><td>Light cruiser (flotilla leader)</td><td>22 May 1929</td><td>Flòta de la Mar Sahariana</td></tr>
 <tr><td>Nimes</td><td>Besièrs-class</td><td>Light cruiser (flotilla leader)</td><td>14 October 1929</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>Tarracon</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>16 March 1933</td><td>Escadra de la Mar Intèrna</td></tr>
-<tr><td>Montalban</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>8 September 1933</td><td>Flòta de la Mar Saharian</td></tr>
+<tr><td>Montalban</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>8 September 1933</td><td>Flòta de la Mar Sahariana</td></tr>
 <tr><td>Caors</td><td>Tarracon-class</td><td>Light cruiser (flotilla leader)</td><td>24 January 1934</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>Llerde</td><td>Tarracon-class</td><td>Light cruiser (flotilla leader)</td><td>19 June 1934</td><td>Flòtilha de la Mar Tetis</td></tr>
 <tr><td>Arle</td><td>Tarracon-class</td><td>Light cruiser (squadron scout)</td><td>12 November 1934</td><td>Escadra de la Mar Intèrna</td></tr>
