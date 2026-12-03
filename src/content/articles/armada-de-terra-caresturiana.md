@@ -1,6 +1,6 @@
 ---
 title: "Armada de Tèrra Caresturiana"
-sidebarTitle: "Caresturian Army"
+sidebarTitle: "Caresturian Ground Forces"
 nativeTitle: "Armada de Tèrra Caresturiana"
 type: military
 nation: carestur
@@ -45,7 +45,7 @@ The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/4wtBN6MM/bellegarde-updated.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
 
 - *I Corps d’Armada* (Tolosa): Strategic reserve. Includes 4 motorised infantry divisions and *1a Brigada Leugièra Mecanizada*.
-- *II Corps d’Armada* (Marsillia): Southern *and* Mare Internum coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Marselha and Ais de Provença.
+- *II Corps d’Armada* (Masillia): Southern *and* Mare Internum coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Masillia and Ais de Provença.
 - *III Corps d’Armada* (Barcino): Eastern Pyrenees and Septimanian border force. Includes fortress infantry regiments and mountain *Caçaires Pirenencs* brigades.
 - *IV Corps d’Armada* (Bordigal): Western Pyrenees and Gulf of Euscara defence. Provides defence for Arctic ports and western mountain passes.
 - *Comandament Territorial de Numidia* (Algernon): Has a force of 45,000 comprising 3 colonial infantry brigades, Algernon and Bogia coast defence batteries and motorised *Companhiás Saharianas* which patrol the *Territòris del Sud* region centred on Al-Sabkha in the desert.
@@ -65,7 +65,7 @@ Personnel fall into four legally recognised classes: *Tropa* (Enlisted), *Sotz-O
 <tr><td></td><td>Lòctenent-Colonel</td><td>Four alternating bars</td><td>Deputy Regimental Commander; Chief of Divisional Staff</td></tr>
 <tr><td></td><td>Comandant</td><td>Three gold/silver bars</td><td>Infantry or Artillery Battalion</td></tr>
 <tr><td>Officièrs Subaltèrnes</td><td>Capitani</td><td>Three narrow bars</td><td>Company, Squadron, or Battery</td></tr>
-<tr><td></td><td>Lòctenent</td><td>Two narrow bars</td><td>Platoon or Deputy Company Commander</td></tr>
+<tr><td></td><td>Luòctenent</td><td>Two narrow bars</td><td>Platoon or Deputy Company Commander</td></tr>
 <tr><td></td><td>Sotz-Lòctenent</td><td>One narrow bar</td><td>Junior Platoon Leader</td></tr>
 <tr><td>Sotz-Officièrs</td><td>Major</td><td>Gold braid with scarlet piping</td><td>Senior Regimental Warrant NCO</td></tr>
 <tr><td></td><td>Adjudant-Cap</td><td>Silver braid with scarlet stripe</td><td>Battalion Senior NCO</td></tr>
