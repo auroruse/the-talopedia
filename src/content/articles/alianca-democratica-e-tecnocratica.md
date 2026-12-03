@@ -37,7 +37,7 @@ The ADT is headed by Marcelin Rouanet who took over from Jean-Baptiste Cazals, t
 
 #### Post-war Foundation (1921-1927)
 
-Although the Orthodox Castelnaudist have traditionally been led by the Patrimonial elite, the swift industrialisation of Carestur's cities (Barcino, Marsillia and Bordigal) during and following the Great War emphasised profound generational and ideological differences within the ruling class. Young professionals including civil engineers, economists and railway managers, as well as centre-left deputies, maintained that the 19th century patrimonialist approach to government was inappropriate for tackling contemporary issues such as electricity, financial and labour market reform.
+Although the Orthodox Castelnaudist have traditionally been led by the Patrimonial elite, the swift industrialisation of Carestur's cities (Barcino, Massilia and Bordigal) during and following the Great War emphasised profound generational and ideological differences within the ruling class. Young professionals including civil engineers, economists and railway managers, as well as centre-left deputies, maintained that the 19th century patrimonialist approach to government was inappropriate for tackling contemporary issues such as electricity, financial and labour market reform.
 
 In 1921, progressive groups combined various local civic leagues and technical bodies in Tolosa to form the *Aliança Democratica e Tecnocratica*. The ADT set out to be a centre-right modernising party. Whilst strongly supporting both free enterprise and respect for the constitution, it was prepared to utilise organised state technical and economic resources in order to further the country’s progress.
 
@@ -62,7 +62,7 @@ The ADT is the leading Neo-Castelnaudist party which adapts Armand Castelnaud's 
 
 In addition to the Prime Minister (Jean-Baptiste Cazals) who sets the Government’s policy, Marcelin Rouanet, the party leader, is responsible for ensuring party control within Parliament and also for the national party structure. There are two main wings:
 
-- **Technocratic Planning Wing:** This group is closely associated with the Prime Minister, and with the engineering academies and city planners of Barcino, Tolosa and Marsillia. It advocates a strongly controlled state-led industrial strategy together with major public sector development.
+- **Technocratic Planning Wing:** This group is closely associated with the Prime Minister, and with the engineering academies and city planners of Barcino, Tolosa and Massilia. It advocates a strongly controlled state-led industrial strategy together with major public sector development.
 - **Liberal Republican Wing:** This wing is centred on the Bordigal based seafarers, the banking community and centre-left country representatives. It emphasises budget control, free trade, the rule of law and parliamentary oversight of government departments.
 
 ### Position in Caresturian Politics

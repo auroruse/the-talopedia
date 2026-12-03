@@ -45,7 +45,7 @@ The *Estat Major de l’Armada de Tèrra* based in Tolosa, commanded by General 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/4wtBN6MM/bellegarde-updated.png" alt="Théodore-Antòni Bellegarde, 1936"><figcaption>Théodore-Antòni Bellegarde, 1936</figcaption></figure>
 
 - *I Corps d’Armada* (Tolosa): Strategic reserve. Includes 4 motorised infantry divisions and *1a Brigada Leugièra Mecanizada*.
-- *II Corps d’Armada* (Masillia): Southern *and* Mare Internum coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Masillia and Ais de Provença.
+- *II Corps d’Armada* (Massilia): Southern *and* Mare Internum coast defence. Supervises Provençal infantry divisions and heavy coast defence batteries which defend Masillia and Ais de Provença.
 - *III Corps d’Armada* (Barcino): Eastern Pyrenees and Septimanian border force. Includes fortress infantry regiments and mountain *Caçaires Pirenencs* brigades.
 - *IV Corps d’Armada* (Bordigal): Western Pyrenees and Gulf of Euscara defence. Provides defence for Arctic ports and western mountain passes.
 - *Comandament Territorial de Numidia* (Algernon): Has a force of 45,000 comprising 3 colonial infantry brigades, Algernon and Bogia coast defence batteries and motorised *Companhiás Saharianas* which patrol the *Territòris del Sud* region centred on Al-Sabkha in the desert.

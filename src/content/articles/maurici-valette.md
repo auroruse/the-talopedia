@@ -42,7 +42,7 @@ During the early 1920s, Valette practiced law briefly in Tolosa before turning f
 
 <figure class="float float-right r-1x1" style="width:300px"><img src="https://i.imgur.com/FFePU0V.jpeg" alt="***Valette at the Editorial Desk of* L'Espasa Meridiana**"><figcaption>***Valette at the Editorial Desk of* L'Espasa Meridiana**</figcaption></figure>
 
-In 1926, Valette joined disaffected veterans' associations and nationalist student groups in Tolosa and **Marsillia** to establish ***Accion Meridiana***, assuming sole executive direction of the movement. That same year, he founded the party organ ***L'Espasa Meridiana***, serving as its chief editorialist and political director. Under Valette's leadership, Accion Meridiana expanded rapidly as an extra-parliamentary league, organizing uniformed youth sections (*Joventuts Meridianas*) and staging mass demonstrations against cabinet instability and industrial strikes in **Barcino** and **Marsillia.**
+In 1926, Valette joined disaffected veterans' associations and nationalist student groups in Tolosa and **Massilia** to establish ***Accion Meridiana***, assuming sole executive direction of the movement. That same year, he founded the party organ ***L'Espasa Meridiana***, serving as its chief editorialist and political director. Under Valette's leadership, Accion Meridiana expanded rapidly as an extra-parliamentary league, organizing uniformed youth sections (*Joventuts Meridianas*) and staging mass demonstrations against cabinet instability and industrial strikes in **Barcino** and **Massilia.**
 
 ### Fourth Republic and Parliamentary Leadership (1934-Present)
 
@@ -56,7 +56,4 @@ As Leader of *Accion Meridiana* and chairman of its parliamentary caucus, Valett
 
 Valette's political doctrine blends integral Caresturian nationalism, traditionalist social hierarchy, and state corporatism:
 
-- **Anti-Parliamentarism:** Valette argues that multi-party legislatures inherently fracture national unity and favor sectional interests over state authority, advocating instead for a strong, non-partisan executive supported by consultative professional estates.
-- **Corporatist Economics:** Rejecting both the democratic socialism of the 
-***Partit Socialista Obrièr Caresturian*** **(PSOC) and the orthodox financial liberalism of the** **FRP**, he favors compulsory, state-arbitrated syndicates uniting employers and workers alongside strict tariff protection for domestic agriculture and industry.
-- **Colonial Integration:** Valette opposes administrative devolution in overseas territories, maintaining that **Numidia** must remain an indivisible department governed directly from Tolosa under metropolitan legal supremacy.
+- **Anti-Parliamentarism:** Valette argues that multi-party legislatures inherently fracture national unity and favor sectional interests over state authority, advocating instead for a strong, non-partisan executive supported by consultative professional estates. - **Corporatist Economics:** Rejecting both the democratic socialism of the  ***Partit Socialista Obrièr Caresturian*** **(PSOC) and the orthodox financial liberalism of the** **FRP**, he favors compulsory, state-arbitrated syndicates uniting employers and workers alongside strict tariff protection for domestic agriculture and industry. - **Colonial Integration:** Valette opposes administrative devolution in overseas territories, maintaining that **Numidia** must remain an indivisible department governed directly from Tolosa under metropolitan legal supremacy.

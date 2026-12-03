@@ -25,7 +25,7 @@ This ideology was first articulated as a cure to the parliamentary instability a
 
 ### Historical Origins
 
-Between 1874 and 1892 Armand Castelnaud would have developed his theory in Tolosa and Pestelliére, in a time of rapid industrial expansion in the coastal metropolises, especially Barcino, Marsillia and Bordigal, and of repeated collapse of coalition cabinets in the Caresturian legislature. Before entering public administration, the Rumaic legal historian Castelnaud argued that modern parliamentary systems were structurally fatally divided between legislative assemblies with formal legality but no decisive power, and weak executives without moral standing above party factions.
+Between 1874 and 1892 Armand Castelnaud would have developed his theory in Tolosa and Pestelliére, in a time of rapid industrial expansion in the coastal metropolises, especially Barcino, Massilia and Bordigal, and of repeated collapse of coalition cabinets in the Caresturian legislature. Before entering public administration, the Rumaic legal historian Castelnaud argued that modern parliamentary systems were structurally fatally divided between legislative assemblies with formal legality but no decisive power, and weak executives without moral standing above party factions.
 
 In his seminal treatise, *De l'Autoritat e de l'Empèri* (On Authority and Command) of 1876, Castelnaud dismissed both hereditary monarchy and unbridled parliamentarism. He proposed instead a modernized classical republic, modeled on the early Rumaic Principate and adapted to an industrialized state.
 

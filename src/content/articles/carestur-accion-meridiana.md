@@ -41,7 +41,7 @@ In the [[parliament-of-carestur]], Accion Meridiana sits in hardline opposition 
 
 ### Origins in the Interwar Leagues (1926-1934)
 
-Accion Meridiana emerged in **Tolosa** and **Marsillia** in 1926 out of disaffected Great War veterans' associations, monarchist-traditionalist societies, and radical nationalist student circles. Capitalizing on postwar sovereign debt crises, currency instability, and widespread industrial strikes under the **Third Caresturian Republic**, the movement blamed parliamentary democracy and socialist labor syndicates for national decline. Throughout the late 1920s and early 1930s, AM's uniformed street sections frequently clashed with militant trade unions in industrial centers such as **Barcino**, and **Marsillia.**
+Accion Meridiana emerged in **Tolosa** and **Massilia** in 1926 out of disaffected Great War veterans' associations, monarchist-traditionalist societies, and radical nationalist student circles. Capitalizing on postwar sovereign debt crises, currency instability, and widespread industrial strikes under the **Third Caresturian Republic**, the movement blamed parliamentary democracy and socialist labor syndicates for national decline. Throughout the late 1920s and early 1930s, AM's uniformed street sections frequently clashed with militant trade unions in industrial centers such as **Barcino**, and **Massilia.**
 
 <figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/yVPDrxW.jpeg" alt="***Front Page of* L'Espasa Meridiana**"><figcaption>***Front Page of* L'Espasa Meridiana**</figcaption></figure>
 
@@ -77,7 +77,7 @@ and propagates its platform through its daily newspaper, ***L'Espasa Meridiana**
 
 Despite its small national vote share, AM maintains distinct regional pockets of strength:
 
-**Metropolitan Carestur:** Draws support from conservative rentiers, traditionalist professionals, and nationalist circles in resort cities such as **Marsillia**, and **Tolosa**, as well as border districts wary of external instability.
+**Metropolitan Carestur:** Draws support from conservative rentiers, traditionalist professionals, and nationalist circles in resort cities such as **Massilia**, and **Tolosa**, as well as border districts wary of external instability.
 
 **Autonomous Numidia:** Enjoys disproportionate influence among hardline European *colon* landowners and urban settler militants in **Algernon**, where its opposition to indigenous political representation resonates strongly.
 
