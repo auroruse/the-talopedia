@@ -37,7 +37,7 @@ EMFA was created on 12th July 1934 following the constitution of the Fourth Repu
 
 ### History
 
-During the Third Republic (1875-1934) Carestur did not have a centralised military command. There were two separate bodies responsible for defence strategy; the Army General Staff based in Tolosa and the Admiralty Board based in Marsillia. Even the colonial Armada de Numidia maintained its own command system in Southern Evria and had little integration with home-based defence establishments. Moreover, local defence was largely in the hands of autonomous provincial militias. The Caresturian Air Force was not even recognised as a separate service until 1933 and therefore had no voice in integrated defence strategy formulation.
+During the Third Republic (1875-1934) Carestur did not have a centralised military command. There were two separate bodies responsible for defence strategy; the Army General Staff based in Tolosa and the Admiralty Board based in Massilia. Even the colonial Armada de Numidia maintained its own command system in Southern Evria and had little integration with home-based defence establishments. Moreover, local defence was largely in the hands of autonomous provincial militias. The Caresturian Air Force was not even recognised as a separate service until 1933 and therefore had no voice in integrated defence strategy formulation.
 
 #### The July 1934 Reorganization
 
@@ -67,7 +67,7 @@ EMFA is structured including a secretariat and four joint bureaux. These are sup
 - **Primièr Burèu (Personnel and Mobilisation):** Oversees the 19-year-old annual conscription process, officer training college admissions and develops mobilisation schedules for the 585,000 member Active Reserve and technical civil defence force.
 - **Segond Burèu (Military Intelligence and Reconnaissance):** Directs strategic intelligence, cryptographic security, naval and aerial reconnaissance across the *Mare Internum*, and cartographic surveys of border zones and the *Territòris del Sud*.
 - **Tresen Burèu (Operations, Doctrine and Fortifications):** Prepares national defence and armed neutrality strategies. It also organises combined fleet and air force manoeuvres, and is in charge of the preparedness of the Pyrenean, Alpine and coastal defences.
-- **Quatren Burèu (Logistics, Transport and Normalisation):** controls key rail routes between Tolosa, Barcino, Marsillia and Bordigal. It also regulates the storage of oil and ordnance and liaises with the *Conselh Superior de la Competéncia* on the normalisation of military equipment.
+- **Quatren Burèu (Logistics, Transport and Normalisation):** controls key rail routes between Tolosa, Barcino, Massilia and Bordigal. It also regulates the storage of oil and ordnance and liaises with the *Conselh Superior de la Competéncia* on the normalisation of military equipment.
 
 #### Subordinate Operational Commands
 
