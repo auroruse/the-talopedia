@@ -27,7 +27,7 @@ infobox:
 
 The *Marina Nacionala Caresturiana* (MNC), also known as the Caresturian Navy, is the Caresturian Armed Force's naval element. Founded in July 1934 as part of the 1934 Constitutional Reform, which amalgamated the maritime provincial authorities for the Gulf Euscara and *Mare Internum* and naval bodies of the former colonial Armada de Numidia, the MNC has the role of protecting Carestur's four different coastal regions, ensuring the security of key sea lanes and promoting Carestur's principle of military neutrality in both Western and Southern Evria.
 
-In 1936, the MNC employes 118,000 personnel and has a fleet of 251 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat-Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
+In 1936, the MNC employs 118,000 personnel and has a fleet of 251 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
 
 ### History and Doctrine
 
@@ -86,7 +86,7 @@ The MNC has a 5 star system. Commissioned line officers wear gold coloured strip
 <table class="sortable">
 <tr><th>Vessel / Aircraft Type</th><th>Active (1936)</th><th>Building</th><th>Specifications & Notes</th></tr>
 <tr><td>Battleships</td><td>6</td><td>4</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 8×330 mm guns); four fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
-<tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>2</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; two fleet carrier under construction</td></tr>
+<tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>2</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; two fleet carriers under construction</td></tr>
 <tr><td>Heavy Cruisers</td><td>10</td><td>4</td><td>10,000 tons; 8×203 mm guns; 32.5 knots</td></tr>
 <tr><td>Light Cruisers</td><td>18</td><td>6</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
 <tr><td>Destroyers</td><td>72</td><td>18</td><td>30 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 42 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
