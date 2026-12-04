@@ -80,9 +80,3 @@ Despite its small national vote share, AM maintains distinct regional pockets of
 **Metropolitan Carestur:** Draws support from conservative rentiers, traditionalist professionals, and nationalist circles in resort cities such as **Massilia**, and **Tolosa**, as well as border districts wary of external instability.
 
 **Autonomous Numidia:** Enjoys disproportionate influence among hardline European *colon* landowners and urban settler militants in **Algernon**, where its opposition to indigenous political representation resonates strongly.
-
-<table class="sortable">
-<tr><th>Chamber</th><th>Seats Won</th><th>Total Seats</th><th>Share</th><th>Parliamentary Status</th></tr>
-<tr><td>Assemblada Nacionala</td><td>29</td><td>577</td><td>5.0%</td><td>Hardline Right Opposition</td></tr>
-<tr><td>Conselh de la Republica</td><td>17</td><td>348</td><td>4.9%</td><td>Hardline Right Opposition</td></tr>
-</table>
