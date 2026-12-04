@@ -22,6 +22,7 @@ groups:
           - "alianca-democratica-e-tecnocratica|Alianca Democratica e Tecnocratica (ADT)"
           - "partit-radical-constructor|Partit Radical-Constructor (PRC)"
           - "union-autonomista-e-social-democrata|Union Autonomista e Social-Democrata (UASD)"
+          - "partit-socialista-obrier-caresturian|Partit Socialista Obrièr Caresturian"
       - label: "Elections in Carestur"
         items:
           - "1934-caresturian-general-elections|1934 General Elections"
