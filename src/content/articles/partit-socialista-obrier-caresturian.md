@@ -4,6 +4,7 @@ sidebarTitle: "Partit Socialista Obrièr Caresturian (PSOC)"
 type: organization
 nation: carestur
 authors: [carestur]
+movedFrom: [partit-socialista-obri-r-caresturian]
 infobox:
   - { image: "https://i.ibb.co/FLLqNtdf/PSOCnobg.png", caption: "Official Emblem of PSOC" }
   - { label: "Leader", value: "Camille Sebatier" }
