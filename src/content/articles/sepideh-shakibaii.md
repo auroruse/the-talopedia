@@ -105,7 +105,7 @@ He provided two assists in the second leg against Kinshu, rated 8.0, and scored 
 
 The competition - later renamed the Nations League - produced the run on which his international reputation principally rests.
 
-Varahmehr lost their opening match 2-1 to Côte de Saumon, Shakibaii scoring, and entered the lower bracket one defeat from elimination. Across the subsequent eight matches he scored the equaliser against Morozia that forced a shootout, rated 9.2; scored against Divia, rated 8.6; opened the scoring against Ponurvia; and recorded a brace and an assist against Tonkin from eleven chances created, taking a match rating of 10.0.
+Varahmehr lost their opening match 2-1 to Côte de Saumon, Shakibaii scoring, and entered the lower bracket one defeat from elimination. Across the subsequent eight matches he scored the equaliser against the Brestovi XI that forced a shootout, rated 9.2; scored against Divia, rated 8.6; opened the scoring against Ponurvia; and recorded a brace and an assist against Great Ai from eleven chances created, taking a match rating of 10.0.
 
 He was less prominent in several of the tournament's most celebrated results, rated 6.4 in the 1-0 win over Karjania, 7.0 against Alemannia and 6.8 in the victory over the Elysian State of Unity, a match in which Touraj Hayaii was rated 10.0. Varahmehr were eliminated by Seignid and finished fourth. Shakibaii shared the Golden Boot with Nichirin's Itoshi on six goals.
 
@@ -115,7 +115,7 @@ Varahmehr qualified seventh for the 1933 World Cup from a combined PFA-VAFC conf
 
 At the 1933 PFA Championship he took the tournament's highest average rating at 7.7, scored four goals and created twenty-six chances. Varahmehr were eliminated in the quarter-finals.
 
-In the 1933 Nations League he scored three goals across two legs against Morozia, including a brace in the second, and scored in the first leg against Rudania. He scored in the second leg of the victory over the Elysian State of Unity and again in defeat to Reino, which ended Varahmehr's involvement.
+In the 1933 Nations League he scored three goals across two legs against the Brestovi XI, including a brace in the second, and scored in the first leg against Rudania. He scored in the second leg of the victory over the Elysian State of Unity and again in defeat to Reino, which ended Varahmehr's involvement.
 
 ### 1934 World Cup
 
@@ -131,7 +131,7 @@ He recorded six goals, four assists, twenty-eight chances created and forty-one 
 
 Shakibaii was named the tournament's most valuable player, having played nine matches to a maximum of five by any higher-rated player. He finished first for chances created with twenty-three, added three goals and four assists, and recorded fifty-four defensive contributions.
 
-He scored in the 2-2 draw with Elvester that Varahmehr won on penalties, rated 8.6; scored twice and assisted once in a 5-1 win over East Kaukasos, rated 9.2; and assisted in the 3-1 victory over the Elysian State of Unity, rated 8.8. He was rated 5.9 and booked in the 4-0 win over Selmira. Varahmehr were eliminated on penalties by Nichirin, who won the competition.
+He scored in the 2-2 draw with Elvester that Varahmehr won on penalties, rated 8.6; scored twice and assisted once in a 5-1 win over Demâruz, rated 9.2; and assisted in the 3-1 victory over the Elysian State of Unity, rated 8.8. He was rated 5.9 and booked in the 4-0 win over Selmira. Varahmehr were eliminated on penalties by Nichirin, who won the competition.
 
 ### 1935 qualification
 
