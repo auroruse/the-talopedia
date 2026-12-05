@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+const { seasonText } = await import(path.join(ENGINE, 'scripts/pstats.mjs'));
 
 const ENGINE = path.resolve('../Avium Football Engine');
 const BUNDLE = path.join(ENGINE, 'test/engine.mjs');
@@ -43,7 +44,7 @@ const RENAMED = { EIV: { 'Ceneric Cynbeald': 'Cyneric Cynbeald' } };
 // The final table of each conference's qualifying league, keyed by team name.
 const qualifying = {};
 for (const [conf, dir] of [['E', 'eastern'], ['W', 'western']]) {
-  const md = fs.readFileSync(path.join(PSTATS, dir, '1935.md'), 'utf8');
+  const md = seasonText(path.join(PSTATS, dir, '1935.md'));   // seasons are .json since 5 December 2026 (engine scripts/pstats.mjs)
   const table = md.slice(md.indexOf('## Final Table'));
   for (const line of table.split('\n')) {
     const c = line.split('|').map((s) => s.trim());
