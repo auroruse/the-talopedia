@@ -27,7 +27,7 @@ infobox:
 
 ## Partit Radical-Constructor
 
-The ***Partit Radical-Constructor*** (**PRC**) is the leading centre party in the Republic of Carestur. Founded in 1901 by liberal lawyers, town modernisers and anti-clerical republicans, it remains an impartial party and thus operates as an autonomous intermediary between the ruling Castelnaudist bloc (**ADT-FRP**) and the opposition, which is both left-wing and far-right authoritarians.
+The ***Partit Radical-Constructor*** (**PRC**) is the leading centre party in the Republic of Carestur. Founded in 1901 by liberal lawyers, town modernisers and anti-clerical republicans, it remains an impartial party and thus operates as an autonomous intermediary between the ruling Castelnaudist bloc ([[alianca-democratica-e-tecnocratica|ADT]]-[[federacion-republicana-e-patrimoniala|FRP]]) and the opposition, which is both left-wing and far-right authoritarians.
 
 Under the guidance of experienced politician and ex-town mayor **Edouard Delmas**, the PRC is the second largest party in the Lower House with 110 members. It is also well represented in the Upper House with 66 members. Its influence is further strengthened by its extensive connections with mayors and departmental councillors.
 
@@ -54,17 +54,17 @@ The PRC combines 19th century civic humanism with 20th century social modernisat
 - **Pro-active involvement with the 1934 Order and Conselh Superior de la Competéncia:** Remaining impartial, the PRC promotes professional standards in the public sector and calls for legislation to define the role of the recently created *Conselh Superior de la Competéncia*. Delmas’ party wishes to see the Conselh’s economic and legal control as supplementary to, not a substitute for, the financial decision making powers of elected deputies and town councils.
 - **‘Constructor’ Social Liberalism:** Avoiding both socialist centralisation and free-wheeling monopolistic capitalism, the PRC is committed to socially beneficial development, co-operative farming credit, and graduated taxation. As well as promoting these, it also backs small business, self-employed people and family farming.
 - **Rigorous Civic Secularism (Laïcitat):** The PRC is Carestur’s most ardent supporter of state-run secular education and of strict secularism in general. Often, it is more progressive than the patrimonialist **[[federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimonala]] (FRP)** on this issue.
-- **Realistic Imperial Modernisation:** On Autonomous Numidia, unlike [[carestur-accion-meridiana|Accion Meridiana]]’s (AM) repressive colonialist stance, and in contrast to calls for instant decolonisation, the PRC favours a slow process of local government devolution. It also advocates agricultural development at a local level and enhanced local government for both inland and coastal areas.
+- **Realistic Imperial Modernisation:** On Autonomous Numidia, unlike [[carestur-accion-meridiana|Accion Meridiana’s (AM)]] repressive colonialist stance, and in contrast to calls for instant decolonisation, the PRC favours a slow process of local government devolution. It also advocates agricultural development at a local level and enhanced local government for both inland and coastal areas.
 
 ### Leadership and Factional Balance
 
 Edouard Delmas is an experienced local politician famed for a calm debating style. He has strong links with both teaching unions and country mayors. He brings together the two major strands of the PRC:
 
 - **Liberal Municipalist Wing:** Based largely within the Upper House and in provincial centres, this group emphasises the importance of maintaining an even council finances, private property and free enterprise alongside careful regulation of central government bodies.
-- **Social Radical Wing:** Most pronounced in Barcino, Massilia and along river industrial areas, this wing supports enhanced workers’ rights, increased public spending and ad hoc joint working with the centre-left **Union Autonomista e Social-Democrata (UASD)** on individual policy issues.
+- **Social Radical Wing:** Most pronounced in Barcino, Massilia and along river industrial areas, this wing supports enhanced workers’ rights, increased public spending and ad hoc joint working with the centre-left [[union-autonomista-e-social-democrata|Union Autonomista e Social-Democrata (UASD)]] on individual policy issues.
 
 ### Position in Caresturian Politics
 
-The PRC has 110 and 66 members in the Lower and Upper Houses, and acts as the key centre party in the 1936 Caresturian parliament. Although Delmas refuses to join either of the other parties, its deputies often support Prime Minister **Jean-Baptiste Cazals**’ ADT-FRP administration on issues including transport, education and law enforcement. It also votes with the centre-left UASD for legislation relating to local government and social security.
+The PRC has 110 and 66 members in the Lower and Upper Houses, and acts as the key centre party in the 1936 Caresturian parliament. Although Delmas refuses to join either of the other parties, its deputies often support Prime Minister **Jean-Baptiste Cazals**’ ADT-FRP administration on issues including transport, education and law enforcement. It also votes with the centre-left [[union-autonomista-e-social-democrata|UASD]] for legislation relating to local government and social security.
 
-However, the PRC’s impartiality does not apply to subversion. Delmas continually backs legislation that seeks to suppress the urban paramilitaries of [[maurici-valette]]’s far-right Accion Meridiana (AM) party. It also opposes any people’s front coalition with revolutionary **Partit Comunista e Sindicalista Caresturian (PCSC).**
+However, the PRC’s impartiality does not apply to subversion. Delmas continually backs legislation that seeks to suppress the urban paramilitaries of [[maurici-valette]]’s far-right Accion Meridiana (AM) party. It also opposes any people’s front coalition with revolutionary [[partit-comunista-e-syndicalista-caresturian|Partit Comunista e Syndicalista Caresturian (PCSC)]].

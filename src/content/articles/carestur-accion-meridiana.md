@@ -12,8 +12,8 @@ infobox:
       - "1926 (as a league)"
       - "1934 (reorganized as a political party)"
   - { label: "Headquarters", value: "Tolosa, Republic of Carestur" }
-  - { label: "Newspaper", value: "L'Espasa Meridiana" }
-  - { label: "Youth Wing", value: "Joventuts Meridianas" }
+  - { label: "Newspaper", value: "*L'Espasa Meridiana*" }
+  - { label: "Youth Wing", value: "*Joventuts Meridianas*" }
   - label: "Ideology"
     value:
       - "• Integral nationalism"
@@ -43,7 +43,7 @@ In the [[parliament-of-carestur]], Accion Meridiana sits in hardline opposition 
 
 Accion Meridiana emerged in **Tolosa** and **Massilia** in 1926 out of disaffected Great War veterans' associations, monarchist-traditionalist societies, and radical nationalist student circles. Capitalizing on postwar sovereign debt crises, currency instability, and widespread industrial strikes under the **Third Caresturian Republic**, the movement blamed parliamentary democracy and socialist labor syndicates for national decline. Throughout the late 1920s and early 1930s, AM's uniformed street sections frequently clashed with militant trade unions in industrial centers such as **Barcino**, and **Massilia.**
 
-<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/yVPDrxW.jpeg" alt="***Front Page of* L'Espasa Meridiana**"><figcaption>***Front Page of* L'Espasa Meridiana**</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/yVPDrxW.jpeg" alt="Front Page of *L'Espasa Meridiana*"><figcaption>Front Page of *L'Espasa Meridiana*</figcaption></figure>
 
 ### Opposition to the 1934 Constitutional Settlement
 
@@ -57,11 +57,11 @@ Confronted with strict public-order statutes enforced by the new regime, which t
 
 <figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/eEP75oI.jpeg" alt="***Maurici Valette Speaking at the Tribune***"><figcaption>***Maurici Valette Speaking at the Tribune***</figcaption></figure>
 
-**Integral Nationalism and Executive Authoritarianism:** Accion Meridiana rejects liberal parliamentarism and political pluralism, advocating a centralized, authoritarian state ordered around traditional hierarchy, military strength, and cultural unity. Its doctrinal publications routinely attack both the ***Partit Socialista Obrièr Caresturian*** **(PSOC)** and the moderate republicanism of the **FRP** and **ADT**.
+**Integral Nationalism and Executive Authoritarianism:** Accion Meridiana rejects liberal parliamentarism and political pluralism, advocating a centralized, authoritarian state ordered around traditional hierarchy, military strength, and cultural unity. Its doctrinal publications routinely attack both the[[partit-socialista-obrier-caresturian|Partit Socialista Obrièr Caresturian (PSOC)]] and the moderate republicanism of the [[federacion-republicana-e-patrimoniala|FRP]] and [[alianca-democratica-e-tecnocratica|ADT]].
 
 **Economic Corporatism:** Opposing both Marxist class struggle and laissez-faire financial capitalism, AM promotes a corporatist economic model in which employers and workers are organized into state-supervised vertical syndicates, alongside high protective tariffs for Caresturian agriculture and heavy industry.
 
-Hardline Colonialism and Opposition to the *Acte d'Algernon*: A central pillar of AM's platform in 1936 is uncompromising opposition to the *Acte d'Algernon* of 23 January 1936 . The party condemns the transformation of Numidia into a self-governing Autonomous Territory, the establishment of a bilingual Assemblada Territoriala, and the recognition of Arabic and Berber as co-official languages, demanding instead the restoration of direct metropolitan rule and unrestricted European settlement.
+Hardline Colonialism and Opposition to the *Acte d'Algernon*: A central pillar of AM's platform in 1936 is uncompromising opposition to the *Acte d'Algernon* of 23 January 1936 . The party condemns the transformation of Numidia into a self-governing Autonomous Territory, the establishment of a bilingual *Assemblada Territoriala*, and the recognition of Arabic and Berber as co-official languages, demanding instead the restoration of direct metropolitan rule and unrestricted European settlement.
 
 ## Organization and Electoral Base
 

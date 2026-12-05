@@ -20,7 +20,7 @@ infobox:
       - "Constitutional Republicanism"
   - { label: "Political Position", value: "Center-right" }
   - { label: "Colors", value: "Cerulean Blue and White" }
-  - { label: "Coalition", value: "[[federacion-republicana-e-patrimoniala]]" }
+  - { label: "Coalition", value: "[[federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimoniala (FRP)]]" }
   - { section: "Parliament Share" }
   - { label: "Assemblada Nacionala", value: "162/577" }
   - { label: "Conselh de la Republica", value: "97/348" }
@@ -67,6 +67,6 @@ In addition to the Prime Minister (Jean-Baptiste Cazals) who sets the Government
 
 ### Position in Caresturian Politics
 
-The ADT has 162 and 97 seats in the Lower and Upper Houses respectively. It is the largest political party in the Republica de Carestur in 1936. Alongside Guilhem-Marie de Roquevert’s ***Federacion Republicana Patrimoniala*** (FRP) which has 98 and 59 Lower and Upper House seats respectively, the ADT is part of a ruling 260 and 156 seat Castelnaudist group in the Lower and Upper Houses. This group backs the cabinet of Prime Minister Cazals and President Henri-Laurent de Montcalm.
+The ADT has 162 and 97 seats in the Lower and Upper Houses respectively. It is the largest political party in the Republica de Carestur in 1936. Alongside Guilhem-Marie de Roquevert’s [[federacion-republicana-e-patrimoniala|Federacion Republicana Patrimoniala (FRP)]] which has 98 and 59 Lower and Upper House seats respectively, the ADT is part of a ruling 260 and 156 seat Castelnaudist group in the Lower and Upper Houses. This group backs the cabinet of Prime Minister Cazals and President Henri-Laurent de Montcalm.
 
 This alliance pairs an Orthodox Castelnaudist president and a Neo-Castelnaudist government. While there are occasional disagreements between the two about the extent of public sector expenditure and state involvement in the economy (the Neo-Castelnaudists of Cazals and Rouanet advocating more intervention than the FRP's economically cautious wing), they are in agreement about upholding the constitution against socialist syndicalism on the left and the combative populist-nationalism of the far right.
