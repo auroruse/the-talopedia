@@ -212,7 +212,7 @@ Whilst General Saint-Rémy was effectively defeating the country’s guerrilla m
 With no desire to come into conflict with town gendarmerie, huge numbers of workers from ports, transportation, trams, post offices, the towns’ council and trades embarked on the strike. Algernon, Montlionne, Tremecèn, Montagneau, Hippòne and Bougie were all brought to a standstill. Docks failed to function and customs duties ceased to be collected. Town councils also stopped working. Despite Saint-Rémy’s forces continuing to occupy key administrative and transport sites, it was evident to Tolosa that even if the army won in the hills, it could not re-establish proper urban administration simply by force.
 
 ## Resolution: 
-The *Acte d'Algernon* (December 1935 – January 1936)
+The Acte d'Algernon (December 1935 – January 1936)
 
 ### Fiscal Exhaustion and Moderate Mediation
 
