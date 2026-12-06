@@ -41,6 +41,8 @@ groups:
           - "list-of-mnc-vessels|MN Vessels"
       - label: "Military Installations in Carestur"
       - label: "Wars and Campaigns Involving Carestur"
+        items:
+          - "crisi-numidiana"
       - label: "Caresturian Military Personnel"
   - label: "Geography"
     rows:
