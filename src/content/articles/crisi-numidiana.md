@@ -211,8 +211,7 @@ Whilst General Saint-Rémy was effectively defeating the country’s guerrilla m
 
 With no desire to come into conflict with town gendarmerie, huge numbers of workers from ports, transportation, trams, post offices, the towns’ council and trades embarked on the strike. Algernon, Montlionne, Tremecèn, Montagneau, Hippòne and Bougie were all brought to a standstill. Docks failed to function and customs duties ceased to be collected. Town councils also stopped working. Despite Saint-Rémy’s forces continuing to occupy key administrative and transport sites, it was evident to Tolosa that even if the army won in the hills, it could not re-establish proper urban administration simply by force.
 
-## Resolution: 
-The Acte d'Algernon (December 1935 – January 1936)
+## Resolution: The Acte d'Algernon (December 1935 – January 1936)
 
 ### Fiscal Exhaustion and Moderate Mediation
 
@@ -222,7 +221,7 @@ In December 1935, the Cazals government was confronted with a serious financial 
 
 Ignoring attempts by colonists in the capital to block the process, President Henri-Laurent de Montcalm and Prime Minister Jean-Baptiste Cazals visited Algernon in mid-January 1936 to enact the organic law stipulated by Title VII of the 1934 Constitution. After extensive discussions held at the Governor's Palace with moderate Numidian, business and legal representatives, the President and Prime Minister affixed their signatures to this key piece of legislation during the late evening hours of 22 January 1936.
 
-Although initially referred to in early morning news reports as the Act of New Carthage, the legislation was officially gazetted on 23 January 1936 as the *Acte d'Algernon* having been rapidly approved by the *Conselh Superior de la Competéncia* both constitutionally and financially. Speaking to reporters in Algernon after signing the Act, President de Montcalm emphasised that it was now impossible to effectively administer a country containing fifty million people from across the sea by merely sending telegrams. He saw self-governance as key to the progressive development of administration and as fundamental to the maintenance of the integrity of the Republic.
+Although initially referred to in early morning news reports as the Act of New Carthage, the legislation was officially gazetted on 23 January 1936 as the *Acte d'Algernon* having been rapidly approved by the *Conselh Superior de la Competéncia* both constitutionally and financially. Speaking to reporters in Algernon after signing the Act, President de Montcalm emphasised that it was impossible to effectively administer a country containing fifty million people from across the sea by merely sending telegrams. He saw self-governance as key to the progressive development of administration and as fundamental to the maintenance of the integrity of the Republic.
 
 ### Constitutional Framework and Settlement
 
