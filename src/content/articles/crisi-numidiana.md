@@ -8,13 +8,8 @@ authors: [carestur]
 infobox:
   - { image: "https://i.ibb.co/mC871t8W/algernon1935.png\" alt=\"algernon1935", caption: "*Mass demonstration and general strike along the harbor boulevard of Algernon, November 1935.*" }
   - { label: "Date", value: "14 July 1931 - 23 January 1936" }
-  - { label: "Location", value: "Numidia (Littoral Cities, Tellian Atlas, High Plateaus, Aurès Mountains, and Northern Sahara)" }
-  - label: "Result"
-    value:
-      - "Military containment and constitutional settlement:"
-      - "• *Front Insurreccional Numidian* (FIN) militarily defeated in the interior highlands by October 1935"
-      - "• Termination of direct colonial rule"
-      - "• Promulgation of the *Acte d'Algernon* (23 January 1936)"
+  - { label: "Location", value: "Numidia" }
+  - { label: "Result", value: "Military containment and constitutional settlement" }
   - { section: "Belligerents" }
   - pair:
       - items:
