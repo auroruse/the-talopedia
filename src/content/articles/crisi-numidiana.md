@@ -139,7 +139,7 @@ On 1 June 1934 the Constitution of Carestur founded the Fourth Republic. It crea
 
 ### Stalled Legislation and the Secret Congress of Kabylia
 
-Whilst Title VII of the 1933 constitution enabled regional self-rule, the newly constituted minority government headed by Prime Minister Jean-Baptiste Cazals was initially most concerned with maintaining economic stability and adherence to metropolitan security regulations. Taking advantage of the government's slender parliamentary majority, pro-colonialists and conservative senators within the *Conselh de la Republica* were able to postpone the creation of Numidia's constitution until 1935.
+Whilst Title VII of the 1934 constitution enabled regional self-rule, the newly constituted minority government headed by Prime Minister Jean-Baptiste Cazals was initially most concerned with maintaining economic stability and adherence to metropolitan security regulations. Taking advantage of the government's slender parliamentary majority, pro-colonialists and conservative senators within the *Conselh de la Republica* were able to postpone the creation of Numidia's constitution until 1935.
 
 Convinced that the Fourth Republic would continue to implement 'modernised' forms of colonial control, a group of radical WWI veterans and subterranean action committees disengaged themselves from the legal nationalist movement. In February 1935, representatives from secret cells based in the Tellian Atlas, High Plateaux and Aurès regions met covertly in the wooded uplands to the south of Bougie. They then formed the *Front Insurreccional Numidian* (FIN).
 
