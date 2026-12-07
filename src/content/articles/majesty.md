@@ -16,7 +16,7 @@ infobox:
       - "Ground Operations"
       - "Air Operations"
       - "Naval Operations"
-  - { label: "Headquarters", value: "Varies, currently Site Volch'ye Logovo, Vostokiya" }
+  - { label: "Headquarters", value: "Varies, currently Site Volch'ye Logovo, Rudania" }
   - { section: "Leadership" }
   - { label: "Director", value: "[[cassandra-conway]]" }
   - { label: "Vice-Director", value: "[[goro-kurotowa]]" }

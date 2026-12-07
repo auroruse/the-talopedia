@@ -41,7 +41,7 @@ infobox:
       - "Muscovite Shipyards"
   - label: "Foreign Suppliers"
     value:
-      - "[[saint-testudera]]"
+      - "[[askurias]]"
       - "[[alemannia]]"
       - "Sylesyjo"
   - { label: "Annual Imports", value: "$2,608,000,000" }
@@ -77,11 +77,11 @@ Archer Maine, the Supreme Protector, serves as Commander-In-Chief of the Grand A
 
 The Grand Army operates through 5 unified combatant commands, each comprising forces from multiple military departments. Each service organizes, trains, and equips forces that are then presented to the unified combatant commands through service component commands. Each unified combatant command is responsible for the strategy, planning, operations, and policy within its designated area of operations. The Grand Army maintains 5 unified combatant commands:
 
-The **U.S. Sahara Command** (SAHARACOM), headquartered in Northgate and commanded by General of the Army Arianne Malloran, is responsible for the majority of the Unity State’s Saharan seaboard. SAHARACOM manages joint operations with Saint Testudera within the Western Sahara Sea and protects the industrial and political heartland of the ESU.
+The **U.S. Sahara Command** (SAHARACOM), headquartered in Northgate and commanded by General of the Army Arianne Malloran, is responsible for the majority of the Unity State’s Saharan seaboard. SAHARACOM manages joint operations with Askurias within the Western Sahara Sea and protects the industrial and political heartland of the ESU.
 
 The **U.S. Southern Command** (SOUTHCOM), headquartered in Fort Freedom and commanded by General Jebediah Stark, is responsible for the southern regions of the country, primarily focused on managing the long land border with Hollosend.
 
-The **U.S. Northern Command** (NORCOM) is headquartered in Charlotte and commanded by General William Peoples. It is responsible for the defense and management of the nation’s northern parts, including coordinating with Saint Testudera in the defense of the Sargassum Straits and management of the land border with the Thule Governorate.
+The **U.S. Northern Command** (NORCOM) is headquartered in Charlotte and commanded by General William Peoples. It is responsible for the defense and management of the nation’s northern parts, including coordinating with Askurias in the defense of the Sargassum Straits and management of the land border with the Thule Governorate.
 
 The **U.S. Expeditionary Command** (EXPOCOM), headquartered in the Port of Muscovite and commanded by Admiral of the Navy Anton Torres, is responsible for all Elysian expeditionary missions outside of its own borders. Most recently, it has been in charge of overseeing the expeditionary forces sent to assist Sylesyjo in its civil war.
 
