@@ -1,6 +1,6 @@
 ---
 title: "Akane Shikinami-Hoffmann"
-nativeTitle: "式波・ホフマン 茜"
+nativeTitle: "磯城濤・ホフマン 茜"
 type: character
 nation: nichirin
 infobox:
@@ -35,11 +35,12 @@ infobox:
       - "Kyoko Shikinami"
   - { label: "Alma Mater", value: "Kriegsschule Mürrental" }
   - { section: "Nichirian Name" }
-  - { label: "Kanji", value: "式波 茜" }
+  - { label: "Kanji", value: "磯城濤 茜" }
   - { label: "Aldrige Rōmaji", value: "Shikinami Akane" }
+  - { label: "Literal Meaning", value: "\"Great waves on the shore fortress, madder red.\"" }
 ---
 
-**Akane Margarethe Shikinami-Hoffmann** (式波・ホフマン 茜; born December 4, 1900) is a [[nichirin|Nichirian]] government official serving as Senior Shogunal Advisor and Chief Liaison Officer under Shogun [[masashi-miyamoto]]. Born to a Nichirian mother and an Arlbernian father, she served under the Arlbernian Staatsevidenzdienst during the Rudanian Civil War before entering Nichirian government service. Appointed Senior Shogunal Advisor and Chief Liaison Officer in June 1927, she is responsible for coordination between the Bakufu and foreign governments during diplomatic dialogue. Fluent in eight languages, including Nichirian, [[arverne|Arvernois]], [[rudania|Rudanian]], [[alemannia|Alemannian]], Vicilian, [[skjarnland|Skjarnish]], [[karjania|Karjanian]], and [[elvester|Elvesterian]], with working knowledge of Hezhouan, she is one of the most linguistically versatile diplomats in Nichirian government service.
+**Akane Margarethe Shikinami-Hoffmann** (磯城濤・ホフマン 茜; born December 4, 1900) is a [[nichirin|Nichirian]] government official serving as Senior Shogunal Advisor and Chief Liaison Officer under Shogun [[masashi-miyamoto]]. Born to a Nichirian mother and an Arlbernian father, she served under the Arlbernian Staatsevidenzdienst during the Rudanian Civil War before entering Nichirian government service. Appointed Senior Shogunal Advisor and Chief Liaison Officer in June 1927, she is responsible for coordination between the Bakufu and foreign governments during diplomatic dialogue. Fluent in eight languages, including Nichirian, [[arverne|Arvernois]], [[rudania|Rudanian]], [[alemannia|Alemannian]], Vicilian, [[skjarnland|Skjarnish]], [[karjania|Karjanian]], and [[elvester|Elvesterian]], with working knowledge of Hezhouan, she is one of the most linguistically versatile diplomats in Nichirian government service.
 
 ## Early Life and Education
 

@@ -1,6 +1,6 @@
 ---
 title: "Suiren Makinami"
-nativeTitle: "真希波 水蓮"
+nativeTitle: "巻波 水蓮"
 type: character
 nation: nichirin
 infobox:
@@ -36,12 +36,12 @@ infobox:
       - "Cecelia Sunderland"
   - { label: "Alma Mater", value: "Chūkyō Naval Academy" }
   - { section: "Nichirian Name" }
-  - { label: "Kanji", value: "真希波 水蓮" }
+  - { label: "Kanji", value: "巻波 水蓮" }
   - { label: "Aldrige Rōmaji", value: "Makinami Suiren" }
-  - { label: "Literal Meaning", value: "\"True hope amidst the waves, a water lotus.\"" }
+  - { label: "Literal Meaning", value: "\"Rolling waves, a water lotus.\"" }
 ---
 
-**Suiren Makinami** (真希波 水蓮; born March 31, 1894) is a [[nichirin|Nichirian]] naval officer and government official serving as Marshal-Admiral of the Maelstrom of the [[nichirian-navy]] (元帥渦潮提督, *Gensui-Uzushio-Teitoku*) and Senior Shogunal Advisor under Shogun [[masashi-miyamoto]]. She previously served as interim Minister of Foreign Affairs from December 1924 to March 1928. Makinami is notable for her rapid ascension to Marshal-Admiral at the age of twenty-one following the death of Admiral Nobumasa Kurosawa during the Attack on [[naginomiya]] Harbor, one of the youngest officers to hold supreme naval command in modern history. Before her combat record, she served on the 1913-14 NCH Fubuki Hyperborean expedition, one of 22 survivors from a crew of 42. Her reorganization of Nichirian naval forces following Kurosawa's death and her subsequent victories in the Valtherian theater against the Xing Empire established Nichirian naval dominance and secured critical supply routes that proved decisive in the conflict's outcome.
+**Suiren Makinami** (巻波 水蓮; born March 31, 1894) is a [[nichirin|Nichirian]] naval officer and government official serving as Marshal-Admiral of the Maelstrom of the [[nichirian-navy]] (元帥渦潮提督, *Gensui-Uzushio-Teitoku*) and Senior Shogunal Advisor under Shogun [[masashi-miyamoto]]. She previously served as interim Minister of Foreign Affairs from December 1924 to March 1928. Makinami is notable for her rapid ascension to Marshal-Admiral at the age of twenty-one following the death of Admiral Nobumasa Kurosawa during the Attack on [[naginomiya]] Harbor, one of the youngest officers to hold supreme naval command in modern history. Before her combat record, she served on the 1913-14 NCH Fubuki Hyperborean expedition, one of 22 survivors from a crew of 42. Her reorganization of Nichirian naval forces following Kurosawa's death and her subsequent victories in the Valtherian theater against the Xing Empire established Nichirian naval dominance and secured critical supply routes that proved decisive in the conflict's outcome.
 
 ## Early Life and Education
 
