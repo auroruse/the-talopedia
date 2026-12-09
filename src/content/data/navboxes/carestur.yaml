@@ -50,9 +50,11 @@ groups:
   - label: "People and Biographies"
     rows:
       - label: "Presidents of Carestur"
+        items:
+          - "henri-laurent-de-montcalm|Henri-Laurent de Montcalm"
       - label: "Prime Ministers of Carestur"
         items:
-          - "jean-baptiste-cazals|Jean-Baptiste Cazals"
+          - "jean-baptiste-cazals"
       - label: "Caresturian Politicians"
         items:
           - "maurici-valette"

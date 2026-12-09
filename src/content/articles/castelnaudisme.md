@@ -11,13 +11,13 @@ infobox:
   - { label: "Founded", value: "Late 19th Century (1874-1892), Third Republic of Carestur" }
   - { label: "Founder", value: "Armand Castelnaud (1824-1898)" }
   - { label: "Key Figures", value: "Armand Castelnaud, Henri-Laurent de Montcalm, Jean-Baptiste Cazals" }
-  - { label: "Influenced by", value: "Roman Republican constitutionalism, Saint-Simonianism, Auguste Comte's positivism, Bonapartism" }
+  - { label: "Influenced by", value: "Rumaic Republican constitutionalism, Saint-Simonianism, Auguste Comte's positivism, Bonapartism" }
   - { label: "Associated Parties", value: "*Federacion Republicana e Patrimoniala* (FRP), *Alianca Democratica e Tecnocratica* (ADT)" }
 ---
 
 ## Castelnaudisme
 
-***Castelnaudisme*** (English: Castelnaudism) is a Caresturian political philosophy and theory of statecraft developed in the late nineteenth century by the jurist, historian, and political theorist ***Armand Castelnaud*** (1824–1898). Grounded in classical Roman constitutional theory and nineteenth-century industrial positivism, the doctrine advocates the fusion of the Rumaic ideas of *auctoritas* (moral authority and civic legitimacy) and *imperium* (supreme executive command) in one single disciplined head of state, balanced by a non-political council of engineers and jurists tasked with steering national development.
+***Castelnaudisme*** (English: Castelnaudism) is a Caresturian political philosophy and theory of statecraft developed in the late nineteenth century by the jurist, historian, and political theorist ***Armand Castelnaud*** (1824–1898). Grounded in classical Rumaic constitutional theory and nineteenth-century industrial positivism, the doctrine advocates the fusion of the Rumaic ideas of *auctoritas* (moral authority and civic legitimacy) and *imperium* (supreme executive command) in one single disciplined head of state, balanced by a non-political council of engineers and jurists tasked with steering national development.
 
 <figure class="float float-right" style="width:250px"><img src="https://i.ibb.co/016S8kw/armand-castelnaud-nobg.png" alt="Armand Castelnaud (1824-1898)"><figcaption>Armand Castelnaud (1824-1898)</figcaption></figure>
 
@@ -33,7 +33,7 @@ In his seminal treatise, *De l'Autoritat e de l'Empèri* (On Authority and Comma
 
 #### 1. Synthesis of Auctoritas and Imperum
 
-The philosophical cornerstone of Castelnaudism is the institutional reunification of two distinct Roman concepts of power:
+The philosophical cornerstone of Castelnaudism is the institutional reunification of two distinct Rumaic concepts of power:
 
 - ***Imperium*** (Command): The express constitutional authority of the executive to enforce law, command the armed forces, direct the state administration, and act decisively in times of national emergency without obstruction by the legislature.
 - ***Auctoritas*** (Moral Authority) - The prestige, civic virtue, and public trust gained by integrity of character, fidelity to law, and visible service to the common good.
