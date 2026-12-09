@@ -51,6 +51,8 @@ groups:
     rows:
       - label: "Presidents of Carestur"
       - label: "Prime Ministers of Carestur"
+        items:
+          - "jean-baptiste-cazals|Jean-Baptiste Cazals"
       - label: "Caresturian Politicians"
         items:
           - "maurici-valette"
