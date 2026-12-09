@@ -32,7 +32,7 @@ In the **Parlament de Carestur**, Valette leads the 29-member Accion Meridiana p
 
 ### Early Life and Military Service
 
-Maurici Valette was born on 14 October 1888 in **Carcassona**, in the historical province of Languedoc, into a family of provincial magistrates and landowners. Educated at  Ecclesiarchic secondary schools in Carcassona, he moved to **Tolosa** in 1907 to study law and letters at the University of Tolosa. As a student, Valette frequented traditionalist literary circles and contributed essays to regional conservative periodicals criticizing the secularizing policies of the **Third Caresturian Republic**.
+Maurici Valette was born on 14 October 1888 in **Carcassona**, in the historical province of Lengadoc, into a family of provincial magistrates and landowners. Educated at  Ecclesiarchic secondary schools in Carcassona, he moved to **Tolosa** in 1907 to study law and letters at the University of Tolosa. As a student, Valette frequented traditionalist literary circles and contributed essays to regional conservative periodicals criticizing the secularizing policies of the **Third Caresturian Republic**.
 
 Following the outbreak of the [[great-war|Great War]] in 1914, Valette enlisted in the Caresturian infantry. He served along the northern frontier before being transferred to the Alpine sector in 1916, rising to the rank of lieutenant. Twice wounded by artillery shrapnel during the trench campaigns of 1917, he was decorated for valor and invalided out of active frontline service shortly before the 1918 armistice. Like many veterans of his generation, Valette returned to civilian life deeply alienated from the parliamentary class in Tolosa, which he blamed for diplomatic indecisiveness and postwar economic dislocation.
 
