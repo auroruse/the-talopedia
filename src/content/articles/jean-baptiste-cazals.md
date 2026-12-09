@@ -29,7 +29,7 @@ Cazals was educated in public finance and constitutional law in Tolosa. In the 1
 
 ### Early Life (1890-1918)
 
-Jean-Baptiste Cazals was born on 14 October 1890 in Albi, a Languedocian town renowned for both industry and administration. Growing up in a period of great development for Carestur’s southern rail network and coalfields, he was attracted to the relationship between civil engineering, economics and administration.
+Jean-Baptiste Cazals was born on 14 October 1890 in Albi, a Lengadocian town renowned for both industry and administration. Growing up in a period of great development for Carestur’s southern rail network and coalfields, he was attracted to the relationship between civil engineering, economics and administration.
 
 Cazals studied constitutional law and political economy at the University of Tolosa. His doctoral work was influenced by the later nineteenth century writings of Armand Castelnaud, notably *De l'Autoritat e de l'Empèri* (1876), and also by Saint-Simonian industrial doctrines. He obtained his doctorate in public finance and administration in 1913. His thesis analysed fiscal paralysis within bicameral parliaments.
 
