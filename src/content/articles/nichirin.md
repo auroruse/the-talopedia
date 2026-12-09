@@ -28,7 +28,7 @@ infobox:
     value:
       - "[[suiren-makinami]]"
       - "[[kanade-tachibana]]"
-      - "[[akane-shikinami-hoffmann]]"
+      - "[[akane-shikigami-hoffmann]]"
   - { label: "Legislature", value: "Rule by Decree" }
   - { label: "Formation", value: ":date[1603-06-22|ago]" }
   - { section: "Demographics" }

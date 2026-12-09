@@ -11,7 +11,7 @@ infobox:
     value:
       - "[[suiren-makinami]]"
       - "[[kanade-tachibana]]"
-      - "[[akane-shikinami-hoffmann]]"
+      - "[[akane-shikigami-hoffmann]]"
   - { section: "Personal Details" }
   - { label: "Nationality", value: "[[nichirin|Nichirian]]" }
   - label: "Born"
@@ -81,7 +81,7 @@ The trial of Yuriko Okamura opened on December 10, 1924, in the Grand Hall of th
 
 However, Masashi overrode the judgment from the bench, declaring Okamura guilty of treason, murder, and conspiracy, and ordered her execution at dawn. She was executed by firing squad on December 11, 1924. The decision to override a tribunal acquittal by Shogunal decree was without modern precedent in Nichirian legal history and drew significant commentary from legal scholars in the years that followed. Masashi appointed Makinami as interim Minister of Foreign Affairs the same day, a position she would hold concurrently with her existing offices for the following three years.
 
-<figure class="float float-left" style="width:320px"><img src="/assets/old-media/media/masashi-miyamoto-5.jpg" alt="Masashi and Chief Liaison Officer Akane Shikinami-Hoffmann during the Tōhara Conference, c. 1926. Marshal-Admiral Suiren Makinami visible in the background."><figcaption>Masashi and Chief Liaison Officer Akane Shikinami-Hoffmann during the Tōhara Conference, c. 1926. Marshal-Admiral Suiren Makinami visible in the background.</figcaption></figure>
+<figure class="float float-left" style="width:320px"><img src="/assets/old-media/media/masashi-miyamoto-5.jpg" alt="Masashi and Chief Liaison Officer Akane Shikigami-Hoffmann during the Tōhara Conference, c. 1926. Marshal-Admiral Suiren Makinami visible in the background."><figcaption>Masashi and Chief Liaison Officer Akane Shikigami-Hoffmann during the Tōhara Conference, c. 1926. Marshal-Admiral Suiren Makinami visible in the background.</figcaption></figure>
 
 ## Political Career
 
