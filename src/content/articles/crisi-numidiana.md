@@ -131,7 +131,7 @@ From May to September 1933, there were numerous street battles involving Fabre's
 
 ### Impact on the Convetion of Tolosa (1934)
 
-Physical disintegration of Numidia was in line with the physical clashes between the uniformed National Leagues and trade unions in Tolosa, Barcino and Marsillia. Thus the 1875 parliament was conclusively undermined. In Spring 1934, lawyers, chief civil engineers and progressive economists from the Meridian Renewal Movement organised the Tolosa Constitutional Convention. They used the Third Assembly's failure to solve the Numidian issue to demonstrate that an under-resourced and disunited parliament was no longer fit to rule an empire.
+Physical disintegration of Numidia was in line with the physical clashes between the uniformed National Leagues and trade unions in Tolosa, Barcino and Massilia. Thus the 1875 parliament was conclusively undermined. In Spring 1934, lawyers, chief civil engineers and progressive economists from the Meridian Renewal Movement organised the Tolosa Constitutional Convention. They used the Third Assembly's failure to solve the Numidian issue to demonstrate that an under-resourced and disunited parliament was no longer fit to rule an empire.
 
 On 1 June 1934 the Constitution of Carestur founded the Fourth Republic. It created an elected president who could dissolve parliament, simplified parliamentary procedures and formed the *Conselh Superior de la Competéncia*. Title VII of the new constitution specifically permitted the transformation of Numidia into an Autonomous Territory. This would be independently ruled by a dual language territorial parliament, and would transition from a colony directly administered by the mother country.
 
