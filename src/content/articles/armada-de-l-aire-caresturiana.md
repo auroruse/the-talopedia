@@ -36,7 +36,7 @@ Until July 1934, Caresturian military air power was subordinate to Army corps co
 Carestur's air strategy, as defined by the Aerial Modernisation and Air Defence Plan 1935-1939, is built around three aspects:
 
 - **Coastal Air Defence:** To defend Carestur's key port complexes and sea straits (including Barcino, Bordigal and the Tethys Sea passage at Cannas), a combination of fighter wings, radar early warning posts, searchlight batteries and heavy anti-aircraft (AAA) guns will be deployed.
-- **Armed Neutrality and Anti-Air Power:** To both prevent transgressions into Carestur and to rapidly launch counter-attacks on enemy air bases, the air force retains single-seaters, bi-plane multi-seater fighters (*multiplaças*) and medium bombers.
+- **Military Independence and Anti-Air Power:** To both prevent transgressions into Carestur and to rapidly launch counter-attacks on enemy air bases, the air force retains single-seaters, bi-plane multi-seater fighters (*multiplaças*) and medium bombers.
 - **Numidian and Saharan Air Projection:** Operating long-range colonial reconnaissance, bomber, and heavy transport squadrons out of **Al-Gilfah** (*Numidia*) to patrol the **Saharan Sea** littoral and maintain a permanent strategic air bridge between metropolitan Carestur and its southern territories.
 
 ### Organization and Air Command
