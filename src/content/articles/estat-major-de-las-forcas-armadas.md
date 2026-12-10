@@ -66,7 +66,7 @@ EMFA is structured including a secretariat and four joint bureaux. These are sup
 
 - **Primièr Burèu (Personnel and Mobilisation):** Oversees the 19-year-old annual conscription process, officer training college admissions and develops mobilisation schedules for the 585,000 member Active Reserve and technical civil defence force.
 - **Segond Burèu (Military Intelligence and Reconnaissance):** Directs strategic intelligence, cryptographic security, naval and aerial reconnaissance across the *Mare Internum*, and cartographic surveys of border zones and the *Territòris del Sud*.
-- **Tresen Burèu (Operations, Doctrine and Fortifications):** Prepares national defence and armed neutrality strategies. It also organises combined fleet and air force manoeuvres, and is in charge of the preparedness of the Pyrenean, Alpine and coastal defences.
+- **Tresen Burèu (Operations, Doctrine and Fortifications):** Prepares national defence and military independence strategies. It also organises combined fleet and air force manoeuvres, and is in charge of the preparedness of the Pyrenean, Alpine and coastal defences.
 - **Quatren Burèu (Logistics, Transport and Normalisation):** controls key rail routes between Tolosa, Barcino, Massilia and Bordigal. It also regulates the storage of oil and ordnance and liaises with the *Conselh Superior de la Competéncia* on the normalisation of military equipment.
 
 #### Subordinate Operational Commands
