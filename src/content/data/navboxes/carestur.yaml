@@ -15,6 +15,7 @@ groups:
       - label: "Government of the Fourth Republic"
         items:
           - "parliament-of-carestur"
+          - "conselh-superior-de-la-competencia|Conselh Superior de la Competéncia"
       - label: "Political Parties in Carestur"
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
@@ -51,7 +52,7 @@ groups:
     rows:
       - label: "Presidents of Carestur"
         items:
-          - "henri-laurent-de-montcalm|Henri-Laurent de Montcalm"
+          - "henri-laurent-de-montcalm"
       - label: "Prime Ministers of Carestur"
         items:
           - "jean-baptiste-cazals"
