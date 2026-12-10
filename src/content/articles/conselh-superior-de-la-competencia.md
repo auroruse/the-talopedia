@@ -39,9 +39,9 @@ Whilst in power during the Third Republic (1875-1934), parliamentary majorities 
 
 ### Composition and Appointment
 
-<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/1zaGmSuYDPHmmC6Jd3J0xv4HmkGQDvVg5=w2000" alt="&quot;Competence&quot; session with the EMFA, 1935"><figcaption>"Competence" session with the EMFA, 1935</figcaption></figure>
-
 The Council is composed of 36 Councillors of Competence (*Conselhièrs de la Competéncia*). Each councillor has a twelve year term of office and a third is replaced every four years. In order to avoid political influence, councillors are not allowed to be involved in elections, nor can they belong to political parties or act as directors of companies.
+
+<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/TBpPh0MN/competence-session.png" alt="&quot;Competence&quot; session with the EMFA, 1935"><figcaption>"Competence" session with the EMFA, 1935</figcaption></figure>
 
 There are four colleges of nine councillors each:
 
@@ -60,9 +60,9 @@ Under the 1934 Constitution, the Council has both a separate technical function 
 - **Statutory Fiscal Equilibrium and Actuarial Check**: The Council, in conjunction with the autonomous *Banca de Carestur*, reviews all yearly financial legislation and supplementary funding. Whilst the Council does not have the power to veto legislation on political grounds, it can declare a financially sound budget to be *incompeténcia financièra* if it believes that it is based on deficit financing, misappropriates special funds or endangers monetary stability. This results in the legislation being suspended until Parliament has rectified the financial imbalance.
 - **Technical Feasibility and Suspensive Veto**: Statutory instruments relating to key sectors including transport, ports, electricity, water and industry, require Council validation to confirm their technical viability. Should the Council deem legislation to be inappropriately designed or financially unsound it may then apply a suspensive veto. This sends the legislation back to Parliament together with compulsory technical analysis. A suspensive veto can only be overturned if both the National Assembly and Council of the Republic pass a two thirds majority vote.
 
-### Specialized Directorates
+<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/Qjhrr5cn/defense-directorate-meeting.png" alt="A meeting between council planners and the military with PM Cazals (standing, talking on the right), 1935"><figcaption>A meeting between council planners and the military with PM Cazals (standing, talking on the right), 1935</figcaption></figure>
 
-<figure class="float float-right" style="width:320px"><img src="https://lh3.googleusercontent.com/d/1V01uczI3O8O2Ngy8LLtADCIVIjLnDYCp=w2000" alt="A meeting between council planners and the military with PM Cazals (standing, talking on the right), 1935"><figcaption>A meeting between council planners and the military with PM Cazals (standing, talking on the right), 1935</figcaption></figure>
+### Specialized Directorates
 
 In addition to holding plenary sessions on both judiciary and finances, the Conselh Superior de la Competéncia has permanent directorates which manage inter-ministerial state strategic development:
 
