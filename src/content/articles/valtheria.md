@@ -8,9 +8,9 @@ infobox:
   - { label: "Land Area", value: "~31,900,000 km²" }
   - label: "Entities"
     value:
-      - "9 countries"
+      - "11 countries"
       - "7 dependencies"
-  - { label: "Largest City", value: "Ganjau, :flag[cahaya] Cahaya" }
+  - { label: "Largest City", value: "Ganjau, :flag[cahaya] Cahaya" }
   - { section: "Demographics" }
   - { label: "Population", value: "1926 Census" }
   - { label: "Total", sub: true, value: "2,271,177,000" }
@@ -22,4 +22,3 @@ infobox:
 ---
 
 **Valtheria** (/vælˈθɪəriə/, *VAL-theer-ee-uh*) is [[avium]]’s most populated and second-largest continent. In general terms, it is bounded on the west by the Hyperborean Ocean, on the north and east by the Eastern Panthalassan Ocean, and on the south by the watershed of the Ural Mountains. Valtheria exhibits immense diversity both between and within its various regions, encompassing a wide array of ethnicities, cultures, and ecosystems. Climatically, the continent spans several extremes, ranging from subarctic in Spatrya and Western [[nichirin]], tropical monsoon in the Ma Suli Peninsula, to semi-arid in its interior.
-
