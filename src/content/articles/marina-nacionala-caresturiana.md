@@ -15,7 +15,7 @@ infobox:
   - label: "Size"
     value:
       - "118,000 active personnel *(including Aeronavala and Fusilièrs Marins)*"
-      - "251 commissioned warships; 480 naval aircraft"
+      - "256 commissioned warships; 480 naval aircraft"
   - { label: "Headquarters", value: "*Palais de l'Amiraltat*, Tolosa" }
   - { label: "Colors", value: "Navy Blue, White, and Crimson" }
   - { label: "Chief of Naval Staff", value: "*Amiral* Raymond-Émile Delacroix" }
@@ -27,7 +27,7 @@ infobox:
 
 The *Marina Nacionala Caresturiana* (MNC), also known as the Caresturian Navy, is the Caresturian Armed Force's naval element. Founded in July 1934 as part of the 1934 Constitutional Reform, which amalgamated the maritime provincial authorities for the Gulf Euscara and *Mare Internum* and naval bodies of the former colonial Armada de Numidia, the MNC has the role of protecting Carestur's four different coastal regions, ensuring the security of key sea lanes and promoting Carestur's principle of military independence in both Western and Southern Evria.
 
-In 1936, the MNC employs 118,000 personnel and has a fleet of 251 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
+In 1936, the MNC employs 118,000 personnel and has a fleet of 256 ships. It possesses both a large blue-water fleet and regional coastal defence forces. The Ministry of Defence and the Defence Directorate of the *Conselh Superior de la Competéncia* are both involved in the management of defence strategy and procurement. Day-to-day command of the MNC is handled by the Naval General Staff (*Estat Major de la Marina*) under the leadership of the Chief of the General Staff (*Cap d'Estat Major de las Fòrças Armadas*, [[estat-major-de-las-forcas-armadas|EMFA]]).
 
 ### History and Doctrine
 
@@ -88,10 +88,10 @@ The MNC has a 5 star system. Commissioned line officers wear gold coloured strip
 <tr><td>Battleships</td><td>6</td><td>4</td><td>Four modernized dreadnoughts (26,500 tons; 10×305 mm guns) and two treaty battleships (30,000 tons; 8×330 mm guns); four fast battleships (35,000 tons; 8×380 mm guns) under construction</td></tr>
 <tr><td>Aircraft & Seaplane Carriers</td><td>3</td><td>2</td><td>One fleet aircraft carrier (22,000 tons; 42 aircraft) in the Mare Internum Fleet and two seaplane carriers (10,500 tons; 26 floatplanes each) assigned to the Saharan Sea and Arctic Fleets; two fleet carriers under construction</td></tr>
 <tr><td>Heavy Cruisers</td><td>10</td><td>4</td><td>10,000 tons; 8×203 mm guns; 32.5 knots</td></tr>
-<tr><td>Light Cruisers</td><td>18</td><td>6</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
-<tr><td>Destroyers</td><td>72</td><td>18</td><td>30 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 42 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
+<tr><td>Light Cruisers</td><td>19</td><td>5</td><td>7,400–8,000 tons; 9×152 mm guns; squadron scouts and flotilla leaders</td></tr>
+<tr><td>Destroyers</td><td>75</td><td>15</td><td>30 large destroyers (*còntra-torpilhaires*, 2,500 tons; 5×138 mm guns) and 42 fleet destroyers (*torpilhaires*, 1,550 tons; 4×120 mm guns)</td></tr>
 <tr><td>Submarines</td><td>76</td><td>20</td><td>32 long-range ocean submarines (1,420 tons submerged; Arctic and Saharan patrols) and 44 coastal submarines (650 tons submerged; Mare Internum and Tethys littoral defense)</td></tr>
-<tr><td>Colonial Sloops (*Avisos*)</td><td>24</td><td>6</td><td>2,000 tons; 3×138 mm guns; built for long-endurance patrols across the Saharan Sea and Numidian coast</td></tr>
+<tr><td>Colonial Sloops (*Avisos*)</td><td>25</td><td>5</td><td>2,000 tons; 3×138 mm guns; built for long-endurance patrols across the Saharan Sea and Numidian coast</td></tr>
 <tr><td>Minelayers & Patrol Craft</td><td>42</td><td>14</td><td>14 fast minelayers and escorts (900 tons) and 28 high-speed coastal patrol and torpedo boats guarding the Tethys corridor and harbor approaches</td></tr>
 <tr><td>Naval Aircraft (*Aeronavala*)</td><td>480</td><td>-</td><td>110 long-range flying boats and maritime patrol bombers, 95 carrier and coastal torpedo-bombers and fighters, and 75 shipboard catapult floatplanes</td></tr>
 </table>
