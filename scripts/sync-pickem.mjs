@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 const { seasonText } = await import(path.join(ENGINE, 'scripts/pstats.mjs'));
 
-const ENGINE = path.resolve('../Avium Football Engine');
+const ENGINE = path.resolve('../avium-football-engine');
 const BUNDLE = path.join(ENGINE, 'test/engine.mjs');
 const PRESET = path.join(ENGINE, 'src/presets/AVIUM.tsv');
 const PSTATS = path.join(ENGINE, 'public/avium/pstats');

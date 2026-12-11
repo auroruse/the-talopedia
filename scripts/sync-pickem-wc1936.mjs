@@ -12,10 +12,10 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-const ENGINE = path.resolve('../Avium Football Engine');
+const ENGINE = path.resolve('../avium-football-engine');
 const BUNDLE = path.join(ENGINE, 'test/engine.mjs');
 const PRESET = path.join(ENGINE, 'src/presets/AVIUM.tsv');
-const PREVIEW = path.resolve('../Avium Season Preview');
+const PREVIEW = path.resolve('../avium-season-preview');
 const DRAW = path.join(PREVIEW, 'wc_draw.json');
 const OUT = path.resolve('src/content/data/pickem-wc1936.json');
 const ART = path.resolve('public/assets/pickem/wc1936');

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FILES } from '../src/lib/map-data.mjs';
 
-const SIBLING = path.resolve('../Avium Map/src/data');
+const SIBLING = path.resolve('../avium-map/src/data');
 const OUT = path.resolve('.map-data');
 const RAW = 'https://raw.githubusercontent.com/auroruse/avium-map/main/src/data/';
 

@@ -17,7 +17,7 @@ import path from 'node:path';
 import { nations } from './registry.mjs';
 import { renderInline, esc } from './inline.mjs';
 
-const SIBLING = path.resolve('../Avium Map/src/data');
+const SIBLING = path.resolve('../avium-map/src/data');
 const FETCHED = path.resolve('.map-data');
 export const FILES = ['nations.tsv', 'cities.tsv', 'areas.json'];
 
