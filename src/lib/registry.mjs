@@ -137,7 +137,7 @@ function coordTable() {
 
 /** The Avium Map's own deep link. Nations and cities use different keys. */
 export const mapUrl = (name, kind = 'nation') =>
-  `https://auroruse.github.io/avium-map/#${kind}=${encodeURIComponent(name)}`;
+  `https://auroruse.github.io/avium-atlas/#${kind}=${encodeURIComponent(name)}`;
 
 export function coordsFor(...names) {
   const t = coordTable();

@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FILES } from '../src/lib/map-data.mjs';
 
-const SIBLING = path.resolve('../avium-map/src/data');
+const SIBLING = path.resolve('../avium-atlas/src/data');
 const OUT = path.resolve('.map-data');
-const RAW = 'https://raw.githubusercontent.com/auroruse/avium-map/main/src/data/';
+const RAW = 'https://raw.githubusercontent.com/auroruse/avium-atlas/main/src/data/';
 
 if (fs.existsSync(path.join(SIBLING, 'nations.tsv'))) process.exit(0);
 fs.mkdirSync(OUT, { recursive: true });
