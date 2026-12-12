@@ -6,7 +6,7 @@ type: event
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.imgur.com/SjvXjyH.jpeg", caption: "*Constitution of Carestur: Enacted June 1, 1934*" }
+  - { image: "https://files.catbox.moe/mm4wii.jpeg", caption: "*Constitution of Carestur: Enacted June 1, 1934*" }
   - { label: "Jurisdiction", value: "Republic of Carestur :img[https://i.imgur.com/ANOVVlW.png|outline]" }
   - { label: "Drafted", value: "Spring 1934" }
   - { label: "Authors", value: "Meridian Renewal Movement jurists and delegates" }
@@ -40,7 +40,7 @@ Under the Constitutional Laws of 1875, supreme authority had rested with the **T
 
 In response, a cross-partisan coalition of constitutional jurists, reformist economists, and senior civil engineers formed the **Meridian Renewal Movement**. Convening in Tolosa in the spring of 1934, the delegates of the **Constitutional Convention of Tolosa** drafted a single codified charter to replace the fragmented constitutional acts of the Third Republic. The completed text entered into force on **1 June 1934**, formally inaugurating the Fourth Republic.
 
-<figure><img src="https://i.imgur.com/8vlMYqY.jpeg" alt="***Delegates of the Meridian Renewal Movement, May 1934***"><figcaption>***Delegates of the Meridian Renewal Movement, May 1934***</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/6xiydo.jpeg" alt="*Delegates of the Meridian Renewal Movement, May 1934*"><figcaption>*Delegates of the Meridian Renewal Movement, May 1934*</figcaption></figure>
 
 ## Structure and Provisions
 
@@ -64,9 +64,9 @@ The Preamble affirms the republican traditions of the 1818 unification while emp
 
 **Title III** vests the direction of national policy and administration in the **Government**, headed by the **Prime Minister**. While appointed by the President, the Prime Minister and Cabinet remain collectively responsible to the National Assembly, creating a dual-executive structure in which the Government must maintain parliamentary confidence to legislate while operating under presidential arbitration.
 
-### Title IV: The Parliament
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/xltyc5.jpeg" alt="*The semicircular hemicycle of the Assemblada Nacionala in Tolosa*"><figcaption>*The semicircular hemicycle of the Assemblada Nacionala in Tolosa*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/GI8dmm0.jpeg" alt="***The semicircular hemicycle of the Assemblada Nacionala in Tolosa***"><figcaption>***The semicircular hemicycle of the Assemblada Nacionala in Tolosa***</figcaption></figure>
+### Title IV: The Parliament
 
 **Title IV** establishes a bicameral **Parliament of Carestur** consisting of two chambers:
 
@@ -86,8 +86,8 @@ One of the signature innovations of the 1934 charter, **Title VI** creates the *
 
 **Title VII** affirms the unitary administrative structure of Metropolitan Carestur while creating a distinct constitutional category for overseas territories. Under these provisions, Numidia was reorganized from a directly administered colony into a self-governing **Autonomous Territory**, governed in detail by an organic statute, the **Act of Algernon** of 23 January 1936;which established its 180-seat bilingual **Territorial Assembly**, dual-college electoral rules, the office of the **High Commissioner**, and statutory firewalls separating electoral parties from trade unions and paramilitary leagues.
 
-### Title VIII: Constitutional Revision
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/d6z2uy.jpeg" alt="*The semicircular hemicycle of the Assemblada Nacionala in Tolosa*"><figcaption>*The semicircular hemicycle of the Assemblada Nacionala in Tolosa*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/hpKXSJr.jpeg" alt="***Palace of the Conselh Superior de la Competéncia***"><figcaption>***Palace of the Conselh Superior de la Competéncia***</figcaption></figure>
+### Title VIII: Constitutional Revision
 
 **Title VIII** governs amendments to the Constitution. A revision bill must first be passed in identical terms by both the National Assembly and the Council of the Republic, and subsequently ratified either by a three-fifths supermajority of both chambers convened together in joint session in Tolosa or by direct national referendum. The republican form of government and the territorial integrity of the Republic are explicitly excluded from revision.
