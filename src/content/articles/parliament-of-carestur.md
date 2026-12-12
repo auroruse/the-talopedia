@@ -6,7 +6,7 @@ type: organization
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.imgur.com/sadgQdL.jpeg", caption: "***Plenary Session of Assemblada Nacionala***" }
+  - { image: "https://files.catbox.moe/oh6xqj.jpeg", caption: "*Plenary Session of Assemblada Nacionala*" }
   - { label: "Jurisdiction", value: "Republic of Carestur  :img[https://i.imgur.com/ANOVVlW.png|outline]" }
   - { label: "Type", value: "Bicameral" }
   - label: "Houses"
@@ -58,9 +58,9 @@ In the spring of 1934, the ***Convencion Constitucionala de Tolosa*** abolished 
 
 ## Chambers and Composition
 
-### *Assemblada Nacionala (Lower House)*
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/xltyc5.jpeg" alt="*Hemicycle of the Assemblada Nacionala*"><figcaption>*Hemicycle of the Assemblada Nacionala*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/GI8dmm0.jpeg" alt="***Hemicycle of the Assemblada Nacionala***"><figcaption>***Hemicycle of the Assemblada Nacionala***</figcaption></figure>
+### *Assemblada Nacionala (Lower House)*
 
 The **Assemblada Nacionala** is the primary legislative chamber and the sole house empowered to grant or withdraw parliamentary confidence from the Government.
 
@@ -68,9 +68,9 @@ The **Assemblada Nacionala** is the primary legislative chamber and the sole hou
 
 **Powers:** All finance and budget bills (*leis de finanças*) must be introduced first in the Assemblada Nacionala. In the event of persistent legislative disagreement between the two chambers, the Government may ask the Assemblada Nacionala to cast the decisive final vote.
 
-### *Conselh de la Republica* (Upper House)
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/xltyc5.jpeg" alt="*Chamber of the Conselh de la Republica*"><figcaption>*Chamber of the Conselh de la Republica*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.imgur.com/Sd1P95R.jpeg" alt="***Chamber of the Conselh de la Republica***"><figcaption>***Chamber of the Conselh de la Republica***</figcaption></figure>
+### *Conselh de la Republica* (Upper House)
 
 The **Conselh de la Republica** serves as the chamber of territorial representation, providing institutional continuity and reviewing legislation passed by the lower house.
 
@@ -91,8 +91,6 @@ Under **Title VIII** of the Constitution, both chambers convene together in Tolo
 **Agenda Control:** The Government holds constitutional priority in setting the daily legislative order of business (*òrdre del jorn*), ensuring that cabinet bills and annual budgets are debated within fixed statutory deadlines.
 
 **Fiscal Discipline:** Deputies and councillors are barred from introducing private members' bills (*proposicions de lei*) or amendments that would increase public expenditure or reduce state revenue without providing corresponding, verified fiscal offsets.
-
-<figure class="float float-right r-16x9" style="width:500px"><img src="https://i.imgur.com/isReslw.jpeg" alt="**Ministral Bench During Debate**"><figcaption>**Ministral Bench During Debate**</figcaption></figure>
 
 **Motions of Censure:** The *Assemblada Nacionala* can force the resignation of the Prime Minister and Cabinet only through a formal **motion of censure** (*mocion de censura*), signed by at least one-tenth of all deputies and adopted by an absolute majority of the full membership (289 votes), with abstentions effectively counting in favor of the Government.
 
