@@ -85,7 +85,7 @@ For the remainder of the war, Makinami organized and commanded Entente convoy es
 
 Following the armistice in November 1918, Makinami oversaw the transition from wartime operations to peacetime fleet administration. She assumed command of the newly constructed aircraft carrier NCH Gōzanze during this period, the flagship of the post-war fleet rebuild under her direction.
 
-In 1921, she took a leave of absence from naval command to enroll at [[shinkeisei]] Polytechnical University, where she completed a Bachelor of Public Administration in 1922. She returned to naval command following her graduation. On October 2, 1923, she was appointed Senior Shogunal Advisor by Shogun Masashi Miyamoto alongside General Mayu Kitta, Chief of Staff Hideki Otonashi, and Chief Historian [[kanade-tachibana]].
+In 1921, she took a leave of absence from naval command to enroll at [[shinkeisei]] Polytechnical University, where she completed a Bachelor of Public Administration in 1922. She returned to naval command following her graduation. On October 2, 1923, she was appointed Senior Shogunal Advisor by Shogun Masashi Miyamoto alongside General Mayu Kitta, Chief of Staff Hyōbu Otonashi, and Chief Historian [[kanade-tachibana]].
 
 ### Night of Falling Stars and the Sangai Operation
 
@@ -103,9 +103,9 @@ Masashi appointed Makinami as interim Minister of Foreign Affairs on December 11
 
 Her most significant achievement in the role was her leadership of the Nichirian delegation at the Tōhara Conference in March 1926, at which Nichirian and Guandongese delegations negotiated a framework for normalized relations following the Great War. The conference produced agreements on mutual recognition, trade protocols, for which she waived the Kaiguan indemnity, and joint border administration in the autonomous prefectures of Eastern Manshu. Makinami made her signature conditional on a public statement by President Sun Jianhe that Guandong had no ally in Radagorsk, which he gave before the signing on March 12, and by March 14, the cabinet had resolved to ratify the agreements. She was succeeded as Minister of Foreign Affairs by [[nariyoshi-miyagi]] on March 20, 1928.
 
-### Assassination of Hideki Otonashi
+### Assassination of Hyōbu Otonashi
 
-On January 1, 1930, Makinami sustained a gunshot wound to the left shoulder during the assassination of Chief of Staff Hideki Otonashi on Tenjin-dōri in Shiomachi, Shinkeisei. Otonashi, walking alongside her at the time of the shooting, was killed instantly by the same round before it struck her. The wound did not damage bone; she was hospitalized and discharged after several days.
+On January 1, 1930, Makinami sustained a gunshot wound to the left shoulder during the assassination of Chief of Staff Hyōbu Otonashi on Tenjin-dōri in Shiomachi, Shinkeisei. Otonashi, walking alongside her at the time of the shooting, was killed instantly by the same round before it struck her. The wound did not damage bone; she was hospitalized and discharged after several days.
 
 ## Personal Life
 

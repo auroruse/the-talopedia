@@ -81,7 +81,7 @@ Shikigami-Hoffmann continued in Nichirian government service on a contracted bas
 
 On June 21, 1926, Masashi appointed Shikigami-Hoffmann as Senior Shogunal Advisor and Chief Liaison Officer, a position created specifically for her with no predecessor. The appointment simultaneously conferred Nichirian nationality, formalizing a citizenship she had not previously held despite her maternal heritage.
 
-Shikigami-Hoffmann was present on Tenjin-dōri in Shiomachi on January 1, 1930, when Chief of Staff Hideki Otonashi was killed by sniper fire. She was uninjured. Shikigami-Hoffmann administered immediate first aid to Marshal-Admiral Makinami, who sustained a gunshot wound to the left shoulder from the same bullet, at the scene before the arrival of medical personnel.
+Shikigami-Hoffmann was present on Tenjin-dōri in Shiomachi on January 1, 1930, when Chief of Staff Hyōbu Otonashi was killed by sniper fire. She was uninjured. Shikigami-Hoffmann administered immediate first aid to Marshal-Admiral Makinami, who sustained a gunshot wound to the left shoulder from the same bullet, at the scene before the arrival of medical personnel.
 
 ## Personal Life
 
