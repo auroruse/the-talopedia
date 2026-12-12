@@ -6,7 +6,7 @@ type: event
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.imgur.com/q3mdHYV.png", caption: "***Signing of the Treaty of Pestelliére***" }
+  - { image: "https://files.catbox.moe/jvhisu.png", caption: "*Signing of the Treaty of Pestelliére*" }
   - { label: "Date", value: "1818-Present" }
   - { label: "Location", value: "Carestur" }
   - { label: "Status", value: "Sovereign Nation" }
