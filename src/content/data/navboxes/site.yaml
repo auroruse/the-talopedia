@@ -11,12 +11,12 @@ groups:
         items: [alemannia, arverne, carestur, cortesia, demaruz, east-astriya, elvester, karjania, kemet, livonia,
                 rudania, selmira, shivon, skjarnland, slytlia, sylesyjo, turulia, vicily, varahmehr]
       - label: Valtheria
-        items: [axerfreditenshin, cahaya, furan, giathka, great-ai, guandong, nichirin,
-                perovska, seignid, zephran]
+        items: [axerfreditenshin, cahaya, furan, giathka, great-ai, guandong, jiang, mekha,
+                nichirin, perovska, seignid, zephran]
       - label: Elysia
         items: [antiqa, auritania, esu, hollosend, ponurvia, salishia, santee]
       - label: Pelagonia
-        items: [arunya, dias, eivorie, noradia, sehreno, woxza]
+        items: [arunya, dias, eivorie, noradia, orodia, sehreno, woxza]
   - label: World History
     rows:
       - items: ["[[napolyonic-wars|The Napolyonic Wars]]", "[[great-war|The Great War]]"]

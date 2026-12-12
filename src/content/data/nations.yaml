@@ -33,6 +33,8 @@
 - { id: giathka, name: Giathka, adjective: Giathkan, continent: Valtheria, flag: /assets/flags/giathka.png }
 - { id: great-ai, name: Great Ai, adjective: Ai, continent: Valtheria, flag: /assets/flags/great-ai.png }
 - { id: guandong, name: Guandong, adjective: Guandongese, continent: Valtheria, flag: /assets/flags/guandong.png }
+- { id: jiang, name: Jiang, adjective: Jiang, continent: Valtheria, flag: /assets/flags/jiang.png }
+- { id: mekha, name: Mekha, adjective: Mekhan, continent: Valtheria }
 - { id: perovska, name: Perovska, adjective: Perovskan, continent: Valtheria, flag: /assets/flags/perovska.png }
 - { id: seignid, name: Seignid, adjective: Seignidian, continent: Valtheria, flag: /assets/flags/seignid.png }
 - { id: zephran, name: Zephran, adjective: Zephran, continent: Valtheria, flag: /assets/flags/zephran.png }
@@ -49,5 +51,6 @@
 - { id: dias, name: Dias, adjective: Diasian, continent: Pelagonia, flag: /assets/flags/dias.png }
 - { id: eivorie, name: Eivorie, adjective: Eivorian, continent: Pelagonia, flag: /assets/flags/eivorie.png }
 - { id: noradia, name: Noradia, adjective: Noradian, continent: Pelagonia, flag: /assets/flags/noradia.png }
+- { id: orodia, name: Orodia, adjective: Orodian, continent: Pelagonia, flag: /assets/flags/orodia.png }
 - { id: sehreno, name: Sehreno, adjective: Sehrenese, continent: Pelagonia, flag: /assets/flags/sehreno.png }
 - { id: woxza, name: Woxza, adjective: Woxzani, continent: Pelagonia, flag: /assets/flags/woxza.png }

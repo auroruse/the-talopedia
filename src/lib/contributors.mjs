@@ -34,6 +34,7 @@ export const ACCOUNT_OF = {
   perovska: 'El-Prinz',
   antiqa: 'cornafiable',
   carestur: 'vlxq2',
+  jiang: 'JiangnanEmpire',
 };
 
 /**
