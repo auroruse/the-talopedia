@@ -6,7 +6,7 @@ type: event
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.ibb.co/mC871t8W/algernon1935.png\" alt=\"algernon1935", caption: "*Mass demonstration and general strike along the harbor boulevard of Algernon, November 1935.*" }
+  - { image: "https://files.catbox.moe/dso1re.png", caption: "*Mass demonstration and general strike along the harbor boulevard of Algernon, November 1935.*" }
   - { label: "Date", value: "14 July 1931 - 23 January 1936" }
   - { label: "Location", value: "Numidia" }
   - { label: "Result", value: "Military containment and constitutional settlement" }
@@ -104,7 +104,7 @@ The rejection of the Valmy-Giraud Bill in December 1927 was a key event in Numid
 
 ### The July 1931 Debt Surcharges and Littoral Strikes
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/wZXJnZvm/stevedore1931.png" alt="*Mounted units of the Gendarmeria Coloniala confronting striking dockworkers at Montagneau, 18 August 1931*"><figcaption>*Mounted units of the Gendarmeria Coloniala confronting striking dockworkers at Montagneau, 18 August 1931*</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/51h31a.png" alt="*Mounted units of the Gendarmeria Coloniala confronting striking dockworkers at Montagneau, 18 August 1931*"><figcaption>*Mounted units of the Gendarmeria Coloniala confronting striking dockworkers at Montagneau, 18 August 1931*</figcaption></figure>
 
 Civil disobedience broke out in July 1931 following the passing of the Third Caresturian Assembly’s Fiscal Stabilisation Surcharges. These included high import duties on cotton, sugar and tea together with increased railway freight rates to pay for mainland military debt. Consumers in Numidia were highly dependent on imported foodstuffs and at the same time, Numidian farming workers’ pay had failed to increase, and so the new surcharges caused instant economic hardship in the ports.
 
@@ -118,9 +118,9 @@ By 1932 uprisings had developed inland from coastal areas. In the high plains of
 
 On 14 October 1932, thirty cavalry gendarmes, who were accompanying treasury bailiffs, tried to seize flocks and crops from some Sitifa area villages which were in arrears with taxes. The gendarmes and bailiffs were encircled by approximately two hundred armed men, including Great War veterans and attacked vigorously with rifles. Eleven gendarmes and two bailiffs died. Livestock was successfully retrieved. The colonial authorities then organised military raids, imposed group fines and destroyed some upland hamlets. As a result, dozens of wanted individuals fled into the hills and joined the ranks of guerilla fighters.
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/1YJN0dVY/kasantina1933.png" alt="*Gendarmerie patrol securing a barricaded street in Kasantina following communal clashes, May 1933.*"><figcaption>*Gendarmerie patrol securing a barricaded street in Kasantina following communal clashes, May 1933.*</figcaption></figure>
-
 ### Rise of Colon Self-Defense Leagues and Urban Street Battles (1933)
+
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/b05975.png" alt="*Gendarmerie patrol securing a barricaded street in Kasantina following communal clashes, May 1933.*"><figcaption>*Gendarmerie patrol securing a barricaded street in Kasantina following communal clashes, May 1933.*</figcaption></figure>
 
 Concerned at the failure of the Third Republic to quell the rural tax strike, hardline European landowners, town councillors and rightist newspaper editors under the leadership of Armand Fabre, established armed Colon Self Defence Leagues (*Ligas d'Autodefensa*). These were similar to the mainland Evrian, paramilitary nationalist street leagues. Members of Fabre's league collected personal hunting guns and even extra army carbines. They undertook unofficial night-time policing duties in Evrian areas and organised demonstrations which often incited unrest in cosmopolitan areas.
 
@@ -156,7 +156,7 @@ On the night of 14 May 1935, a force of around 400 rebels under Youcef Mansouri 
 
 Before retreating to the Jebel Amour range, the rebels filled lorries and mules with arms and equipment. This included 1,850 rifles, thirty light machine-guns, 240,000 cartridges and forty cases of dynamite used in mining. In the next 48 hours, the rebels cut trans-Saharan copper wires and destroyed three iron bridges on the northern Tell railways which linked the Saharan garrisons at Bochier, Gardaia, Al-Sabkha and Nouvelle-Havre. As a result, Algernon's colonial administration was temporarily prevented from monitoring the movement of forces in the Tell.
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/Cs1Tcsyy/tremecen1935.png" alt="*Derailed military reinforcement train along the saboteured Tremecèn-Montlionne line, 6 June 1935*"><figcaption>*Derailed military reinforcement train along the saboteured Tremecèn-Montlionne line, 6 June 1935*</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/klikh7.png" alt="*Derailed military reinforcement train along the saboteured Tremecèn-Montlionne line, 6 June 1935*"><figcaption>*Derailed military reinforcement train along the saboteured Tremecèn-Montlionne line, 6 June 1935*</figcaption></figure>
 
 ### The Western Tell Rail Sabotage (June 1935)
 
@@ -168,7 +168,7 @@ Aware of their own military shortages, Tariq Ouled-Slimane gathered almost 1,200
 
 On 19 July 1935, 1,600 metropolitan troops, supported by field artillery and transport, and advancing northwards from Kasantina, were pinned in the Sitifa mountain pass by Ouled-Slimane's troops. These had been camouflaged in the upper rock faces and cedar hillsides and had previously set off rock avalanches to seal the mouth of the pass. The troops then opened heavy fire with downward firing machine guns on the beleaguered column.
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/v6mZ97h1/sitifa1935.png" alt="*Caresturian relief column pinned down under fire in the Sitifa Pass, July 1935.*"><figcaption>*Caresturian relief column pinned down under fire in the Sitifa Pass, July 1935.*</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/aiy0mg.png" alt="*Caresturian relief column pinned down under fire in the Sitifa Pass, July 1935.*"><figcaption>*Caresturian relief column pinned down under fire in the Sitifa Pass, July 1935.*</figcaption></figure>
 
 Without telegraphic contact with Algernon, the relief party fought a three day battle in the intensely hot weather. Water supplies soon ran low and the column lost 214 men killed and 418 wounded. This was the metropolitan army's most disastrous ever defeat since the Great War. It was only through the rapid sending of distant gunfire batteries from Kasantina and constant aerial bombardment and strafing by reconnaissance biplanes based at Hippòne aerodrome that the beleaguered rescue party was able to escape on 22 July. Meanwhile, Ouled-Slimane's troops successfully broke up and retreated into the mountain cedar woods.
 
@@ -178,25 +178,25 @@ The Sitifa Pass episode provoked a major political furore in Tolosa. In response
 
 ### The Siege of Batman and the Aurès Uprising (August 1935)
 
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/3am64v.png" alt="*Armored railcar and relief column reopening the Kasantina-Batman railway through the Aurès foothills, September 1935*"><figcaption>*Armored railcar and relief column reopening the Kasantina-Batman railway through the Aurès foothills, September 1935*</figcaption></figure>
+
 Whilst the urban sections of Saint-Rémy were still disembarking at Algernon and Hippòne, Kaddour Ben-Amar's native militias allied with FINs to launch co-ordinated revolts throughout the Aurès Massif in late August 1935. During 23-27 August, rebels cut 30 kms of rail line, demolished road bridges and laid siege to twelve outposts of the Gendarmeria Coloniala together with garrisoned civilian strongholds in the region.
 
 Batman, the garrison town of the province, was fully surrounded. It was defended by 900 colonial troops and 300 armed Evrians. Withstanding continual nocturnal attacks on its defence lines, the garrison subsisted on supplies of shells, medical aid and letters which were parachuted into the town. Rescue troops forced a northern breakthrough in mid-September.
-
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/7dXy3ZXS/batman1935.png" alt="*Armored railcar and relief column reopening the Kasantina-Batman railway through the Aurès foothills, September 1935*"><figcaption>*Armored railcar and relief column reopening the Kasantina-Batman railway through the Aurès foothills, September 1935*</figcaption></figure>
 
 ### Saint-Rémy's Counter-Offensive and the Battle of Timgad (September–October 1935)
 
 Under General Saint-Rémy who took command in September 1935, the policy of weak rearguard columns was replaced by a planned approach of progressively surrounding areas. Saint-Rémy organised well-armed armoured train units which patrolled and secured the main railway routes between Kasantina, Batman and Sitifa. He then used six mobile mountain brigades (commanded by Colonel Étienne de Beauregard) to block the southern approaches out of the Aurès towards the desert.
 
-Persistent air surveillance prevented FINs from moving during the day. Meanwhile, flying columns occupied mountainous cisterns and granaries. On the back foot, Rabah Ben-Aissa tried to bring together his remaining central and eastern forces (around 2,400 men) in order to launch an attack on the difficult mountain gorges to the south of Timgad.
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/xxthda.png" alt="*75mm mountain battery firing on insurgent positions near Timgad, 4 October 1935*"><figcaption>*75mm mountain battery firing on insurgent positions near Timgad, 4 October 1935*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/Y4mjjSJW/timgad1935.png" alt="*75mm mountain battery firing on insurgent positions near Timgad, 4 October 1935*"><figcaption>*75mm mountain battery firing on insurgent positions near Timgad, 4 October 1935*</figcaption></figure>
+Persistent air surveillance prevented FINs from moving during the day. Meanwhile, flying columns occupied mountainous cisterns and granaries. On the back foot, Rabah Ben-Aissa tried to bring together his remaining central and eastern forces (around 2,400 men) in order to launch an attack on the difficult mountain gorges to the south of Timgad.
 
 Beauregard's advancing columns surrounded Ben-Aissa's main body in the scree-covered lower slopes around Timgad. Under the cover of 75mm mountain artillery and armoured cars, metropolitan forces then attacked and breached the rebels' defences. Rabah Ben-Aissa and more than 400 FINs were killed. Sector head Youcef Mansouri was taken prisoner and most of the remaining Al-Gilfah machine-guns were also captured. Just three weeks after Timgad, Kaddour Ben-Amar arranged a temporary agreement with his depleted tribal conscript force in the Aurès. Meanwhile, the remaining FIN forces led by Ouled-Slimane splintered into scattered, poorly coordinated guerrilla units too weak to conduct large-scale operations.
 
-### Saharan Caravan and Garrison Skirmishes (October 1935)
+<figure class="float float-right" style="width:300px"><img src="https://files.catbox.moe/m5pt2v.png" alt="*Camel-mounted Saharan troops and armored desert car patrolling outside Nouvelle-Havre, October 1935*"><figcaption>*Camel-mounted Saharan troops and armored desert car patrolling outside Nouvelle-Havre, October 1935*</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/Z6FM8tsJ/nouvellehavre1935.png" alt="*Camel-mounted Saharan troops and armored desert car patrolling outside Nouvelle-Havre, October 1935*"><figcaption>*Camel-mounted Saharan troops and armored desert car patrolling outside Nouvelle-Havre, October 1935*</figcaption></figure>
+### Saharan Caravan and Garrison Skirmishes (October 1935)
 
 As the northern upland rebellion was defeated, small parties of retreating nomads tried to attack southern desert logistics. In October 1935 these raiders attacked and set fire to supply columns and radio stations in the area between Bochier, Gardaia and Al-Sabkha. They also carried out reconnaissance on the edge of the oasis stronghold of Nouvelle-Havre. *Companhiás Saharianas*, backed by armoured desert cars, used camels to pursue the raiders and succeeded in breaking up the last structured desert gangs by early November.
 
