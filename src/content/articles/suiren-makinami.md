@@ -101,7 +101,7 @@ Makinami commanded the naval blockade of Sangai's coastline as part of the coord
 
 Masashi appointed Makinami as interim Minister of Foreign Affairs on December 11, 1924, the day of Okamura's execution, a position she held concurrently with her existing offices as Marshal-Admiral and Senior Shogunal Advisor.
 
-Her most significant achievement in the role was her leadership of the Nichirian delegation at the Tōhara Conference in March 1926, at which Nichirian and Guandongese delegations negotiated a framework for normalized relations following the Great War. The conference produced agreements on mutual recognition, trade protocols, and joint border administration in the autonomous prefectures of Eastern Manshu. She was succeeded as Minister of Foreign Affairs by [[nariyoshi-miyagi]] on March 20, 1928.
+Her most significant achievement in the role was her leadership of the Nichirian delegation at the Tōhara Conference in March 1926, at which Nichirian and Guandongese delegations negotiated a framework for normalized relations following the Great War. The conference produced agreements on mutual recognition, trade protocols, for which she waived the Kaiguan indemnity, and joint border administration in the autonomous prefectures of Eastern Manshu. Makinami made her signature conditional on a public statement by President Sun Jianhe that Guandong had no ally in Radagorsk, which he gave before the signing on March 12, and by March 14, the cabinet had resolved to ratify the agreements. She was succeeded as Minister of Foreign Affairs by [[nariyoshi-miyagi]] on March 20, 1928.
 
 ### Assassination of Hideki Otonashi
 
