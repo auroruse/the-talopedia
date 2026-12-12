@@ -93,9 +93,9 @@ In March 1926, Masashi convened the Tōhara Conference, at which Nichirian and G
 
 The decision was among the most contested of his tenure. Senior military figures, most prominently General Mayu Kitta, the decorated commander of the Defense of [[mizuhara]] and one of the most publicly respected figures in Nichirian military history, opposed normalization on the grounds that it constituted a betrayal of the war's costs. Kitta's dissent was public and sustained throughout the months following the conference. Conservative factions within the government characterized Masashi's policy as dangerously idealistic, but he did not reverse course.
 
-### Assassination of Hideki Otonashi
+### Assassination of Hyōbu Otonashi
 
-On January 1, 1930, Chief of Staff and Senior Shogunal Advisor Hideki Otonashi was killed by sniper fire on Tenjin-dōri in Shiomachi Ward, Shinkeisei. Marshal-Admiral Makinami, walking alongside Otonashi at the time of the shooting, sustained a gunshot wound to the left shoulder and was hospitalized. A third advisor present was uninjured. Otonashi died at the scene.
+On January 1, 1930, Chief of Staff and Senior Shogunal Advisor Hyōbu Otonashi was killed by sniper fire on Tenjin-dōri in Shiomachi Ward, Shinkeisei. Marshal-Admiral Makinami, walking alongside Otonashi at the time of the shooting, sustained a gunshot wound to the left shoulder and was hospitalized. A third advisor present was uninjured. Otonashi died at the scene.
 
 Otonashi had served as Chief of Staff to the Shogun since October 1923, managing the administrative and scheduling operations of the Shogunal office throughout Masashi's tenure. In response, Masashi authorized an expanded domestic intelligence operation with the explicit mandate to identify not just the shooter, but the full chain of command behind the order. Investigations into the shooting connected it to disruptions in organized crime networks operating through Nichirian port infrastructure, which had been impacted by an earlier expansion of domestic surveillance in response to the assassination of Emilie Langley and car-bombing of [[george-elwood]], two Elysian nationals, on Nichirian soil. No public arrests had been made as of the time of writing.
 
