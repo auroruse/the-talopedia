@@ -41,7 +41,7 @@ infobox:
   - { label: "President & CEO", value: "Tetsuya Yasuda" }
   - { label: "Chief Financial Officer", value: "Kaisaku Ōkura" }
 ---
-The **Tsukumo Group** (九十九財閥, *Tsukumo Zaibatsu*) is a [[nichirin|Nichirian]] multinational conglomerate. Jūzaburō Yasuda founded the company on September 19, 1870, initially operating as a small iron foundry during Nichirin's early years of rapid modernization. The company’s name references its founding date, the nineteenth day of the ninth month.
+The **Tsukumo Group** (九十九財閥, *Tsukumo Zaibatsu*) is a [[nichirin|Nichirian]] multinational conglomerate. Jūzaburō Yasuda founded the company on September 19, 1870, initially operating as a small iron foundry during Nichirin's early years of rapid modernization. The company's name references its founding date, the nineteenth day of the ninth month.
 
 Tsukumo established its foundation in metallurgy and heavy machinery during the 1870s and 1880s, capitalizing on government contracts for the construction of the Trans-Nichirian railway and the modernization of the [[shogunate-armed-forces]], before aggressively expanding into shipbuilding during the 1890s. By the turn of the century, Tsukumo had vertically integrated its operations, controlling everything from coal mines and steel mills to shipping lines and financial services. The company played a crucial role in Nichirin's colonial ventures into [[pelagonia]], establishing mining operations in Shin-Nichirin and plantation agriculture in Kiritani.
 

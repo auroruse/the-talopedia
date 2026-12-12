@@ -61,7 +61,7 @@ Following her graduation from Chūkyō Naval Academy in 1912, Makinami was assig
 
 <figure class="float float-right" style="width:320px"><img src="/assets/old-media/media/suiren-makinami-3.jpg" alt="NCH Fubuki photographed by a relief vessel upon its discovery in April 1914."><figcaption>NCH Fubuki photographed by a relief vessel upon its discovery in April 1914.</figcaption></figure>
 
-The Fubuki expedition set out in September 1913 with a crew of forty-two. Its objectives were a geological and cartographic survey of coastal [[hyperborea]]. The expedition encountered conditions that led to the progressive loss of crew members over the following months, and Makinami was among the 22 of 42 survivors who returned in February 1914 at only 19 years old. The full circumstances of the expedition remain classified; she has not publicly discussed the experience. Following her return, Makinami was promoted to the rank of High Sea-Adjutor for “exemplary conduct during the crisis” and reassigned to active fleet duties.
+The Fubuki expedition set out in September 1913 with a crew of forty-two. Its objectives were a geological and cartographic survey of coastal [[hyperborea]]. The expedition encountered conditions that led to the progressive loss of crew members over the following months, and Makinami was among the 22 of 42 survivors who returned in February 1914 at only 19 years old. The full circumstances of the expedition remain classified; she has not publicly discussed the experience. Following her return, Makinami was promoted to the rank of High Sea-Adjutor for "exemplary conduct during the crisis" and reassigned to active fleet duties.
 
 ### Attack On Naginomiya Harbor
 
@@ -101,7 +101,7 @@ Makinami commanded the naval blockade of Sangai's coastline as part of the coord
 
 Masashi appointed Makinami as interim Minister of Foreign Affairs on December 11, 1924, the day of Okamura's execution, a position she held concurrently with her existing offices as Marshal-Admiral and Senior Shogunal Advisor.
 
-Her most significant achievement in the role was her leadership of the Nichirian delegation at the Tōhara Conference in March 1926, at which Nichirian and Guandongese delegations negotiated a framework for normalized relations following the Great War. The conference produced agreements on mutual recognition, trade protocols, and joint border administration in the autonomous prefectures of Eastern Manshu. She was succeeded as Minister of Foreign Affairs by [[nariyoshi-miyagi]] on March 20, 1928.
+Her most significant achievement in the role was her leadership of the Nichirian delegation at the Tōhara Conference in March 1926, at which Nichirian and Guandongese delegations negotiated a framework for normalized relations following the Great War. The conference produced agreements on mutual recognition, trade protocols, for which she waived the Kaiguan indemnity, and joint border administration in the autonomous prefectures of Eastern Manshu. Makinami made her signature conditional on a public statement by President Sun Jianhe that Guandong had no ally in Radagorsk, which he gave before the signing on March 12, and by March 14, the cabinet had resolved to ratify the agreements. She was succeeded as Minister of Foreign Affairs by [[nariyoshi-miyagi]] on March 20, 1928.
 
 ### Assassination of Hideki Otonashi
 
@@ -109,6 +109,6 @@ On January 1, 1930, Makinami sustained a gunshot wound to the left shoulder duri
 
 ## Personal Life
 
-Makinami is an active attendee of jazz performances at venues across Shinkeisei and is known to maintain a broader interest in the genre. She is an active competitive shooter, having participated in naval marksmanship competitions throughout her career, and she swims recreationally in open water year-round, including during Shinkeisei’s winter months. She plays the [shamisen](https://en.wikipedia.org/wiki/Shamisen).
+Makinami is an active attendee of jazz performances at venues across Shinkeisei and is known to maintain a broader interest in the genre. She is an active competitive shooter, having participated in naval marksmanship competitions throughout her career, and she swims recreationally in open water year-round, including during Shinkeisei's winter months. She plays the [shamisen](https://en.wikipedia.org/wiki/Shamisen).
 
 Occasionally, she delivers guest lectures on naval strategy and maritime history at universities in Shinkeisei. Makinami is in a relationship with Senior Shogunal Advisor and Chief Liaison Officer [[akane-shikigami-hoffmann]], with whom she shares a residence in Shiomachi, Shinkeisei.

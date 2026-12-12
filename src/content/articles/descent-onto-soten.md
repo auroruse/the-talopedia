@@ -5,11 +5,11 @@ nation: nichirin
 authors: [nichirin]
 ---
 
-The **Descent onto Sōten** (天孫降臨, *Tenson Kōrin*, “descent of the heavenly grandson”) is the episode of the [[age-of-the-kami]] in which Ninigi, the grandson of the sun kami Amaterasu, came down from heaven with the three imperial regalia to rule the land ceded in the Kuniyuzuri. The *Sōtenki* and the *Nichirin Shoki* set the descent on [[mount-soten|Mount Sōten]]. The court chronology dates it to 2399 BCE, fifty-one sexagenary cycles before the [[raising-of-the-asuka-amenomihashira]].
+The **Descent onto Sōten** (天孫降臨, *Tenson Kōrin*, "descent of the heavenly grandson") is the episode of the [[age-of-the-kami]] in which Ninigi, the grandson of the sun kami Amaterasu, came down from heaven with the three imperial regalia to rule the land ceded in the Kuniyuzuri. The *Sōtenki* and the *Nichirin Shoki* set the descent on [[mount-soten|Mount Sōten]]. The court chronology dates it to 2399 BCE, fifty-one sexagenary cycles before the [[raising-of-the-asuka-amenomihashira]].
 
 ## Narrative
 
-Amaterasu first chose her son Ame-no-Oshihomimi to rule the land, but he declined in favor of his newborn son Ninigi (瓊瓊杵). Amaterasu gave Ninigi the mirror, the sword Kusanagi, and the seal of the land, and charged him to keep the mirror as he would keep her. Five kami were ordered to descend with him. At Ame-no-Yachimata (天八衢), the crossroads of heaven, the earthly kami Sarutahiko (猿田彦) stood in the procession’s path. When Ame-no-Uzume (天鈿女), one of the five, confronted him, he agreed to guide it down. Ninigi descended onto the summit of Mount Sōten, built his palace there, and later married Konohanasakuya-hime, the kami of the mountain.
+Amaterasu first chose her son Ame-no-Oshihomimi to rule the land, but he declined in favor of his newborn son Ninigi (瓊瓊杵). Amaterasu gave Ninigi the mirror, the sword Kusanagi, and the seal of the land, and charged him to keep the mirror as he would keep her. Five kami were ordered to descend with him. At Ame-no-Yachimata (天八衢), the crossroads of heaven, the earthly kami Sarutahiko (猿田彦) stood in the procession's path. When Ame-no-Uzume (天鈿女), one of the five, confronted him, he agreed to guide it down. Ninigi descended onto the summit of Mount Sōten, built his palace there, and later married Konohanasakuya-hime, the kami of the mountain.
 
 ## The five attendants
 

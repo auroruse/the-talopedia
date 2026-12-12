@@ -57,9 +57,9 @@ The name *Argentis* derives from the Rumaic word *argentum*, meaning "silver," r
 
 ## History
 
-Argentis has been observed with the naked eye since antiquity. Astronomers around the world have recorded a pale, slow-moving “ice-star” on the horizon throughout history, writing of Argentis in several medieval starlists and navigational logs as a faint but visible star under good conditions. These early sightings provided only imprecise positional records; systematic study had to await the age of telescopic sky surveys.
+Argentis has been observed with the naked eye since antiquity. Astronomers around the world have recorded a pale, slow-moving "ice-star" on the horizon throughout history, writing of Argentis in several medieval starlists and navigational logs as a faint but visible star under good conditions. These early sightings provided only imprecise positional records; systematic study had to await the age of telescopic sky surveys.
 
-The planet’s formal discovery and naming are credited to [[nichirin|Nichirian]] astronomer Eri Ritsushima, who in 1820 published telescopic observations demonstrating that the object followed an independent orbit about the Ignian barycenter, disproving previous claims that Argentis was a distant star. By the mid-20th century, photographic and spectroscopic techniques revealed the planet’s icy surface composition and confirmed its lack of a significant atmosphere.
+The planet's formal discovery and naming are credited to [[nichirin|Nichirian]] astronomer Eri Ritsushima, who in 1820 published telescopic observations demonstrating that the object followed an independent orbit about the Ignian barycenter, disproving previous claims that Argentis was a distant star. By the mid-20th century, photographic and spectroscopic techniques revealed the planet's icy surface composition and confirmed its lack of a significant atmosphere.
 
 ## Characteristics
 
@@ -77,7 +77,7 @@ Surface gravity on Argentis is approximately 5.68 m/s². Remote observations hav
 
 ### Geology
 
-The surface of Argentis is dominated by a thick, highly reflective ice shell composed mainly of water ice with admixtures of ammonia and methane ices. High-albedo plains of clean ice alternate with darker regions where organic-rich frosts or cryovolcanic deposits accumulate, producing the planet’s bluish-white appearance. Thermal contraction of the shell has produced extensive polygonal fracture networks, ridges, and fault-bounded plates; these features form broad, blocky "chaos" terrains in many regions and resemble disrupted ice fields observed on icy satellites elsewhere.
+The surface of Argentis is dominated by a thick, highly reflective ice shell composed mainly of water ice with admixtures of ammonia and methane ices. High-albedo plains of clean ice alternate with darker regions where organic-rich frosts or cryovolcanic deposits accumulate, producing the planet's bluish-white appearance. Thermal contraction of the shell has produced extensive polygonal fracture networks, ridges, and fault-bounded plates; these features form broad, blocky "chaos" terrains in many regions and resemble disrupted ice fields observed on icy satellites elsewhere.
 
 Tectonic and cryovolcanic landforms are widespread, arranged similarly to select regions of [[surtara]]. Long linear ridges and flexural scarps indicate zones of brittle deformation, while smooth, low-relief plains and flow-like deposits are interpreted as frozen cryolava or refrozen briny outflows. Dome-like constructs and marginal collapse features occur around candidate vent sites, and areas of reduced crater density indicate episodic resurfacing. Tidal flexing, associated with a small orbital eccentricity and perturbations from the two minor moons, is considered a potential source of internal heating capable of driving intermittent cryovolcanism and localized diapirism.
 
