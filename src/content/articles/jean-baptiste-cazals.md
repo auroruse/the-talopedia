@@ -4,7 +4,7 @@ type: character
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.ibb.co/YFNdjYg5/cazals2.png", caption: "Jean-Baptiste Cazals, 1935" }
+  - { image: "https://lh3.googleusercontent.com/d/1AidFfVvJYxXhvrTcaiEJduQWPPPinXc3=w2000", caption: "Jean-Baptiste Cazals, 1935" }
   - { label: "Title", value: "Prime Minister of the Republic of Carestur" }
   - { label: "In Office", value: "1 June 1934 - Present" }
   - { label: "President", value: "Henri-Laurent de Montcalm" }
@@ -37,17 +37,15 @@ At the start of [[great-war|the Great War]] in 1914 Cazals was mobilised as a re
 
 ### Academic Career and Founding of the ADT (1919-1933)
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/xKwHJk2X/young-cazals.png" alt="Lieutenant Cazals coordinating military rail transport at Tolosa-Matabiau station, December 1917."><figcaption>Lieutenant Cazals coordinating military rail transport at Tolosa-Matabiau station, December 1917.</figcaption></figure>
-
 In 1919 Cazals resumed his career as a constitutional economics lecturer and acted as an expert fiscal consultant to the Barcino and Massilia maritime chamber of commerce bodies as these grappled with post-war monetary and port renewal issues. Disillusioned by both the patrimonialism of the traditional right and the radical syndicalism of the far-left, he became involved with a group of young civil engineers, economists and railway officials in Tolosa who founded the *Aliança Democratica e Tecnocratica* (ADT) party on 18th March 1921.
+
+<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/1QsZhWZ0iLLCunarNw8_uv5Nfxei9TCh-=w2000" alt="azals (right) reviewing the final draft of the Fourth Republic Constitution with President Henri-Laurent de Montcalm (left) at the Convention of Tolosa, May 1934."><figcaption>azals (right) reviewing the final draft of the Fourth Republic Constitution with President Henri-Laurent de Montcalm (left) at the Convention of Tolosa, May 1934.</figcaption></figure>
 
 Cazals developed a distinctive Neo-Castelnaudist version of Armand Castelnaud’s classical constitutionalism, suited to the industrial democracy of the 20th century. Although he agreed with Castelnaud’s insistence on the necessity for an independent, highly moral executive branch (*auctoritas* and *imperium*) to insulate itself from political factionalism, Cazals went further and maintained that the latter’s envisaged assembly of engineers and jurists should act not only as a conservative constitutional supervisory body but also as an energetic state planning agency, responsible for managing the electrification of transport, modernisation of ports and social rationalisation.
 
 Soon after being first elected to the Third Caresturian Assembly for Tolosa’s commercial section in 1924, Cazals acquired a reputation for being an assiduous parliamentarian. He held the posts of Minister of Public Works and Transport (1928-1929) and Minister of Finance (1931) in ephemeral coalition governments of the Third Republic. However, his visionary plans for electrifying main-line rail and developing ports were continually hampered by the disintegration of ruling majorities. Becoming ADT leader in 1929, Cazals widened the party’s appeal to include urban white collar workers, office-holders, traders and manual workers. The ADT thereby overtook the more traditional, Castelnaudist FRP to become the largest centre-right political grouping.
 
 ### The 1934 Constitutional Reform
-
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/SD9KDgjL/cazals-montcalm-constitution-1934.png" alt="Cazals (right) reviewing the final draft of the Fourth Republic Constitution with President Henri-Laurent de Montcalm (left) at the Convention of Tolosa, May 1934."><figcaption>Cazals (right) reviewing the final draft of the Fourth Republic Constitution with President Henri-Laurent de Montcalm (left) at the Convention of Tolosa, May 1934.</figcaption></figure>
 
 By early 1934, protracted recession, street-fighting between nationalist ‘uniformed’ groups and trade unions in Tolosa, Barcino and Massilia and growing disorder in Numidia had all led to the collapse of the 1875 government. Cazals associated the ADT with the **Meridian Renewal Movement** - a multi-party group of progressive lawyers, economists and senior civil engineers - which campaigned for a radical transformation of government.
 
@@ -61,11 +59,11 @@ On 1 June 1934, Cazals was named as the Prime Minister of the Republic of Carest
 
 During the early period of his tenure Cazals worked to further develop the structure of the Fourth Republic and to ensure currency stability in Carestur. He and President de Montcalm also issued the **Military Unification Decree** on 12 July 1934. This closed down separate military headquarters and regional militia oversight bodies and created a unified services [[estat-major-de-las-forcas-armadas|Estat Major de las Fòrças Armadas (EMFA)]] based in Tolosa.
 
+<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/1lWu04GQnWVjsAKqHXl0_VVBh1RU0uGMN=w2000" alt="Cazals (center) and President de Montcalm (signing, seated) finalize the *Acte d'Algernon* at the Governor's Palace, 22 January 1936."><figcaption>Cazals (center) and President de Montcalm (signing, seated) finalize the *Acte d'Algernon* at the Governor's Palace, 22 January 1936.</figcaption></figure>
+
 #### The Numidian Crisis and Acte d'Algernon (1935-1936)
 
 Cazals faced a serious challenge in managing the [[crisi-numidiana|Numidian Crisis]]. Under Title VII of the [[constitution-of-carestur|1934 Constitution]], Numidia was to be granted the status of an Autonomous Territory. However, right-wing senators in the *Conselh de la Republica* used the fact that the government was in a minority position in late 1934 to stall the passing of enabling legislation. Emergency was then proclaimed for Numidia's interior regions by Cazals and President de Montcalm after both the start of the armed insurrection by the *Front Insurreccional Numidian* (FIN), and the July 1935 ambush of an escort party at the Sitifa Pass. In response, 35,000 metropolitan gendarmes, commanded by General Henri-Gaston de Saint-Rémy, were sent in to quell the uprising.
-
-<figure class="float float-right" style="width:320px"><img src="https://i.ibb.co/HDGPHxfX/cazals-algernon-1936.png" alt="Cazals (center) and President de Montcalm (signing, seated) finalize the *Acte d'Algernon* at the Governor's Palace, 22 January 1936."><figcaption>Cazals (center) and President de Montcalm (signing, seated) finalize the *Acte d'Algernon* at the Governor's Palace, 22 January 1936.</figcaption></figure>
 
 Whilst Saint-Rémy's military operations successfully dislodged the structured alpine FIN units by October 1935, a General Strike in Numidia's maritime ports in November further disrupted customs income. Military expenditure in Numidia was also on the verge of violating the stringent financial balance regulations set down by the *Conselh Superior de la Competéncia*. Aware that military success did not equate to effective governance, Cazals then began secret talks with native middle-ranking figures such as Dr Tahar Zitouni (*Federacion dels Elegits e Modernizators* - FEM) and Farid Mekki (*Union Autonomista Numidiana* - UAN).
 
