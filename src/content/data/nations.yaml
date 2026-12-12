@@ -16,6 +16,7 @@
 - { id: karjania, name: Karjania, adjective: Karjanian, continent: Evria, flag: /assets/flags/karjania.jpg }
 - { id: kemet, name: Kemet, continent: Evria, flag: /assets/flags/kemet.png }
 - { id: livonia, name: Livonia, adjective: Livonian, continent: Evria, flag: /assets/flags/livonia.png }
+- { id: marskapia, name: Marskapia, adjective: Marskapian, continent: Evria, flag: /assets/flags/marskapia.png }
 - { id: nordmark, name: Nordmark, adjective: Nordmarker, continent: Evria }
 - { id: rudania, name: Rudania, adjective: Rudanian, continent: Evria, flag: /assets/flags/rudania.png }
 - { id: selmira, name: Selmira, adjective: Selmiran, continent: Evria, flag: /assets/flags/selmira.png }

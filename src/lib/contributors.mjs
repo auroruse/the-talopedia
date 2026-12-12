@@ -35,6 +35,7 @@ export const ACCOUNT_OF = {
   antiqa: 'cornafiable',
   carestur: 'vlxq2',
   jiang: 'JiangnanEmpire',
+  marskapia: 'redeguaicurus-stack',
 };
 
 /**
