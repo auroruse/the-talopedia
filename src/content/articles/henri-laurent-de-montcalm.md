@@ -4,7 +4,7 @@ type: character
 nation: carestur
 authors: [carestur]
 infobox:
-  - { image: "https://i.ibb.co/4Zn3sYhz/de-montcalm2.png", caption: "Henri-Laurent de Montcalm" }
+  - { image: "https://lh3.googleusercontent.com/d/1JPZrR3L4FYy6z0Wl4zmQ2MOlyAacK8WY=w2000", caption: "Henri-Laurent de Montcalm, 1935" }
   - { label: "Title", value: "President of the Republic of Carestur" }
   - { label: "In Office", value: "1 June 1934 - Present" }
   - { label: "Prime Minister", value: "Jean-Baptiste Cazals" }
@@ -51,9 +51,9 @@ Whilst the northern Mont-Verdun fortress area was under siege in March 1916, Mon
 
 For the following thirty-two months Montcalm was held in various high security officer prisoners-of-war camps. Defiant in spite of his age and continuing physical infirmity, he plotted and conducted no less than five escape attempts. These involved tunnel construction, falsification of civil identity documents and cross-dressing using pilfered uniforms. Each time he was recaptured close to the border and then served extended terms in solitary confinement in fortress prisons. Whilst imprisoned, Montcalm clandestinely prepared instructional material for other captured officers which examined both the stultifying effect of the fragmented nature of the Third Republic's upper command and the ethical duties of those in military command. He was eventually allowed to return to his country after the armistice in November 1918.
 
-### General Officer and Strategic Theorist (1918-1929)
+<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/135odhjLMPxaXRiBVQK-1-wiYgnubBpQr=w2000" alt="General Montcalm (left) observing maneuvers of the experimental 4th Mechanized Division in the Gascony steppe, June 1928."><figcaption>General Montcalm (left) observing maneuvers of the experimental 4th Mechanized Division in the Gascony steppe, June 1928.</figcaption></figure>
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/N2SQ92wW/inspector-general.png" alt="General Montcalm (left) observing maneuvers of the experimental 4th Mechanized Division in the Gascony steppe, June 1928."><figcaption>General Montcalm (left) observing maneuvers of the experimental 4th Mechanized Division in the Gascony steppe, June 1928.</figcaption></figure>
+### General Officer and Strategic Theorist (1918-1929)
 
 In 1919 Montcalm was promoted to *General de Brigada* and then to *General de Division*. He became one of Carestur's most well-known (but also controversial) senior officers. Teaching at the *Escòla Superiora de Guèrra* and subsequently leading the 4th Mechanized Division (*4a Division Cuirassada*), Montcalm authored several key books including *Lo Fil de l'Espasa* (1920) and *Cap a l'Armada de Mestièr* (1924). He advocated the creation of a highly-trained mechanised tank force, a separate air force and a unified general staff, to enable effective strategic movement.
 
@@ -77,7 +77,7 @@ Montcalm utilised both his forty-five year military career and pre-war strategic
 
 #### Resolution of Numidian Crisis (1935-1936)
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/9HkRmdSC/cazals-algernon-1936.png" alt="President Montcalm (seated, left) finalized the *Acte d'Algernon* at the Governor's Palace, 22 January 1936."><figcaption>President Montcalm (seated, left) finalized the *Acte d'Algernon* at the Governor's Palace, 22 January 1936.</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/1lWu04GQnWVjsAKqHXl0_VVBh1RU0uGMN=w2000" alt="President Montcalm (seated, left) finalized the *Acte d'Algernon* at the Governor's Palace, 22 January 1936."><figcaption>President Montcalm (seated, left) finalized the *Acte d'Algernon* at the Governor's Palace, 22 January 1936.</figcaption></figure>
 
 Whilst President, Montcalm was put to the test by the peak of the Numidian Crisis. After the *Front Insurreccional Numidian* (FIN) began to rebel in 1935 and a relief column was ambushed at the Sitifa Pass in July 1935, an emergency was proclaimed for Numidia's land-locked departments. 35,000 metropolitan forces were then placed at the head of General Henri-Gaston de Saint-Rémy.
 
