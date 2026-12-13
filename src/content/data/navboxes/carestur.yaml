@@ -15,7 +15,7 @@ groups:
       - label: "Government of the Fourth Republic"
         items:
           - "parliament-of-carestur"
-          - "conselh-superior-de-la-competencia|Conselh Superior de la Competéncia"
+          - "conselh-superior-de-la-competencia"
       - label: "Political Parties in Carestur"
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
@@ -40,6 +40,7 @@ groups:
           - "marina-nacionala-caresturiana|Marina Nacionala"
           - "armada-de-l-aire-caresturiana|Armada de l'Aire"
           - "list-of-mnc-vessels|MN Vessels"
+          - "servici-general-d-entresenhas-e-de-seguretat|SGES"
       - label: "Military Installations in Carestur"
       - label: "Wars and Campaigns Involving Carestur"
         items:
