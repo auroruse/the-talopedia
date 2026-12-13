@@ -5,6 +5,7 @@ nativeTitle: "Servici General d'Entresenhas e de Seguretat"
 type: organization
 nation: carestur
 authors: [carestur]
+movedFrom: [serivic-deneral-d-dentresenhas-e-de-seguretat]
 infobox:
   - { image: "https://lh3.googleusercontent.com/d/1Ntj4k5nIc7zOYqpGs-7BoAdsFpnMezdQ=w2000", caption: "Official Emblem of SGES" }
   - { label: "Abbreviation", value: "SGES" }
