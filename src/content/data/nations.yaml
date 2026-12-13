@@ -35,7 +35,7 @@
 - { id: great-ai, name: Great Ai, adjective: Ai, continent: Valtheria, flag: /assets/flags/great-ai.png }
 - { id: guandong, name: Guandong, adjective: Guandongese, continent: Valtheria, flag: /assets/flags/guandong.png }
 - { id: jiang, name: Jiang, adjective: Jiang, continent: Valtheria, flag: /assets/flags/jiang.png }
-- { id: mekha, name: Mekha, adjective: Mekhan, continent: Valtheria }
+- { id: mekha, name: Mekha, adjective: Mekhan, continent: Valtheria, flag: /assets/flags/mekha.png }
 - { id: perovska, name: Perovska, adjective: Perovskan, continent: Valtheria, flag: /assets/flags/perovska.png }
 - { id: seignid, name: Seignid, adjective: Seignidian, continent: Valtheria, flag: /assets/flags/seignid.png }
 - { id: zephran, name: Zephran, adjective: Zephran, continent: Valtheria, flag: /assets/flags/zephran.png }
