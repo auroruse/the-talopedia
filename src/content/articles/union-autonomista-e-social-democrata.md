@@ -21,16 +21,16 @@ infobox:
   - { label: "Parliamentary Status", value: "Opposition" }
   - { label: "Colors", value: "Scarlet Red and Amber Gold" }
   - { section: "Share in Parliament" }
-  - { label: "Assemblada Nacionala", value: "63/577" }
-  - { label: "Conselh de la Republica", value: "38/348" }
-  - { label: "Election Vote Share", value: "11%" }
+  - { label: "Assemblada Nacionala", value: "91/577 (63 before PRC dissolution)" }
+  - { label: "Conselh de la Republica", value: "55/348 (38 before PRC dissolution)" }
+  - { label: "Election Vote Share", value: "11% (1934)" }
 ---
 
 ## Union Autonomista e Social-Democrata
 
 The *Union Autonomista e Social-Democrata* (UASD) is the main centre-left party in [[carestur]]. It is a synthesis of social democratic and autonomist policies and promotes the cause of localism. Thus it straddles the centre [[partit-radical-constructor|Partit Radical-Constructor]] (PRC) and more orthodox Socialist *Partit Socialista Obrièr Caresturian* (PSOC) positions.
 
-Under its leader, Raimon Alibert, a Septimanian lawyer and experienced MP, the UASD polled 11% of the national vote. It thus gained 63 of 577 seats in the *Assemblada Nacionala* and 38 of 348 in the *Conselh de la Republica*. Alongside centre-left opposition members it plays a key role in supporting both the PRC and more centrist members of the crossbench in fighting for the [[castelnaudisme|Castelnaudist]] government to uphold such important issues as localism, secular schooling and the devolution of the colonies.
+Under its leader, Raimon Alibert, a Septimanian lawyer and experienced MP, the UASD polled 11% of the national vote in 1934. It thus gained 91 of 577 seats in the *Assemblada Nacionala* and 55 of 348 in the *Conselh de la Republica*. Alongside centre-left opposition members it plays a key role in supporting both the PRC and more centrist members of the crossbench in fighting for the [[castelnaudisme|Castelnaudist]] government to uphold such important issues as localism, secular schooling and the devolution of the colonies.
 
 ### History
 
@@ -42,7 +42,7 @@ In April 1923, delegates from moderate socialist federations in **Barcino** and 
 
 #### 1934 Constitutional Reform
 
-<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/pjMqtT8f/raimon-alibert.png" alt="raimon alibert" alt="Raimon Alibert, 1934"><figcaption>Raimon Alibert, 1934</figcaption></figure>
+<figure class="float float-right" style="width:300px"><img src="https://i.ibb.co/pjMqtT8f/raimon-alibert.png" alt="Raimon Alibert, 1934"><figcaption>Raimon Alibert, 1934</figcaption></figure>
 
 In spring 1934, the *Movement de Renovacion Meridiana* organised a Constitutional Convention of Tolosa in an attempt to prevent state breakdown. Although Raimon Alibert (UASD leader from 1930) and the UASD were pleased that republican structures had been successfully reinforced despite the far right leagues such as [[carestur-accion-meridiana|Accion Meridiana (AM)]] engaging in urban rioting, they were highly critical of aspects of the 1934 constitution. In particular, they objected to the unitary nature of the constitution which placed elected Provincial Councils under the control of centrally nominated Prefects. Furthermore, they were unhappy about the suspensive fiscal veto which had been conferred upon the non-democratically elected ‘technocrats’ of the *Conselh Superior de la Competéncia*. Even though the UASD did not abstain from participating in the new Fourth Republic, they stood for election in July 1934 on a platform which committed them to furthering democracy and promoting a decentralised structure from within.
 
@@ -64,6 +64,6 @@ Barcino based constitutional and labour lawyer Raimon Alibert is the unifying fi
 
 ### Position in Caresturian Politics
 
-With 63 members in the *Assemblada Nacionala* and 38 in the *Conselh de la Republica*, the UASD is a key element in the 1936 parliament. Despite continual attempts by Peire Vidal's PCSC to establish a revolutionary ‘People's Front’, Alibert has refused to unite with them. It is also autonomous of Camille Sebatier's PSOC. However, the two democratic left parties often work together on labour and counter-AM issues.
+With 91 members in the *Assemblada Nacionala* and 55 in the *Conselh de la Republica*, the UASD is a key element in the 1936 parliament. Despite continual attempts by Peire Vidal's PCSC to establish a revolutionary ‘People's Front’, Alibert has refused to unite with them. It is also autonomous of Camille Sebatier's PSOC. However, the two democratic left parties often work together on labour and counter-AM issues.
 
-As neither the ADT-FRP ruling coalition led by Prime Minister Jean-Baptiste Cazals has a majority in either house of parliament (260/577 in the Lower House and 156/348 in the Upper House), the UASD commonly partners the centre-ground PRC, PSOC and lone regionalist representatives in order to block state centralisation, laicisation of schooling and regulation of the *Conselh Superior de la Competéncia* put forward by the government.
+After the 1936 disbanding of the PRC, around one quarter (28 deputies and 17 councillors) of its members joined the UASD. The rest moved across to join the ADT. PM Jean-Baptiste Cazals’ ADT-FRP formed a large majority in both Houses of Parliament (342/577 (59%) and 205/348). Unable any longer to use centre-ground voters to block legislation, the UASD has become the principal opposition party in the democratically elected parliaments. Frequently allied with both the PSOC and single remaining regionalist MPs, it opposes government proposals to centralise decision making, introduce secularism into schools and control the *Conselh Superior de la Competéncia*.
