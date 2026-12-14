@@ -9,6 +9,7 @@ infobox:
   - { label: "Leader", value: "Edouard Delmas" }
   - { label: "Headquarters", value: "Barcino, [[carestur]]" }
   - { label: "Founded", value: "10 October 1901" }
+  - { label: "Dissolved", value: "21 June 1936" }
   - { label: "Newspaper", value: "*L'Òbra Republicana*" }
   - label: "Ideology"
     value:
@@ -20,9 +21,9 @@ infobox:
   - { label: "Parliamentary Status", value: "Neutral" }
   - { label: "Colors", value: "Golden Ochre and Slate Blue" }
   - { section: "Share in Parliament" }
-  - { label: "Assemblada Nacionala", value: "110/577" }
-  - { label: "Conselh de la Republica", value: "66/348" }
-  - { label: "Election Vote Share", value: "19%" }
+  - { label: "Assemblada Nacionala", value: "110/577 (0 after dissolution)" }
+  - { label: "Conselh de la Republica", value: "66/348 (0 after dissolution)" }
+  - { label: "Election Vote Share", value: "19% (1934)" }
 ---
 
 ## Partit Radical-Constructor
@@ -67,4 +68,12 @@ Edouard Delmas is an experienced local politician famed for a calm debating styl
 
 The PRC has 110 and 66 members in the Lower and Upper Houses, and acts as the key centre party in the 1936 Caresturian parliament. Although Delmas refuses to join either of the other parties, its deputies often support Prime Minister **Jean-Baptiste Cazals**’ ADT-FRP administration on issues including transport, education and law enforcement. It also votes with the centre-left [[union-autonomista-e-social-democrata|UASD]] for legislation relating to local government and social security.
 
-However, the PRC’s impartiality does not apply to subversion. Delmas continually backs legislation that seeks to suppress the urban paramilitaries of [[maurici-valette]]’s far-right Accion Meridiana (AM) party. It also opposes any people’s front coalition with revolutionary [[partit-comunista-e-syndicalista-caresturian|Partit Comunista e Syndicalista Caresturian (PCSC)]].
+However, the PRC’s impartiality does not apply to subversion. Delmas continually backs legislation that seeks to suppress the urban paramilitaries of [[maurici-valette]]’s far-right [[carestur-accion-meridiana|Accion Meridiana (AM)]] party. It also opposes any people’s front coalition with revolutionary [[partit-comunista-e-syndicalista-caresturian|Partit Comunista e Syndicalista Caresturian (PCSC)]].
+
+### Dissolution
+
+The Partit Radical-Constructor was closely reliant upon the individual influence of [[edouard-delmas]] to negotiate between the party’s pro-business provincial councilors and metropolitan left-wing councillors. Following Delmas’ sudden death from a stroke in late May 1936 (shortly after steering the Numidian *Acte d’Algernon* through parliament), the party splintered over who should succeed him.
+
+A vote at an emergency meeting of party members transferred control to Claudi Garrigues - a right wing Radical-Constructor councillor. He claimed that the PRC could have no future other than in coalition with government and promptly entered negotiations with Marcelin Rouanet’s [[alianca-democratica-e-tecnocratica|ADT]] about merging with that party. Garrigues then obtained the support of around three quarters (82 in the lower house and 49 in the upper house) of the party’s parliamentary representatives to disband the PRC and merge directly with ADT in return for posts in government and guarantees for city level co-operative insurance bodies. Almost instantly Prime Minister Cazals secured a commanding 59% majority in favour of his government in parliament.
+
+But the party’s Radicals would not follow Garrigues into a government headed by Castelnaudists. Some 28 (lower house) and 17 (upper house) party MPs broke away from the Tolosa Congress to join Raimon Alibert’s UASD, bolstering the opposition on the centre-left.
