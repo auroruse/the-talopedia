@@ -30,7 +30,7 @@ infobox:
 
 The *Union Autonomista e Social-Democrata* (UASD) is the main centre-left party in [[carestur]]. It is a synthesis of social democratic and autonomist policies and promotes the cause of localism. Thus it straddles the centre [[partit-radical-constructor|Partit Radical-Constructor]] (PRC) and more orthodox Socialist *Partit Socialista Obrièr Caresturian* (PSOC) positions.
 
-Under its leader, Raimon Alibert, a Septimanian lawyer and experienced MP, the UASD polled 11% of the national vote in 1934. It thus gained 91 of 577 seats in the *Assemblada Nacionala* and 55 of 348 in the *Conselh de la Republica*. Alongside centre-left opposition members it plays a key role in supporting both the PRC and more centrist members of the crossbench in fighting for the [[castelnaudisme|Castelnaudist]] government to uphold such important issues as localism, secular schooling and the devolution of the colonies.
+Under its leader, Raimon Alibert, a Septimanian lawyer and experienced MP, the UASD polled 11% of the national vote in 1934. It thus gained 91 of 577 seats in the *Assemblada Nacionala* and 55 of 348 in the *Conselh de la Republica* following the dissolution of the [[partit-radical-constructor|Partit Radical-Constructor]] in June 1936. Alongside centre-left opposition members it plays a key role in supporting both the PRC and more centrist members of the crossbench in fighting for the [[castelnaudisme|Castelnaudist]] government to uphold such important issues as localism, secular schooling and the devolution of the colonies.
 
 ### History
 
