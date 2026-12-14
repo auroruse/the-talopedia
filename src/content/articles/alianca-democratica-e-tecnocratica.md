@@ -22,16 +22,16 @@ infobox:
   - { label: "Colors", value: "Cerulean Blue and White" }
   - { label: "Coalition", value: "[[federacion-republicana-e-patrimoniala|Federacion Republicana e Patrimoniala (FRP)]]" }
   - { section: "Parliament Share" }
-  - { label: "Assemblada Nacionala", value: "162/577" }
-  - { label: "Conselh de la Republica", value: "97/348" }
-  - { label: "Election Vote Share", value: "28%" }
+  - { label: "Assemblada Nacionala", value: "244/577 (162 before PRC dissolution)" }
+  - { label: "Conselh de la Republica", value: "146/348 (98 before PRC dissolution)" }
+  - { label: "Election Vote Share", value: "28% (1934)" }
 ---
 
 ## Aliança Democratica e Tecnocratica
 
 The ***Aliança Democratica e Tecnocratica*** **(ADT)** is the main centre-right party and the main body for the Neo-Castelnaudist movement in the [[carestur|Republic of Carestur]]. Established in 1921 following the [[great-war|Great War]], it reinterprets the 19th century constitutionalism of **Armand Castelnaud** for contemporary industrialised society. This is achieved by creating a powerful and legalised executive, supported by an energetic technocracy and a mixed public and private sector infrastructure development policy, all under parliamentary oversight.
 
-The ADT is headed by Marcelin Rouanet who took over from Jean-Baptiste Cazals, the party's chief ideologue. After Cazals was named Prime Minister of the Republic of Carestur in 1934, Rouanet leads the ADT which has 162 and 97 seats respectively in the Lower and Upper Houses of Parliament. It is the senior partner in the Castelnaudist-led government along with the right-wing [[federacion-republicana-e-patrimoniala|Federacion Republicana Patrimoniala]] **(FRP)**.
+The ADT is headed by Marcelin Rouanet who took over from Jean-Baptiste Cazals, the party's chief ideologue. After Cazals was named Prime Minister of the Republic of Carestur in 1934, Rouanet leads the ADT which has 244 and 146 seats respectively in the Lower and Upper Houses of Parliament. It is the senior partner in the Castelnaudist-led government along with the right-wing [[federacion-republicana-e-patrimoniala|Federacion Republicana Patrimoniala]] **(FRP)**.
 
 ### History
 
@@ -67,6 +67,6 @@ In addition to the Prime Minister (Jean-Baptiste Cazals) who sets the Government
 
 ### Position in Caresturian Politics
 
-The ADT has 162 and 97 seats in the Lower and Upper Houses respectively. It is the largest political party in the Republica de Carestur in 1936. Alongside Guilhem-Marie de Roquevert’s [[federacion-republicana-e-patrimoniala|Federacion Republicana Patrimoniala (FRP)]] which has 98 and 59 Lower and Upper House seats respectively, the ADT is part of a ruling 260 and 156 seat Castelnaudist group in the Lower and Upper Houses. This group backs the cabinet of Prime Minister Cazals and President Henri-Laurent de Montcalm.
+The ADT has 244 and 146 seats in the Lower and Upper Houses respectively. It is the largest political party in the Republica de Carestur in 1936. Alongside Guilhem-Marie de Roquevert’s [[federacion-republicana-e-patrimoniala|Federacion Republicana Patrimoniala (FRP)]] which has 98 and 59 Lower and Upper House seats respectively, the ADT is part of a ruling 342 and 205 seat Castelnaudist group in the Lower and Upper Houses. This group backs the cabinet of Prime Minister Cazals and President Henri-Laurent de Montcalm.
 
 This alliance pairs an Orthodox Castelnaudist president and a Neo-Castelnaudist government. While there are occasional disagreements between the two about the extent of public sector expenditure and state involvement in the economy (the Neo-Castelnaudists of Cazals and Rouanet advocating more intervention than the FRP's economically cautious wing), they are in agreement about upholding the constitution against socialist syndicalism on the left and the combative populist-nationalism of the far right.
