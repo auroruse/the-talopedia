@@ -67,5 +67,6 @@ groups:
       - label: "Industry in Carestur"
         items:
           - "establiment-prat-e-companhia|Prat & Cie"
+          - "societat-anonima-la-cigonha|La Cigonha"
       - label: "Transport in Carestur"
       - label: "Bank of Carestur"
