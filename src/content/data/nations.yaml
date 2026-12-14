@@ -9,7 +9,6 @@
 - { id: alemannia, name: Alemannia, adjective: Alemannian, continent: Evria, flag: /assets/flags/alemannia.png }
 - { id: arverne, name: Arverne, adjective: Arvernois, continent: Evria, flag: /assets/flags/arverne.png }
 - { id: cortesia, name: Cortesia, adjective: Cortesian, continent: Evria, flag: /assets/flags/cortesia.jpg }
-- { id: carestur, name: Carestur, continent: Evria, flag: /assets/flags/carestur.png }
 - { id: demaruz, name: Demâruz, adjective: Demâruzi, continent: Evria, flag: /assets/flags/demaruz.png }
 - { id: east-astriya, name: East Astriya, adjective: Astriyan, continent: Evria, flag: /assets/flags/east-astriya.png }
 - { id: elvester, name: Elvester, adjective: Elvesterian, continent: Evria, flag: /assets/flags/elvester.png }
