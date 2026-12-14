@@ -6,7 +6,7 @@ groups:
       - label: "Modern Era"
         dates: "1818-Present"
         items:
-          - "caresturian-modern-era"
+          - "caresturian-modern-era|Caresturian Modern Era"
   - label: "Politics & Government"
     rows:
       - label: "Constitution and law of Carestur"
@@ -14,8 +14,8 @@ groups:
           - "constitution-of-carestur|Constitucion de Carestur"
       - label: "Government of the Fourth Republic"
         items:
-          - "parliament-of-carestur"
-          - "conselh-superior-de-la-competencia"
+          - "parliament-of-carestur|Parliament of Carestur"
+          - "conselh-superior-de-la-competencia|Conselh Superior de La Competencia"
       - label: "Political Parties in Carestur"
         items:
           - "carestur-accion-meridiana|Accion Meridiana (AM)"
@@ -35,13 +35,13 @@ groups:
     rows:
       - label: "Caresturian Armed Forces"
         items:
-          - "estat-major-de-las-forcas-armadas"
+          - "estat-major-de-las-forcas-armadas|Estat Major de Las Forcas Armadas"
           - "armada-de-terra-caresturiana|Armada de Tèrra"
           - "marina-nacionala-caresturiana|Marina Nacionala"
           - "armada-de-l-aire-caresturiana|Armada de l'Aire"
           - "list-of-mnc-vessels|MN Vessels"
           - "servici-general-d-entresenhas-e-de-seguretat|SGES"
-      - label: "Military Installations in Carestur"
+      - label: "Military Academies"
       - label: "Wars and Campaigns Involving Carestur"
         items:
           - "crisi-numidiana"
@@ -49,18 +49,21 @@ groups:
   - label: "Geography"
     rows:
       - label: "Administrative divisions of Carestur"
+      - label: "Cities & Territories"
   - label: "People and Biographies"
     rows:
       - label: "Presidents of Carestur"
         items:
-          - "henri-laurent-de-montcalm"
+          - "henri-laurent-de-montcalm|Henri Laurent de Montcalm"
       - label: "Prime Ministers of Carestur"
         items:
-          - "jean-baptiste-cazals"
+          - "jean-baptiste-cazals|Jean Baptiste Cazals"
       - label: "Caresturian Politicians"
         items:
           - "maurici-valette"
+          - "edouard-delmas"
   - label: "Economy"
     rows:
       - label: "Industry in Carestur"
       - label: "Transport in Carestur"
+      - label: "Bank of Carestur"
