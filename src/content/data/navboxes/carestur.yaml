@@ -65,5 +65,7 @@ groups:
   - label: "Economy"
     rows:
       - label: "Industry in Carestur"
+        items:
+          - "establiment-prat-e-companhia|Prat & Cie"
       - label: "Transport in Carestur"
       - label: "Bank of Carestur"
