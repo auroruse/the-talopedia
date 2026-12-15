@@ -3,7 +3,7 @@ title: "Gestaltism"
 type: ideology
 nation: esu
 infobox:
-  - { image: "https://lh3.googleusercontent.com/d/1-BFmM6Ylw0_Pw3W0kFsEZnWmuggyidZw=w2000", caption: "*The Eye of Providence*, originally a Nazarist representation of God, was adopted by Gestaltists to represent the Universal vision for Unity. This is an example as used in the Coat of Arms of the [[elysian-state-of-unity|E.S.U]]." }
+  - { image: "https://lh3.googleusercontent.com/d/1-BFmM6Ylw0_Pw3W0kFsEZnWmuggyidZw=w2000", caption: "*The Eye of Providence*, originally a Nazarist representation of God, was adopted by Gestaltists to represent the Universal vision for Unity. This is an example as used in the Coat of Arms of the [[elysian-state-of-unity|E.S.U]]." }
 ---
 
 **Gestaltism** (from Alemannian *Gestalt* ‘shape, figure, form’) is a political and economic ideology whose goal is the creation of a unified human society, a singular human political entity with a near-omnipotent central authority figure to govern over mankind. A Gestaltist society entails the eventual absence of private property, social classes, money and ultimately, the state itself. Gestaltism is part of the broader socialist movement.
@@ -16,13 +16,13 @@ Gestaltism shares many ideas with pre-existing socialist movements, believing in
 
 ## Etymology
 
-Gestaltism derives from the Ymirian word gestalt (which means a collection of physical, biological, psychological or symbolic elements that creates a whole, unified concept or pattern which is other than the sum of its parts due to the relationships between the parts).
+Gestaltism derives from the Alemannian word gestalt (which means a collection of physical, biological, psychological or symbolic elements that creates a whole, unified concept or pattern which is other than the sum of its parts due to the relationships between the parts).
 
 ## Theory
 
 Gestaltist theory primarily revolves around the idea of the “Divine Gestalt”. While its social and economic ideas are shared by various other socialist and leftist movements, this idea is what sets Gestaltism apart from these movements. The idea of the Divine Gestalt consists of three principal pillars.
 
-First, is Omnipresent surveillance. Gestaltist theory states that only through omnipresent surveillance and judgement will the State be able to best serve its people. While this aspect has been criticised by many, Gestaltist theorists argue that such ideas have always been idolized by human society, with their primary examples including the argument of an omnipotent and omnipresent god being a central aspect in many of the world’s largest religions, as well as the concept of fame as a more contemporary example. Fame being worshipped incredibly by both people in consumer society, as well as mass media, despite simply being a vehicle for the observation and judgement of others. Gestaltists argue that the next step in this process is information harvesting machines, oftentimes referred to as a [deus ex machina](https://en.wikipedia.org/wiki/Deus_ex_machina) or “God from the machine”.
+First, is Omnipresent surveillance. Gestaltist theory states that only through omnipresent surveillance and judgement will the State be able to best serve its people. While this aspect has been criticised by many, Gestaltist theorists argue that such ideas have always been idolized by human society, with their primary examples including the argument of an omnipotent and omnipresent god being a central aspect in many of the world’s largest religions, as well as the concept of fame as a more contemporary example. Fame being worshipped incredibly by both people in consumer society, as well as mass media, despite simply being a vehicle for the observation and judgement of others. Gestaltists argue that the next step in this process is information harvesting machines, oftentimes referred to as a [deus ex machina](https://en.wikipedia.org/wiki/Deus_ex_machina) or “God from the machine”.
 
 The second pillar is that of Universal governance. Gestaltist theory states that despite its attempts to do so peacefully, liberal democracy exists still as a vehicle for outside influences to sow chaos and mistrust between individuals in a supposedly peaceful struggle of power. The idea of universal governance relies on the ideas of the first pillar in gathering the opinions of individual citizens to find the largest injustices and issues they find in their day to day lives, and adopt policies to remedy those issues on a societal level. They believe by the use of the practices of the first pillar by a strong singular governing authority, can the greatest good be done.
 
