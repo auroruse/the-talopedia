@@ -19,7 +19,7 @@ groups:
       - label: "Events of the Roleplay"
         items:
           - "elysian-civil-war"
-          - "majesty-crisis|MAJESTY Crisis"
+          - "majesty-crisis"
   - label: "Politics"
     rows:
       - items:
@@ -91,3 +91,5 @@ groups:
       - label: "Civilians"
         items:
           - "elias-gray"
+          - "sebastian-henderson"
+          - "amber-gripen"
