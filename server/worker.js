@@ -91,12 +91,26 @@ async function files(env, list) {
 }
 
 const headOf = async (env) => (await gh(env, `/repos/${env.REPO}/git/ref/heads/main`)).object.sha;
+/** The nations there are: the Avium Map's rows with a SLUG, the ones that no longer exist, and every nation with a writer. */
+async function nationIds(accounts, formerText) {
+  const ids = new Set(Object.keys(accounts));
+  try {
+    const r = await fetch('https://raw.githubusercontent.com/auroruse/avium-atlas/main/src/data/nations.tsv');
+    if (r.ok) {
+      const [head, ...lines] = (await r.text()).replace(/\r/g, '').trim().split('\n'), at = head.split('\t').indexOf('SLUG');
+      if (at >= 0) for (const l of lines) { const v = (l.split('\t')[at] || '').trim(); if (v) ids.add(v); }
+    }
+  } catch { /* the writers' own nations still count */ }
+  for (const n of (formerText ? parseYaml(formerText) : null) || []) if (n?.id) ids.add(n.id);
+  return [...ids];
+}
 /** Main at one commit, as plan() asks for it, with the accounts that write for each nation and the nations there are. */
 async function mainAt(env, head) {
-  const [accounts, nations] = await files(env, [{ ref: head, path: 'src/lib/accounts.json' }, { ref: head, path: 'src/content/data/nations.yaml' }]);
-  if (!accounts || !nations) throw fail(502, 'Accounts Not Found');
+  const [accounts, former] = await files(env, [{ ref: head, path: 'src/lib/accounts.json' }, { ref: head, path: 'src/content/data/former-nations.yaml' }]);
+  if (!accounts) throw fail(502, 'Accounts Not Found');
+  const parsed = JSON.parse(accounts.text);
   return {
-    head, accounts: JSON.parse(accounts.text), nations: (parseYaml(nations.text) || []).map((n) => n.id),
+    head, accounts: parsed, nations: await nationIds(parsed, former?.text),
     read: async (list) => (await files(env, list.map((f) => ({ ref: f.ref || head, path: f.path })))).map((o) => o?.text ?? null),
     blob: async (paths) => (await files(env, paths.map((path) => ({ ref: head, path, id: true })))).map((o) => o?.oid ?? null),
   };
