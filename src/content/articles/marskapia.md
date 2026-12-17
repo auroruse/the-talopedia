@@ -17,7 +17,7 @@ infobox:
     value:
       - "*Imnu Naziunel*"
       - "\"National Anthem\""
-  - { label: "Capital", value: "[[Molina]]" }
+  - { label: "Capital", value: "[[molina]]" }
   - { label: "Largest City", value: "Molina" }
   - { section: "Administration" }
   - { label: "Government", value: "Unitary presidential republic" }
@@ -49,7 +49,7 @@ infobox:
   - { label: "Alpha-3 Code", value: "msk" }
 ---
 
-**Marskapia**, officially the **Democratic Republic of Marskapia** (marskapian: *Repubblika Demokratika di Marskapia*) is a country localized in western [[Evria]], occupying the entirety of the [[Alogian Peninsula]].  It borders [[Barbary]] to the east, the [[Acadian Sea]] to the north and the [[Sahara Sea]] to the south. [[Molina]] is its capital and largest city. With a population of 37 million people, Marskapia is the 36th most populated country in the world. Its land area, comprising an area of 356,582 km², makes Marskapia the 49th biggest country in the world.
+**Marskapia**, officially the **Democratic Republic of Marskapia** (marskapian: *Repubblika Demokratika di Marskapia*) is a country localized in western [[evria]], occupying the entirety of the [[Alogian Peninsula]].  It borders [[Barbary]] to the east, the [[Acadian Sea]] to the north and the [[Sahara Sea]] to the south. [[Molina]] is its capital and largest city. With a population of 37 million people, Marskapia is the 36th most populated country in the world. Its land area, comprising an area of 356,582 km², makes Marskapia the 49th biggest country in the world.
 
 Marskapia is divided into 24 states (*statel*) and 1 central district (*distritu centrale*), which works as its own administrative region. The states don't work as federal entities due to the unitary nature of the republic, their power comes from the central government with no sovereignty of their own.
 
