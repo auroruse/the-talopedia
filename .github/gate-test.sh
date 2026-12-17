@@ -56,6 +56,14 @@ commit
 run merge SwiftorArrow      "is the nation's that wrote it"
 run wait  nobody-at-all     "unless the writer writes for no nation"
 
+print "a portal at another nation's address"
+start
+printf -- '---\ntitle: "Portal:X"\nnation: skjarnland\n---\n' > src/content/portals/gate-test-land.md
+commit
+run wait  SwiftorArrow      "skjarnland makes /portal/gate-test-land credited to itself"
+start; print x >> src/content/portals/skjarnland.md; commit
+run merge SwiftorArrow      "skjarnland edits its own portal"
+
 print "pictures"
 start; cp public/assets/flags/nichirin.png public/assets/flags/gate-test.png; commit
 run merge SwiftorArrow      "adding one"

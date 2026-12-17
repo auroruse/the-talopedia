@@ -19,7 +19,7 @@
 import { parse as parseYaml } from 'yaml';
 import { faultOf, keyOf, merge, messageFor, parseKey, pathFor, plan, rawOf, readSave, scopeOf } from '../src/lib/saving.mjs';
 
-const UA = 'avium-talopedia', MAX_SAVE = 12_000_000, MAX_PICTURE = 30_000_000, MAX_WAITING = 20;
+const UA = 'avium-talopedia', MAX_SAVE = 12_000_000, MAX_PICTURE = 30_000_000, MAX_WAITING = 20, MAX_WAITING_READER = 3;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
@@ -210,6 +210,11 @@ async function handle(req, env) {
   }
 
   if (at === 'POST /picture') {
+    // Pictures go into the repository as they come, before any page holds them: only from writers.
+    if (!admin) {
+      const m = await mainAt(env, await headOf(env));
+      if (!scopeOf(login, m.accounts, env.ADMIN).nations.length) throw fail(403, 'Writers Only');
+    }
     if (Number(req.headers.get('Content-Length') || 0) > MAX_PICTURE) throw fail(413, 'Image Too Large');
     // Handed on as it came: reading a large picture here would use up the time a Worker is given.
     const bytes = await req.arrayBuffer();
@@ -224,7 +229,9 @@ async function handle(req, env) {
     const out = await onMain(env, async (m) => {
       const p = await plan(save, { scope: scopeOf(login, m.accounts, env.ADMIN), nations: m.nations, read: m.read, blob: m.blob });
       if (p.errors || p.conflicts) return p;
-      if (p.review && !admin && (await waiting(env, login)).length >= MAX_WAITING) return { errors: [`Review Limit: ${MAX_WAITING}`] };
+      // Anyone with a GitHub account may send a page for review; one who writes for no nation, only a few at a time.
+      const cap = scopeOf(login, m.accounts, env.ADMIN).nations.length ? MAX_WAITING : MAX_WAITING_READER;
+      if (p.review && !admin && (await waiting(env, login)).length >= cap) return { errors: [`Review Limit: ${cap}`] };
       review = p.review;
       const author = p.live || p.review ? await person(env, login) : null;
       const told = (list) => list.map((d) => ({ key: d.key, title: d.title, path: d.path, same: !!d.same, link: !!d.link }));

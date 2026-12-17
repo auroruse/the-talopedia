@@ -36,6 +36,9 @@ const headOf = (text) => { const end = text.indexOf('\n---', 3); return end < 0 
 export function creditOf(kind, slug, text) {
   if (text == null) return null;
   if (kind === 'navbox') return slug === 'site' ? [] : [slug];
+  // A portal is its nation's by its address, whatever it says inside: /portal/esu is the E.S.U.'s. Read off the
+  // `nation:` line, a portal at another nation's address could be made by anyone who put their own nation on it.
+  if (kind === 'portal') { const n = headOf(text).match(/^nation:[ \t]*(\S.*)$/m); return n && clean(n[1]) === slug ? [slug] : []; }
   const fm = headOf(text);
   const list = fm.match(/^authors:[ \t]*\[([^\]]*)\]/m);
   if (list) return list[1].split(',').map(clean).filter(Boolean).sort();
@@ -281,9 +284,13 @@ export async function plan(save, { scope, nations, read, blob }) {
     }
     const fault = faultOf(p.kind, p.slug, text);
     if (fault) { errors.push(fault); continue; }
+    // Which nation a page files under is the byline's business too: where `authors` carries the byline, moving
+    // `nation` would put the page under another nation's navbox without anyone's say.
+    const filed = (t) => (t == null ? null : clean(headOf(t).match(/^nation:[ \t]*(.*)$/m)?.[1] || ''));
+    const moves = p.kind === 'article' && ours != null && !scope.admin && filed(ours) !== filed(text);
     done.push({ key: keyOf(p.path), path: p.path, title: p.title, slug: p.slug, summary: p.summary, text, was: p.moved ? p.was : null,
       same: text === p.text, still: !p.moved && text === ours,
-      mine: (!had || holds(scope, had)) && holds(scope, creditOf(p.kind, p.slug, text)) });
+      mine: !moves && (!had || holds(scope, had)) && holds(scope, creditOf(p.kind, p.slug, text)) });
   }
   for (const l of links) {
     const ours = texts[n++];

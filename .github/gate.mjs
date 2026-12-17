@@ -63,6 +63,9 @@ function byline(text) {
 function creditOf(ref, path) {
   const nav = path.match(NAVBOX);
   if (nav) return nav[1] === 'site' ? [] : [nav[1]];
+  // A portal is its nation's by its address, as the editor's server holds it (src/lib/saving.mjs creditOf).
+  const portal = path.match(/^src\/content\/portals\/([a-z0-9-]+)\.md$/);
+  if (portal) { const b = byline(show(ref, path)); return b && b.length === 1 && b[0] === portal[1] ? b : b && []; }
   return byline(show(ref, path));
 }
 

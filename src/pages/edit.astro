@@ -4976,6 +4976,8 @@ const ADMIN = REPO.split('/')[0];
     /** Who a page's own text credits: the byline, as .github/gate.mjs reads it. */
     function creditIn(md, kind, slug) {
       if (kind === 'navbox') return slug === 'site' ? [] : [slug];
+      // A portal is its nation's by its address (src/lib/saving.mjs).
+      if (kind === 'portal') return (md.match(/^nation:[ \t]*["']?([a-z0-9-]+)/m) || [])[1] === slug ? [slug] : [];
       const head = md.startsWith('---') ? md.slice(3, md.indexOf('\n---', 3)) : '';
       const clean = (x) => x.trim().replace(/^["']|["']$/g, '');
       const list = head.match(/^authors:[ \t]*\[([^\]]*)\]/m);

@@ -155,6 +155,24 @@ await test('a move that touches another nation\'s page waits whole, and is accep
   assert.equal((await call(ADMIN, '/review/accept', { id: r.review.id })).status, 200);
   assert.equal(on(A('server-moved')), null); assert.ok(on(A('server-again'))); assert.match(on(A('server-esu')), /\[\[server-again\]\]/);
 });
+await test('a portal is its nation\'s by its address, and a page cannot be refiled under another nation', async () => {
+  const portal = (nation) => `---\ntitle: "Portal:X"\nnation: ${nation}\n---\n`, from = main();
+  const r = await save(SKJ, [{ key: 'portal:server-land', text: portal('skjarnland'), from, fresh: true }]);
+  assert.equal(r.live, null); assert.deepEqual(r.review.pages.map((p) => p.key), ['portal:server-land']);
+  const own = await save(SKJ, [{ key: 'portal:skjarnland', text: on('src/content/portals/skjarnland.md').replace(/^welcome:.*$/m, 'welcome: "x"'), from }]);
+  assert.ok(own.live, JSON.stringify(own));
+  const page = `---\ntitle: "Filed"\ntype: character\nauthors: [skjarnland]\nnation: skjarnland\n---\n\nx\n`;
+  await save(SKJ, [{ key: 'server-filed', text: page, from: main(), fresh: true }]);
+  const moved = await save(SKJ, [{ key: 'server-filed', text: page.replace('nation: skjarnland', 'nation: esu'), from: main() }]);
+  assert.equal(moved.live, null); assert.ok(moved.review);
+  assert.ok((await save(ADMIN, [{ key: 'server-filed', text: page.replace('nation: skjarnland', 'nation: esu'), from: main() }])).live);
+});
+await test('only writers add pictures, and a reader may only have a few pages waiting', async () => {
+  const pic = (who) => call(who, '/picture', { encoding: 'base64', content: Buffer.from('x').toString('base64') });
+  assert.equal((await pic('nobody-else')).status, 403); assert.equal((await pic(SKJ)).status, 200); assert.equal((await pic(ADMIN)).status, 200);
+  for (let i = 0; i < 3; i++) assert.ok((await save('nobody-else', [{ key: 'server-test', text: `${on(A('server-again'))}\n${i}`, from: main() }])).review);
+  assert.deepEqual((await save('nobody-else', [{ key: 'server-test', text: `${on(A('server-again'))}\n9`, from: main() }])).errors, ['Review Limit: 3']);
+});
 await test('two saves at once both land', async () => {
   const from = main(), r = await Promise.all([save(SKJ, [{ key: 'server-one', text: page('1', 'skjarnland', 'x'), from, fresh: true }]), save(ESU, [{ key: 'server-two', text: page('2', 'esu', 'x'), from, fresh: true }])]);
   assert.deepEqual(r.map((x) => x.status), [200, 200]); assert.ok(on(A('server-one')) && on(A('server-two')));
