@@ -1,6 +1,5 @@
 ---
-title: ""
-sidebarTitle: "Molina"
+title: "Molina"
 type: city
 nation: marskapia
 authors: [marskapia]
