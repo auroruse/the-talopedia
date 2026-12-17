@@ -179,6 +179,20 @@ check "keeps the first save"        '[[ $RESULT == ready ]] && git show :$P | gr
 check "and the second"              'git show :$P | grep -qx "Added from a copy reopened before the first save went live."'
 WRITER=
 
+print "a new page saved again before the first save had landed"
+git reset -q --hard
+N2=src/content/articles/land-test-twice.md
+# Main holds the writer's first save of a page that did not exist where the second save was opened.
+git checkout -q --detach $X
+print -- "---\ntitle: \"Twice\"\ntype: character\nnation: nichirin\n---\n\nThe first save of a page, long enough to count as a paragraph." > $N2
+git add $N2; GIT_COMMITTER_NAME='github-actions[bot]' git -c user.email=t@t -c user.name=$WRITER commit -qm "land-test-twice: first save (#1)"
+FIRST=$(git rev-parse HEAD)
+print -- "---\ntitle: \"Twice\"\ntype: character\nnation: nichirin\n---\n\nThe first save of a page, long enough to count as a paragraph.\n\nThe second save adds this paragraph, also long enough." > $S/t2
+pr $X $N2 $S/t2
+git checkout -q --detach $FIRST
+land
+check "lands exactly as sent"       '[[ $RESULT == ready ]] && git show :$N2 | cmp -s - $S/t2'
+
 print "only the paragraphs both changed go word by word"
 git reset -q --hard
 C=src/content/articles/land-test-paras.md

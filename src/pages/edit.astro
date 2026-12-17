@@ -4941,6 +4941,40 @@ const ADMIN = REPO.split('/')[0];
 
     /* ---------- sending them ---------- */
 
+    /** A page's text with everything the auto-merge rewrites on landing taken out, as a short hash. */
+    function pageHash(md) {
+      const t = String(md).replace(/^(nation|navbox):.*$/gm, '').replace(/[\s*]+/g, '');
+      let h = 5381;
+      for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+      return `${t.length}:${h}`;
+    }
+
+    /**
+     * The commit a change should say it was opened from. A page sent once and then edited
+     * again is still the copy that was opened before the first send, so its Based-on line
+     * names a commit from before that send landed: for a new page, one where the page did
+     * not exist. Once the earlier pull request has landed, the commit it landed as is the
+     * copy the writer now holds, if the page there is what they sent. Where somebody else's
+     * words came in with it, the writer's copy is no commit of main's and the line is left
+     * out, which the auto-merge reads as "nearest version". Anything unknown (not landed
+     * yet, a commit that is not behind the landing) keeps what it had.
+     */
+    async function freshBase(c) {
+      const sent = sentList().find((x) => (x.pages || []).some((q) => q.key === c.key));
+      if (!sent || !c.from) return c.from;
+      const landed = (await gh(`/repos/${REPO}/issues/${sent.n}/comments`))
+        .map((m) => (m.body || '').match(/Landed on the wiki as ([0-9a-f]{40})/)).find(Boolean);
+      if (!landed) return c.from;
+      const sha = landed[1];
+      if (sha === c.from) return c.from;
+      const cmp = await gh(`/repos/${REPO}/compare/${c.from}...${sha}`);
+      if (cmp.status !== 'ahead') return c.from;
+      const f = await gh(`/repos/${REPO}/contents/${encodeURI(c.path)}?ref=${sha}`).catch(() => null);
+      if (!f) return '';
+      const text = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), (ch) => ch.charCodeAt(0)));
+      return pageHash(text) === sent.pages.find((q) => q.key === c.key).h ? sha : '';
+    }
+
     /**
      * Send these changes as one pull request. A moved page goes to its new address, its
      * old file goes, and every page linking to it is rewritten to the new address: the
@@ -4995,6 +5029,9 @@ const ADMIN = REPO.split('/')[0];
         const moves = list.filter((c) => c.moved);
         for (const m of moves) for (const c of list) c.markdown = relink(c.markdown, c.kind, m.moved, m.slug);
 
+        pubSay('Checking which copy each page was opened from…');
+        for (const c of list) c.from = await freshBase(c).catch(() => c.from);
+
         let done = 0;
         for (const c of list) {
           pubSay(`Committing ${++done} of ${list.length}: ${c.title}…`);
@@ -5048,7 +5085,8 @@ const ADMIN = REPO.split('/')[0];
             body: `Written in the wiki editor by @${me.login}.\n\n${lines}\n`,
           }),
         });
-        saveSent([{ n: pr.number, url: pr.html_url, title: pr.title, at: Date.now() }, ...sentList()]);
+        saveSent([{ n: pr.number, url: pr.html_url, title: pr.title, at: Date.now(),
+          pages: list.map((c) => ({ key: c.key, h: pageHash(c.markdown) })) }, ...sentList()]);
 
         // What went is in the pull request now, so its drafts go.
         for (const c of list) { await drafts.drop(c.key).catch(() => {}); notes.drop(c.key); }
@@ -5335,11 +5373,15 @@ const ADMIN = REPO.split('/')[0];
       const ids = $('#f-authors').value.split(',').map((x) => x.trim()).filter(Boolean);
       const locked = $('#f-authors').readOnly;
       box.replaceChildren();
-      for (const id of ids) {
+      // With no byline of its own a page is credited to its nation, which is what prints
+      // and what the auto-merge checks, so the row shows that rather than nothing.
+      const shown = ids.length ? ids : ($('#f-nation').value.trim() ? [$('#f-nation').value.trim()] : []);
+      for (const id of shown) {
         const chip = el('span', 'pp-chip');
+        if (!ids.length) chip.title = 'Credited through the nation.';
         if (FLAGS[id]) { const im = el('img'); im.src = assetSrc(FLAGS[id]); im.alt = ''; chip.append(im); }
         chip.append(el('span', null, NATION_NAMES[id] || id));
-        if (!locked) {
+        if (!locked && ids.length) {
           const x = el('button', 'pp-chip-x', '✕');
           x.type = 'button';
           x.title = 'Remove';

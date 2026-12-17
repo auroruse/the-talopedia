@@ -250,7 +250,15 @@ for (const { path, gone, base, from } of plan) {
   }
   // Main has moved since the writer opened it. Deleting a page someone has since
   // edited, or adding one at a name someone has since taken, is theirs to settle.
-  if (!base || !theirs || !ours) done(`wait ${path} changed on main since it was opened`);
+  if (!theirs || !ours) done(`wait ${path} changed on main since it was opened`);
+  // The page did not exist at the commit the writer opened it from, and is on main now:
+  // their own earlier save of it landed in between (a new page saved twice before the
+  // first landed). With nothing on main but those saves, and the text sent holding them,
+  // the latest save stands. Anything else on it is still for a person to settle.
+  if (!base) {
+    if (from && ownSaves(path, from) && holds(bytes(ours), Buffer.alloc(0), bytes(theirs))) { put(path, bytes(theirs)); continue; }
+    done(`wait ${path} changed on main since it was opened`);
+  }
   // All main gained since was this writer's own earlier saves, and the text sent now
   // holds them: one writer saving a page again before the last save had landed, every
   // save still naming the copy first opened. Merged against that copy, the earlier saves
