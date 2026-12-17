@@ -58,8 +58,15 @@ body {
 }
 .search-go:hover { background: var(--hair); }
 .search-go:active { background: var(--rule); }
-/* The account, at the end of the bar where the other Avium sites have it. */
-.acct { position: relative; flex: none; display: flex; margin-left: auto; }
+/* Tools as icons, then the account, at the end of the bar where the other Avium sites have it. */
+.mast-icons { flex: none; display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.mast-icons a { display: grid; place-items: center; width: 34px; height: 34px; color: var(--muted); border-radius: 2px; }
+.mast-icons a:hover, .mast-icons a:focus-visible { color: var(--ink); background: var(--hair); }
+.mast-icons svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.mast-icons svg .fill { fill: currentColor; stroke: none; }
+.acct { position: relative; flex: none; display: flex; }
+.menu .narrow { display: none; }
+@media (max-width: 640px) { .menu .narrow { display: block; } .acct { margin-left: auto; } }
 .signin { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; font: 13px var(--body); color: var(--ink); cursor: pointer;
   background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; }
 .signin svg { width: 15px; height: 15px; }
@@ -574,7 +581,7 @@ figcaption:empty { display: none; }
   .brand img { width: min(230px, 46vw); }
   .search-slot { margin-left: 0; }
   /* Too narrow for a label beside the field; the magnifier carries it, as on Wikipedia. */
-  @media (max-width: 640px) { .search-go { display: none; } }
+  @media (max-width: 640px) { .search-go, .mast-icons { display: none; } }
   .infobox, .series { float: none; width: 100%; margin: 0 0 18px; }
   /* Too narrow for a row of them. */
   .imgrid { display: block; }

@@ -87,13 +87,14 @@ for (const h of headings) {
           <a href={url('/')}>Index</a>
           <a href={url('/categories')}>Categories</a>
           <a href={url('/contributors')}>Contributors</a>
-          <a href="https://github.com/auroruse/the-talopedia" rel="noopener">GitHub</a>
           <div class="menu-sep"></div>
-          <a href={url('/edit')}>Editor</a>
           <a href={url('/manual-of-style')}>Manual of Style</a>
           <a href={url('/wanted')}>Wanted Articles</a>
-          <div class="menu-sep"></div>
-          <a href={url('/random')}>Random Article</a>
+          {/* The tools in the bar, for a screen too narrow to show them there. */}
+          <div class="menu-sep narrow"></div>
+          <a class="narrow" href={url('/random')}>Random Article</a>
+          <a class="narrow" href={url('/edit')}>Editor</a>
+          <a class="narrow" href="https://github.com/auroruse/the-talopedia" rel="noopener">GitHub</a>
         </nav>
       </div>
       <a class="brand" href={url('/')}><img src={url('/assets/talopedia-logo.png')} alt="The Talopedia" /></a>
@@ -105,6 +106,12 @@ for (const h of headings) {
         <button class="search-go" type="submit">Search</button>
         <div class="search-drop" id="search-drop" hidden></div>
       </form>
+      {/* Actions rather than places: the places stay in the menu. */}
+      <nav class="mast-icons" aria-label="Tools">
+        <a href={url('/random')} title="Random Article" aria-label="Random Article"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h2.6c1.6 0 2.4.6 3.3 2l1.8 3c.9 1.4 1.7 2 3.3 2h2"/><path d="M1.5 11.5h2.6c1.1 0 1.8-.3 2.5-1M9.1 5.5c.7-.7 1.4-1 2.5-1h2.9"/><path d="m12.6 2.6 1.9 1.9-1.9 1.9M12.6 9.6l1.9 1.9-1.9 1.9"/></svg></a>
+        <a href={url('/edit')} title="Editor" aria-label="Editor"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.4a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L5.8 13.2 2.5 14l.8-3.3z"/><path d="m9.5 3.5 3 3"/></svg></a>
+        <a href="https://github.com/auroruse/the-talopedia" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fill" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
       {SERVER && (
         <div class="acct" id="acct">
           <button class="signin" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Sign In</span></button>
