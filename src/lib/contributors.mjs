@@ -12,30 +12,13 @@
  */
 
 import { historyOf } from './revisions.mjs';
+import ACCOUNT_OF from './accounts.json' with { type: 'json' };
 
-/** Which GitHub account writes for each nation. A byline is not a username. */
-export const ACCOUNT_OF = {
-  esu: 'that1sealguy',
-  skjarnland: 'SwiftorArrow',
-  nichirin: 'auroruse',
-  karjania: 'zezelandnationstates-hash',
-  cortesia: 'Aetheryis',
-  varahmehr: 'GeneralVarah',
-  shivon: 'khanategolden-tech',
-  alemannia: 'mrrv533-creator',
-  eivorie: 'Foxomexray',
-  giathka: 'the-giathster',
-  salishia: 'macaroniatmine',
-  'great-ai': 'michaelnguyen2803',
-  demaruz: 'demaruzipatriot',
-  sehreno: 'Wrangel-png',
-  sylesyjo: 'Maciejosss',
-  zephran: 'PolishWzrd',
-  perovska: 'El-Prinz',
-  antiqa: 'cornafiable',
-  jiang: 'JiangnanEmpire',
-  marskapia: 'redeguaicurus-stack',
-};
+/**
+ * Which GitHub account writes for each nation. A byline is not a username. Kept as JSON
+ * because the editor's server reads it off main too: a new writer needs no new server.
+ */
+export { ACCOUNT_OF };
 
 /**
  * @param {Array} articles the article collection

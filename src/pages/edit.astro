@@ -8,6 +8,7 @@ import slugTitleSource from '../lib/slug-title.mjs?raw';
 import { icNow } from '../lib/icclock.mjs';
 import { BUILT_FROM } from '../lib/revisions.mjs';
 import { ACCOUNT_OF } from '../lib/contributors.mjs';
+import { SERVER, REGISTRY } from '../lib/server.mjs';
 import fs from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 
@@ -422,11 +423,20 @@ const ADMIN = REPO.split('/')[0];
         <div class="pub-head"><h2>Publish</h2><button id="pub-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
         <div class="pr-list" id="pub-list"></div>
         <p class="pr-empty" id="pub-empty" hidden>No changes.</p>
+        <div class="pr-sent" id="pub-review-box" hidden>
+          <h3>For Review</h3>
+          <div id="pub-review"></div>
+        </div>
         <div class="pr-sent" id="pub-sent-box" hidden>
           <h3>Sent</h3>
           <div id="pub-sent"></div>
         </div>
-        <div class="pub-token">
+        <div class="pub-token" id="pub-account" hidden>
+          <span class="pt-k">GitHub</span>
+          <span class="pt-set" id="pa-in"><span id="pa-who"></span><button id="pa-out" class="pt-link" type="button">Sign Out</button></span>
+          <span class="pt-set" id="pa-none"><button id="pa-sign" class="pt-link" type="button">Sign In</button></span>
+        </div>
+        <div class="pub-token" id="pub-token-row">
           <span class="pt-k">GitHub Token</span>
           <span class="pt-set" id="pt-set">Saved<button id="pub-forget" class="pt-link" type="button">Forget</button></span>
           <span class="pt-new" id="pt-new">
@@ -440,6 +450,17 @@ const ADMIN = REPO.split('/')[0];
         <div class="pub-foot">
           <button id="pub-close" type="button">Close</button>
           <button id="pub-go" type="button" class="go">Publish</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-back guide-back" id="pick-panel" hidden>
+      <div class="pub pick">
+        <div class="pub-head"><h2>Conflicts</h2><button id="pick-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
+        <div class="pick-list" id="pick-list"></div>
+        <div class="pub-foot">
+          <button id="pick-cancel" type="button">Cancel</button>
+          <button id="pick-go" type="button" class="go">Publish</button>
         </div>
       </div>
     </div>
@@ -488,7 +509,7 @@ const ADMIN = REPO.split('/')[0];
 
   <script is:inline set:html={`window.slugTitle = (() => {\n${slugTitleSource.replace('export function', 'function')}\nreturn slugTitle;\n})();`} />
   <script is:inline define:vars={{ TEMPLATES, BASE: url('/'), DEV, REPO, FLAGS, NATION_NAMES, ARTICLES: existing,
-    NATION_OF, ADMIN, BUILT_FROM, IC_NOW: icNow().toISOString().slice(0, 10) }}>
+    NATION_OF, ADMIN, BUILT_FROM, SERVER, REGISTRY, IC_NOW: icNow().toISOString().slice(0, 10) }}>
     const $ = (s, r = document) => r.querySelector(s);
     const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
     const q = (s) => '"' + String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
@@ -4092,7 +4113,8 @@ const ADMIN = REPO.split('/')[0];
       pageKind = slug.startsWith('portal:') ? 'portal' : slug.startsWith('navbox:') ? 'navbox' : 'article';
       const bare = slug.replace(/^(portal|navbox):/, '');
       const path = pageKind === 'article' ? `/raw/${bare}.json` : `/raw/${pageKind}/${bare}.json`;
-      const r = await fetch(`${BASE.replace(/\/$/, '')}${path}`);
+      // Main's own copy where the server can be asked: the site is a few minutes behind a save.
+      const r = await livePage(slug) || await fetch(`${BASE.replace(/\/$/, '')}${path}`);
       const draft = await draftFor(pageKind, bare);
       // A page not on the site that has a draft is a new one, so far only in this browser.
       if (!r.ok && draft) { reopen(draft); return; }
@@ -4982,6 +5004,7 @@ const ADMIN = REPO.split('/')[0];
      */
     async function publishAll(list) {
       if (!list.length) { pubSay('Nothing ticked.', true); return; }
+      if (SERVER) { await sendAll(list); return; }
 
       $('#pub-go').disabled = true;
       try {
@@ -5102,6 +5125,218 @@ const ADMIN = REPO.split('/')[0];
         pubSay(String(e.message || e), true);
       } finally {
         $('#pub-go').disabled = false;
+      }
+    }
+
+    /* ---------- publishing through the server ----------
+       server/worker.js takes the pages, merges them with main and commits them under the
+       writer's name. Who the writer is comes from signing in, the same way and with the
+       same session as the Anthology and the Football Engine. */
+
+    /** Who is signed in: { token, login }, or null. Declared: it is asked as the page opens. */
+    function session() {
+      try {
+        const kept = localStorage.getItem('avium-session');
+        const b = (kept || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+        if (!b) return null;
+        const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b + '==='.slice((b.length + 3) % 4)), (c) => c.charCodeAt(0))));
+        return o.login && o.exp > Date.now() / 1000 ? { token: kept, login: String(o.login) } : null;
+      } catch { return null; }
+    }
+    function signOut() {
+      for (const k of ['avium-session', 'avium-scope', LOGIN_KEY]) { try { localStorage.removeItem(k); } catch {} }
+    }
+    /** To GitHub's sign-in and back to this page, with Publish open again. */
+    async function signIn() {
+      await keep();
+      try { sessionStorage.setItem('talopedia-publish', '1'); } catch {}
+      const at = new URL(location.href);
+      at.hash = '';
+      if (pageSlug && onSiteKey(pageKind, pageSlug)) at.searchParams.set('a', indexKey(pageKind, pageSlug));
+      const from = /^http:\/\/localhost\b/.test(SERVER) ? SERVER : REGISTRY;
+      location.href = `${from}/login?return=${encodeURIComponent(at.href)}`;
+    }
+    /** Ask the server. What it refuses is thrown, with the status and whatever it said. */
+    async function ask(path, body, opts = {}) {
+      const r = await fetch(SERVER + path, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: { authorization: `Bearer ${session()?.token || ''}`, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+        body: body === undefined ? undefined : JSON.stringify(body), ...opts,
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error((data.errors || [r.statusText || 'Server Error']).join('. ')), { status: r.status, conflicts: data.conflicts });
+      return data;
+    }
+    /** A page as main has it, shaped as a fetch of the site's copy, or null to read that instead. */
+    async function livePage(key) {
+      if (!SERVER || !session()) return null;
+      try {
+        const page = await ask(`/page?key=${encodeURIComponent(key)}`, undefined, { signal: AbortSignal.timeout(5000) });
+        return { ok: true, json: async () => page };
+      } catch { return null; }
+    }
+
+    /** What both sides changed, and which of the two stands: each part's choice, or null when put away. */
+    function pickVersions(conflicts, button) {
+      return new Promise((done) => {
+        const list = $('#pick-list'), go = $('#pick-go'), picks = {};
+        const parts = conflicts.flatMap((c) => c.parts);
+        const paint = () => { go.disabled = parts.some((p) => !picks[p.key]); };
+        list.replaceChildren();
+        for (const c of conflicts) {
+          list.append(el('h3', null, c.title));
+          for (const p of c.parts) {
+            const pair = el('div', 'pick-pair');
+            const sides = [['main', 'Site', p.main, p.yours], ['yours', 'Edit', p.yours, p.main]].map(([side, name, text, other]) => {
+              const b = el('button', 'pick-side');
+              b.type = 'button';
+              b.setAttribute('aria-pressed', 'false');
+              b.append(el('b', null, name), unlike(text, other));
+              b.onclick = () => {
+                picks[p.key] = side;
+                for (const s of sides) s.setAttribute('aria-pressed', String(s === b));
+                paint();
+              };
+              return b;
+            });
+            pair.append(...sides);
+            list.append(pair);
+          }
+        }
+        const close = (out) => { $('#pick-panel').hidden = true; done(out); };
+        go.textContent = button;
+        go.onclick = () => close(picks);
+        $('#pick-cancel').onclick = $('#pick-x').onclick = () => close(null);
+        paint();
+        $('#pick-panel').hidden = false;
+        list.scrollTop = 0;
+      });
+    }
+    /** A passage with the words the other version does not have marked. */
+    function unlike(text, other) {
+      const p = el('span', 'pick-text'), has = new Map();
+      for (const w of other.split(/\s+/)) has.set(w, (has.get(w) || 0) + 1);
+      for (const w of text.split(/(\s+)/)) {
+        if (!w.trim() || has.get(w) > 0) { has.set(w, (has.get(w) || 0) - 1); p.append(w); } else p.append(el('mark', null, w));
+      }
+      if (!text.trim()) p.append(el('i', null, 'None'));
+      return p;
+    }
+
+    async function sendAll(list) {
+      if (!session()) { await signIn(); return; }
+      const { login } = session();
+      try { localStorage.setItem(LOGIN_KEY, login); } catch {}
+      $('#pub-go').disabled = true;
+      try {
+        const files = list.flatMap((c) => c.images), pictures = [];
+        for (const im of files) {
+          pubSay(`Sending Picture ${pictures.length + 1} of ${files.length}`);
+          const content = b64(new Uint8Array(await im.file.arrayBuffer()));
+          pictures.push({ path: im.path, sha: (await ask('/picture', { content, encoding: 'base64' })).sha });
+        }
+        const into = list.some((c) => c.moved) ? await linksIndex() : {};
+        const save = {
+          pages: list.map((c) => ({ key: indexKey(c.kind, c.slug), title: c.title, text: c.markdown, summary: c.summary, from: c.from, moved: c.moved || undefined, fresh: !c.file })),
+          pictures, links: [...new Set(list.flatMap((c) => (c.moved && into[c.moved]) || []))], choices: {},
+        };
+        let out = null;
+        while (!out) {
+          pubSay('Publishing');
+          try { out = await ask('/save', save); }
+          catch (e) {
+            if (!e.conflicts) throw e;
+            pubSay('');
+            const picks = await pickVersions(e.conflicts, 'Publish');
+            if (!picks) return;
+            Object.assign(save.choices, picks);
+          }
+        }
+
+        const own = (pages) => (pages || []).filter((x) => !x.link);
+        const named = (pages) => (pages.length === 1 ? pages[0].title : `${pages.length} Pages`);
+        const live = own(out.live?.pages), review = out.review?.pages || [];
+        const site = `https://github.com/${REPO}/commit/`;
+        saveSent([
+          ...(review.length ? [{ id: out.review.id, path: review[0].path, url: site + out.review.sha, title: named(review), at: Date.now() }] : []),
+          ...(live.length ? [{ sha: out.live.sha, url: site + out.live.sha, title: named(live), at: Date.now() }] : []),
+          ...sentList()]);
+        for (const c of list) { await drafts.drop(c.key).catch(() => {}); notes.drop(c.key); }
+
+        const here = list.find((c) => c.key === draftKey);
+        if (here) {
+          const key = indexKey(here.kind, here.slug), landed = live.find((x) => x.key === key);
+          opened = toMarkdown(); kept = { key: draftKey, markdown: opened };
+          if (landed) {
+            pageSlug = here.slug; loadedFrom = out.live.sha;
+            loadedTitle = here.title; loadedBody = opened;
+            // Main's copy holds something this one does not, so it is the one to go on from.
+            if (!landed.same) { const y = scrollY; await load(key); scrollTo(0, y); }
+          }
+        }
+        pubSay('');
+        flash([live.length && `${live.length} Live`, review.length && `${review.length} For Review`].filter(Boolean).join(', '));
+        await paintPublish();
+        paintPending();
+      } catch (e) {
+        if (e.status === 401) { signOut(); paintAccount(); }
+        pubSay(String(e.message || e), true);
+      } finally {
+        paintGo();
+      }
+    }
+
+    /** The account row in Publish. */
+    function paintAccount() {
+      $('#pub-account').hidden = !SERVER;
+      $('#pub-token-row').hidden = !!SERVER;
+      if (!SERVER) return;
+      const s = session();
+      $('#pa-in').hidden = !s;
+      $('#pa-none').hidden = !!s;
+      $('#pa-who').textContent = s?.login || '';
+      try { if (s) localStorage.setItem(LOGIN_KEY, s.login); } catch {}
+    }
+
+    /** Edits waiting on the admin, each to be taken or turned down. */
+    async function paintReview() {
+      const s = SERVER && session(), box = $('#pub-review');
+      if (!s || s.login.toLowerCase() !== ADMIN.toLowerCase()) { $('#pub-review-box').hidden = true; return; }
+      const list = await ask('/review').catch(() => []);
+      box.replaceChildren();
+      $('#pub-review-box').hidden = !list.length;
+      for (const r of list) {
+        const row = el('div', 'pr-sent-row');
+        const a = el('a', null, 'Changes');
+        a.href = `https://github.com/${REPO}/commit/${r.sha}`; a.target = '_blank'; a.rel = 'noopener';
+        const act = (name, run) => {
+          const b = el('button', 'pt-link', name);
+          b.type = 'button';
+          let armed = 0;
+          b.onclick = async () => {
+            if (!armed) { b.textContent = `Confirm ${name}`; armed = setTimeout(() => { armed = 0; b.textContent = name; }, 4000); return; }
+            clearTimeout(armed); armed = 0;
+            row.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+            try { if (await run()) flash(name === 'Accept' ? 'Live' : 'Declined'); pubSay(''); } catch (e) { pubSay(e.message, true); }
+            paintReview();
+          };
+          return b;
+        };
+        const accept = async () => {
+          const choices = {};
+          for (;;) {
+            try { await ask('/review/accept', { id: r.id, choices }); return true; }
+            catch (e) {
+              if (!e.conflicts) throw e;
+              const picks = await pickVersions(e.conflicts, 'Accept');
+              if (!picks) return false;
+              Object.assign(choices, picks);
+            }
+          }
+        };
+        row.append(el('span', 'pr-sent-title', r.title), el('span', 'pr-who', r.login), a, act('Accept', accept),
+          act('Decline', async () => { await ask('/review/decline', { id: r.id }); return true; }));
+        box.append(row);
       }
     }
 
@@ -5288,13 +5523,22 @@ const ADMIN = REPO.split('/')[0];
       $('#pub-sent-box').hidden = !sent.length;
       const box = $('#pub-sent');
       box.replaceChildren();
+      const TAG = { live: 'Live', review: 'For Review', declined: 'Declined' };
+      const sentTag = (tag, state) => { tag.textContent = TAG[state]; tag.className = `pr-tag ${state === 'declined' ? 'closed' : state}`; };
+      const waits = new Map();
       for (const p of sent) {
         const row = el('div', 'pr-sent-row');
-        const a = el('a', null, `#${p.n}`);
+        const a = el('a', null, p.n ? `#${p.n}` : 'Changes');
         a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
         const tag = el('span', 'pr-tag');
         row.append(el('span', 'pr-sent-title', p.title), tag, a);
         box.append(row);
+        // Sent through the server rather than as a pull request.
+        if (!p.n) {
+          sentTag(tag, p.state || (p.sha ? 'live' : 'review'));
+          if (p.id && !p.state) waits.set(p.id, { p, tag });
+          continue;
+        }
         const auth = token.get() ? { authorization: `Bearer ${token.get()}` } : {};
         fetch(`${GH}/repos/${REPO}/pulls/${p.n}`, { headers: { accept: 'application/vnd.github+json', ...auth } })
           .then((r) => (r.ok ? r.json() : null)).then((pr) => {
@@ -5303,6 +5547,15 @@ const ADMIN = REPO.split('/')[0];
             tag.textContent = t; tag.classList.add(cls);
           }).catch(() => {});
       }
+      if (!waits.size || !SERVER || !session()) return;
+      const now = await ask('/sent', { items: [...waits.values()].map(({ p }) => ({ id: p.id, path: p.path })) }).catch(() => ({}));
+      const settled = {};
+      for (const [id, state] of Object.entries(now)) {
+        if (!waits.has(id)) continue;
+        sentTag(waits.get(id).tag, state);
+        if (state !== 'review') settled[id] = state;
+      }
+      if (Object.keys(settled).length) saveSent(sentList().map((x) => (settled[x.id] ? { ...x, state: settled[x.id] } : x)));
     }
 
     /** The token row: saved, or a box to paste one into. */
@@ -5317,9 +5570,13 @@ const ADMIN = REPO.split('/')[0];
       $('#pub-make').href = 'https://github.com/settings/tokens/new?scopes=public_repo'
         + `&description=${encodeURIComponent('The Talopedia editor')}`;
       paintToken();
+      paintAccount();
       pubSay('');
+      paintReview();
       await paintPublish();
     };
+    $('#pa-sign').onclick = signIn;
+    $('#pa-out').onclick = () => { signOut(); paintAccount(); paintReview(); paintPublish(); };
     const closePub = () => { $('#pub-panel').hidden = true; };
     $('#pub-close').onclick = closePub;
     $('#pub-x').onclick = closePub;
@@ -5333,7 +5590,7 @@ const ADMIN = REPO.split('/')[0];
     $('#pub-help').onclick = (e) => { if (e.target === $('#pub-help')) closeGuide(); };
     $('#pub-forget').onclick = () => { token.set(''); paintToken(); };
     $('#pub-go').onclick = async () => {
-      if (!token.get()) { pubSay('Paste a token first.', true); $('#pub-token').focus(); return; }
+      if (!SERVER && !token.get()) { pubSay('Paste a token first.', true); $('#pub-token').focus(); return; }
       const all = (await drafts.all().catch(() => [])).map((d) => [changeOf(d), d]);
       publishAll(all.filter(([c, d]) => !c.skip && !problem(c, d)).map(([c]) => c));
     };
@@ -6284,12 +6541,24 @@ const ADMIN = REPO.split('/')[0];
     } catch {}
     let said = '';
     try { said = sessionStorage.getItem(SAVED) || ''; sessionStorage.removeItem(SAVED); } catch {}
+    // Publish was open when the writer went to sign in.
+    function backToPublish() {
+      try { if (!given || !sessionStorage.getItem('talopedia-publish')) return; sessionStorage.removeItem('talopedia-publish'); } catch { return; }
+      $('#publish').click();
+    }
+    // Back from GitHub's sign-in, which hands the session over in the address.
+    const given = location.hash.match(/avium_session=([^&]+)/);
+    if (given) {
+      try { localStorage.setItem('avium-session', decodeURIComponent(given[1])); } catch {}
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     const want = new URLSearchParams(location.search).get('a');
     if (want) {
       setInfobox([]);
       body.append(block('para'));
-      load(want).then(() => { if (said) flash(said); });
+      load(want).then(() => { if (said) flash(said); backToPublish(); });
     } else {
+      titlesReady.then(backToPublish);
       setInfobox(TEMPLATES.overview);
       body.append(block('para'));
       // Where the writer left off: the page they last wrote in and have not sent, unless
@@ -7023,6 +7292,24 @@ const ADMIN = REPO.split('/')[0];
     .pt-link { flex: none; font: 12.5px var(--body); color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
     .pt-link:hover { text-decoration: underline; }
     .pub-token .pt-help { margin-left: auto; }
+    .pub-token[hidden] { display: none; }
+    .pr-who { flex: none; color: var(--muted); font-size: 12.5px; }
+    .pr-sent-row button:disabled { opacity: .45; cursor: default; }
+    .pub.pick { width: min(760px, 100%); padding: 0; display: flex; flex-direction: column; max-height: calc(100vh - 60px); overflow: hidden; }
+    .pick-list { overflow-y: auto; padding: 0 22px 16px; border-top: 1px solid var(--hair); }
+    .pick-list h3 { font: 600 14px var(--body); color: var(--ink); margin: 16px 0 8px; }
+    .pick-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+    .pick-side {
+      display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; text-align: left; cursor: pointer;
+      font: 13px/1.5 var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px;
+    }
+    .pick-side b { font: 600 12px var(--body); color: var(--muted); }
+    .pick-side[aria-pressed="true"] { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+    .pick-side[aria-pressed="true"] b { color: var(--link); }
+    .pick-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow-y: auto; }
+    .pick-text mark { color: inherit; background: rgb(226 192 107 / .22); border-radius: 2px; }
+    .pick-text i { color: var(--muted); }
+    @media (max-width: 640px) { .pick-pair { grid-template-columns: minmax(0, 1fr); } }
     .guide-back { z-index: 85; }
     .pub.guide { width: min(500px, 100%); padding: 0; }
     .guide-lead { margin: 0 22px 14px; font-size: 13px; line-height: 1.55; color: var(--muted); }

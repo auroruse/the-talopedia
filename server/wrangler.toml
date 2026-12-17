@@ -1,0 +1,18 @@
+# The Talopedia's server (worker.js): the editor's saves.
+# From this folder: `npx wrangler secret put PRIVATE_KEY` (the key of the registry's GitHub App, "Avium Football
+# Registry", which must be installed on REPO), then `npx wrangler deploy`, and put the address it prints in
+# src/lib/server.mjs. Nothing else is secret: who is signed in is asked of the registry's own server, below.
+name = "avium-talopedia"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[vars]
+REPO = "auroruse/the-talopedia"
+APP_ID = "5241706"
+APP_ORIGINS = "https://auroruse.github.io"
+ADMIN = "auroruse"
+
+[[services]]
+binding = "REGISTRY"
+service = "avium-registry"

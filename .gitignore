@@ -5,3 +5,6 @@ dist
 *.docx
 docx_cache/
 .map-data/
+.local-server/
+.env.development.local
+.wrangler/
