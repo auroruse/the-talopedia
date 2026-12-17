@@ -47,9 +47,16 @@ for (const h of headings) {
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     {/* What a link preview shows: Discord and the like read these rather than the page. */}
-    <meta property="og:title" content={pageTitle} />
+    <meta property="og:title" content={title || pageTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:image" content={previewImage} />
+    <meta property="og:site_name" content="The Talopedia" />
+    <meta property="og:type" content={view === 'article' && slug ? 'article' : 'website'} />
+    {pagePath && <meta property="og:url" content={new URL(url(pagePath), Astro.site).href} />}
+    {/* summary_large_image makes Discord show the picture full width under the text;
+        theme-color is the stripe down the embed's left edge. */}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="theme-color" content="#6485d1" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   </head>
