@@ -34,7 +34,7 @@ wanted.sort((a, b) => b.from.length - a.from.length || a.title.localeCompare(b.t
 const flagOf = (id) => (id ? nation(id)?.flag : null);
 ---
 
-<Base title="Wanted articles" description="Subjects the Talopedia names but has not written yet.">
+<Base title="Wanted Articles" description="Subjects the Talopedia names but has not written yet.">
   <div class="article">
     <ul class="want-list">
       {wanted.map((w) => (
@@ -52,7 +52,7 @@ const flagOf = (id) => (id ? nation(id)?.flag : null);
               ))}
             </span>
           </span>
-          <a class="want-write" href={url(`/edit?a=${encodeURIComponent(w.slug)}`)}>Write it</a>
+          <a class="want-write" href={url(`/edit?a=${encodeURIComponent(w.slug)}`)}>Write</a>
         </li>
       ))}
     </ul>

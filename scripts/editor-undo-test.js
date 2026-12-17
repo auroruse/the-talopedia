@@ -41,7 +41,8 @@
     const r = document.createRange(); r.selectNodeContents(box); r.setEnd(n, s.focusOffset);
     return { box, at: r.toString().length };
   };
-  window.confirm = () => true;
+  // Every question is agreed to.
+  setInterval(() => { if (!$('#ask-panel').hidden) $('#ask-yes').click(); }, 20);
   try {
     await sleep(1500);
 
@@ -204,29 +205,29 @@
     into(1, 1, false);
     ok('Backspace at the start of a cell leaves the table whole', key('Backspace') && T().querySelectorAll('td, th').length === cellsBefore, T().querySelectorAll('td, th').length);
     const items = menu(1, 0).map((b) => b.textContent);
-    ok('right-click has the Google Docs items', ['Insert row above', 'Insert row below', 'Insert column left', 'Insert column right', 'Delete row', 'Delete column', 'Delete table', 'Merge cells', 'Unmerge cells'].every((x) => items.includes(x)), items);
+    ok('right-click has the Google Docs items', ['Insert Row Above', 'Insert Row Below', 'Insert Column Left', 'Insert Column Right', 'Delete Row', 'Delete Column', 'Delete Table', 'Merge Cells', 'Unmerge Cells'].every((x) => items.includes(x)), items);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     const w0 = widthT(), r0 = rowsT().length;
-    choose(1, 0, 'Insert column right');
+    choose(1, 0, 'Insert Column Right');
     ok('insert column right', widthT() === w0 + 1 && where() === '1,1', [widthT(), where()]);
-    choose(1, 1, 'Delete column');
+    choose(1, 1, 'Delete Column');
     ok('delete column', widthT() === w0, widthT());
-    choose(1, 0, 'Insert row above');
+    choose(1, 0, 'Insert Row Above');
     ok('insert row above', rowsT().length === r0 + 1 && where() === '1,0', [rowsT().length, where()]);
-    choose(1, 0, 'Delete row');
+    choose(1, 0, 'Delete Row');
     ok('delete row', rowsT().length === r0 && cellT(1, 0).textContent === 'ab', [rowsT().length, cellT(1, 0).textContent]);
     cellT(1, 0).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
     cellT(2, 1).dispatchEvent(new MouseEvent('mouseover', { bubbles: true, buttons: 1 }));
     ok('dragging across cells selects them whole', T().querySelectorAll('.cell-sel').length === 4, T().querySelectorAll('.cell-sel').length);
-    ok('merge cells', choose(2, 1, 'Merge cells') && cellT(1, 0).colSpan === 2 && cellT(1, 0).rowSpan === 2, [cellT(1, 0).colSpan, cellT(1, 0).rowSpan]);
+    ok('merge cells', choose(2, 1, 'Merge Cells') && cellT(1, 0).colSpan === 2 && cellT(1, 0).rowSpan === 2, [cellT(1, 0).colSpan, cellT(1, 0).rowSpan]);
     ok('saved as a merged cell', /rowspan="2"/.test($('#preview').textContent) && /colspan="2"/.test($('#preview').textContent), ($('#preview').textContent.match(/<td[^>]*span[^>]*>/) || [''])[0]);
-    ok('unmerge cells', choose(1, 0, 'Unmerge cells') && cellT(1, 0).colSpan === 1 && widthT() === w0 && rowsT().every((tr) => tr.children.length === w0), rowsT().map((tr) => tr.children.length));
+    ok('unmerge cells', choose(1, 0, 'Unmerge Cells') && cellT(1, 0).colSpan === 1 && widthT() === w0 && rowsT().every((tr) => tr.children.length === w0), rowsT().map((tr) => tr.children.length));
     into(1, 0, true); key('ArrowRight', { shiftKey: true });
     ok('Shift+Right at a cell edge selects whole cells', T().querySelectorAll('.cell-sel').length === 2, T().querySelectorAll('.cell-sel').length);
     key('x');
     ok('typing over them empties them and starts in the first', cellT(1, 0).textContent === 'x' && cellT(1, 1).textContent === '' && !T().querySelector('.cell-sel'), [cellT(1, 0).textContent, cellT(1, 1).textContent]);
-    ok('make header row', choose(2, 0, 'Make header row') && [...rowsT()[2].children].every((td) => td.tagName === 'TH'), rowsT()[2].children[0].tagName);
-    choose(1, 0, 'Delete table');
+    ok('make header row', choose(2, 0, 'Header Row') && [...rowsT()[2].children].every((td) => td.tagName === 'TH'), rowsT()[2].children[0].tagName);
+    choose(1, 0, 'Delete Table');
     ok('delete table', !document.querySelector('.ed-tbl'), !!document.querySelector('.ed-tbl'));
 
     // Lists, the Google Docs way.
@@ -386,7 +387,8 @@
     // An imgbb page link is caught before it goes in; the picture's own link is not.
     const note = () => { $('#mp-link').dispatchEvent(new Event('input')); return $('#mp-link-note').textContent; };
     $('#mp-link').value = 'https://ibb.co/hRCMF21d';
-    ok('an imgbb page link is refused, pointing at the direct link', /page for the picture/.test(note()) && /i\.ibb\.co/.test(note()), note());
+    note();
+    ok('an imgbb page link is refused, pointing at the direct link', /Direct Link Required: i\.ibb\.co/.test($('#mp-link').title) && $('#mp-link').classList.contains('invalid'), $('#mp-link').title);
     $('#mp-link').value = 'https://i.ibb.co/QFXcvYjH/Shushestan-flag.png';
     ok("the picture's own link passes", !/page for the picture|not on the list/.test(note()), note());
     $('#mp-link').value = '';
@@ -416,7 +418,7 @@
       opt('regex'); findIn('N(ichi)rin\\b'); await settle();
       ok('a regular expression finds', /of/.test(count()), count());
       findIn('(['); await settle();
-      ok('and a broken one says so', count() === 'Not a pattern' && $('#fb-find').classList.contains('bad'), count());
+      ok('and a broken one says so', count() === 'Invalid Pattern' && $('#fb-find').classList.contains('bad'), count());
       opt('regex');
       findIn('nichirin'); opt('word'); await settle();
       const first = count();
@@ -445,10 +447,10 @@
       if (cell) {
         cell.innerHTML = '<div data-level="0">Makinami</div><div data-level="0">Kanade</div>';
         findIn('MakinamiKanade'); await settle();
-        ok('two lines of a sidebar cell are not read as one word', count() === 'No results', count());
+        ok('two lines of a sidebar cell are not read as one word', count() === 'No Results', count());
         $('[data-scope="article"]').click();
         findIn('Kanade'); await settle();
-        ok('Look in Article leaves the sidebar out', count() === 'No results', count());
+        ok('Look in Article leaves the sidebar out', count() === 'No Results', count());
         $('[data-scope="sidebar"]').click(); await settle();
         ok('Look in Sidebar finds it there', /^1 of 1$/.test(count()), count());
         $('[data-scope="all"]').click();
@@ -516,6 +518,7 @@
     // A type split out of Organizations brings its own sidebar.
     $('#f-type').value = 'national-team';
     $('#f-type').dispatchEvent(new Event('change'));
+    await sleep(150);                    // the question about the sidebar is answered
     const rows = [...document.querySelectorAll('.ib-edit tr[data-kind]')];
     const labels = rows.map((tr) => tr.dataset.kind === 'section' ? `§${tr.querySelector('.ce')?.textContent.trim()}` : tr.dataset.kind === 'full' ? '[value]'
       : tr.dataset.kind === 'row' ? tr.querySelector('.ce')?.textContent.trim() : `[${tr.dataset.kind}]`);
@@ -691,7 +694,7 @@
     document.querySelector('#dtbl-pick .tbl-cell[data-r="3"][data-c="2"]').click();
     await sleep(100);
     const dataBlk = document.querySelector('#body .blk[data-sortable]');
-    ok('a data table goes in, labelled as one', dataBlk?.querySelector('.blk-tag')?.textContent === 'Data table', dataBlk && dataBlk.className);
+    ok('a data table goes in, labelled as one', dataBlk?.querySelector('.blk-tag')?.textContent === 'Data Table', dataBlk && dataBlk.className);
     ok('and is written as a sortable HTML table', $('#preview').textContent.includes('<table class="sortable">'),
       ($('#preview').textContent.match(/<table[^>]*>/g) || []).join(' '));
 
@@ -748,7 +751,7 @@
     shelved = await until((all) => !all.some((d) => d.key === 'article:salishia'));
     ok('a page put back as it was opened has none again', !shelved.some((d) => d.key === 'article:salishia'), keys(shelved));
     await openSite('Nichirin');
-    ok('opened again, the page comes back with its edit', txt(0).includes('Draftmark') && /Unsent edits put back/.test($('#status').textContent),
+    ok('opened again, the page comes back with its edit', txt(0).includes('Draftmark') && /Draft Restored/.test($('#status').textContent),
       [txt(0).slice(-30), $('#status').textContent]);
     $('#new').click();
     await sleep(100);
@@ -770,12 +773,9 @@
     ok('and one opens from there', $('#f-title').value === 'Nichirin' && txt(0).includes('Draftmark') && $('#pub-panel').hidden,
       [$('#f-title').value, txt(0).slice(-30)]);
     await openPub('Nichirin');
-    const confirmWas = window.confirm;
-    window.confirm = () => true;
     rowOf('Nichirin').querySelector('[title="Reset"]').click();
     shelved = await until((all) => !all.some((d) => d.key === 'article:nichirin'));
     for (let i = 0; i < 100 && txt(0).includes('Draftmark'); i++) await sleep(50);
-    window.confirm = confirmWas;
     ok('reset, it is gone and the page is as the site has it', !shelved.some((d) => d.key === 'article:nichirin') && !txt(0).includes('Draftmark'),
       [keys(shelved), txt(0).slice(-30)]);
     ok('and it leaves the list', !rowOf('Nichirin'), pubRows().map((r) => r.querySelector('.pr-top b')?.textContent));

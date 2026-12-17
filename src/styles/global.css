@@ -58,6 +58,23 @@ body {
 }
 .search-go:hover { background: var(--hair); }
 .search-go:active { background: var(--rule); }
+/* The account, at the end of the bar where the other Avium sites have it. */
+.acct { position: relative; flex: none; display: flex; margin-left: auto; }
+.signin { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; font: 13px var(--body); color: var(--ink); cursor: pointer;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; }
+.signin svg { width: 15px; height: 15px; }
+.signin:hover { background: var(--hair); }
+.acct .me { width: 34px; height: 34px; padding: 0; overflow: hidden; cursor: pointer; background: var(--band); border: 1px solid var(--rule); border-radius: 2px; }
+.acct .me:hover, .acct .me[aria-expanded='true'] { border-color: var(--muted); }
+.acct .me img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.acct-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 210px; padding: 6px; background: var(--lift); border: 1px solid var(--rule);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+.acct-menu[hidden] { display: none; }
+.acct .who { display: grid; gap: 3px; margin: 0; padding: 8px 10px 12px; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.acct .who b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.acct-menu button { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; text-align: left; font: 13.5px var(--body); color: var(--muted);
+  background: none; border: 0; cursor: pointer; }
+.acct-menu button:hover, .acct-menu button:focus-visible { background: var(--band); color: var(--ink); }
 
 .shell { display: flex; align-items: flex-start; gap: 0; }
 .rail {

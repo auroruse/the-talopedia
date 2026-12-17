@@ -79,11 +79,11 @@ async function files(env, list) {
     const query = `query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { ${part.map((f, n) =>
       `f${n}: object(expression: ${JSON.stringify(`${f.ref}:${f.path}`)}) { ... on Blob { oid isTruncated ${f.id ? '' : 'text'} } }`).join(' ')} } }`;
     const r = await post(env, '/graphql', { query, variables: { owner, name } });
-    if (!r.data?.repository) throw fail(502, `GitHub: ${r.errors?.[0]?.message || 'No Answer'}`);
+    if (!r.data?.repository) { console.error(JSON.stringify(r.errors)); throw fail(502, 'GitHub Unavailable'); }
     part.forEach((f, n) => {
       const o = r.data.repository[`f${n}`];
       // A page cut short would be written back short.
-      if (o?.isTruncated && !f.id) throw fail(502, `${f.path} Is Too Large`);
+      if (o?.isTruncated && !f.id) throw fail(502, `Too Large: ${f.path.split('/').pop()}`);
       out.push(o?.oid ? o : null);
     });
   }
@@ -133,9 +133,9 @@ async function waiting(env, login) {
   return refs.map((r) => ({ id: r.ref.replace('refs/heads/', ''), sha: r.object.sha })).filter((r) => REVIEW.test(r.id));
 }
 async function takeReview(env, id) {
-  if (!REVIEW.test(id || '')) throw fail(422, 'Not Found');
+  if (!REVIEW.test(id || '')) throw fail(422, 'Review Not Found');
   const ref = await gh(env, `/repos/${env.REPO}/git/ref/heads/${id}`, { missing: true });
-  if (!ref) throw fail(404, 'Already Settled');
+  if (!ref) throw fail(404, 'Already Reviewed');
   return ref.object.sha;
 }
 const drop = (env, id) => gh(env, `/repos/${env.REPO}/git/refs/heads/${id}`, { method: 'DELETE', missing: true });
@@ -153,11 +153,11 @@ async function accept(env, id, choices) {
       const [base, ours, theirs] = read.slice(i * 3, i * 3 + 3), key = keyOf(f.path), k = parseKey(key);
       if (f.gone) {
         if (ours == null) return;
-        if (ours !== base) errors.push(`/${k.slug} Changed Since`); else entries.push({ path: f.path, gone: true });
+        if (ours !== base) errors.push(`Page Changed: ${k.slug}`); else entries.push({ path: f.path, gone: true });
         return;
       }
       // Gone from main since it was sent: only a page the change itself made is put there.
-      if (ours == null && base != null) { errors.push(`/${k.slug} Not Found`); return; }
+      if (ours == null && base != null) { errors.push(`Page Not Found: ${k.slug}`); return; }
       const got = ours == null ? { text: theirs, conflicts: [] } : merge(f.path, base, ours, theirs, choices);
       if (got.conflicts.length) { conflicts.push({ key, title: k.slug, parts: got.conflicts }); return; }
       const fault = faultOf(k.kind, k.slug, got.text);
@@ -191,7 +191,7 @@ async function body(req, max) {
   if (Number(req.headers.get('Content-Length') || 0) > max) throw fail(413, 'Too Large');
   const text = await req.text();
   if (text.length > max) throw fail(413, 'Too Large');
-  try { return JSON.parse(text || '{}'); } catch { throw fail(400, 'Unreadable'); }
+  try { return JSON.parse(text || '{}'); } catch { throw fail(400, 'Invalid Request'); }
 }
 
 async function handle(req, env) {
@@ -203,17 +203,17 @@ async function handle(req, env) {
 
   if (at === 'GET /page') {
     const k = parseKey(url.searchParams.get('key'));
-    if (!k) throw fail(404, 'Not Found');
+    if (!k) throw fail(404, 'Page Not Found');
     const head = await headOf(env), [f] = await files(env, [{ ref: head, path: pathFor(k.kind, k.slug) }]);
-    if (!f) throw fail(404, 'Not Found');
+    if (!f) throw fail(404, 'Page Not Found');
     return json(rawOf(k.kind, k.slug, f.text, head));
   }
 
   if (at === 'POST /picture') {
-    if (Number(req.headers.get('Content-Length') || 0) > MAX_PICTURE) throw fail(413, 'Picture Too Large');
+    if (Number(req.headers.get('Content-Length') || 0) > MAX_PICTURE) throw fail(413, 'Image Too Large');
     // Handed on as it came: reading a large picture here would use up the time a Worker is given.
     const bytes = await req.arrayBuffer();
-    if (bytes.byteLength > MAX_PICTURE) throw fail(413, 'Picture Too Large');
+    if (bytes.byteLength > MAX_PICTURE) throw fail(413, 'Image Too Large');
     return json({ sha: (await gh(env, `/repos/${env.REPO}/git/blobs`, { method: 'POST', body: bytes })).sha });
   }
 
@@ -224,7 +224,7 @@ async function handle(req, env) {
     const out = await onMain(env, async (m) => {
       const p = await plan(save, { scope: scopeOf(login, m.accounts, env.ADMIN), nations: m.nations, read: m.read, blob: m.blob });
       if (p.errors || p.conflicts) return p;
-      if (p.review && !admin && (await waiting(env, login)).length >= MAX_WAITING) return { errors: [`Over ${MAX_WAITING} Waiting For Review`] };
+      if (p.review && !admin && (await waiting(env, login)).length >= MAX_WAITING) return { errors: [`Review Limit: ${MAX_WAITING}`] };
       review = p.review;
       const author = p.live || p.review ? await person(env, login) : null;
       const told = (list) => list.map((d) => ({ key: d.key, title: d.title, path: d.path, same: !!d.same, link: !!d.link }));
@@ -281,7 +281,7 @@ export default {
     try { res = await handle(req, env); }
     catch (e) {
       if (!e.errors) console.error(e.stack || e);
-      res = json({ errors: e.errors || [e.status ? e.message : 'Server Error'] }, e.status || 500);
+      res = json({ errors: e.errors || [e.github ? 'GitHub Unavailable' : 'Server Error'] }, e.status || 500);
     }
     return cors(req, env, res);
   },

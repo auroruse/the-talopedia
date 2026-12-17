@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/registry.mjs';
+---
+<Base title="Page Not Found">
+  <div class="article">
+    <p class="nf-links"><a href={url('/')}>Index</a><a id="nf-search" href={url('/search')}>Search</a><a id="nf-write" href={url('/edit')} hidden>Write</a></p>
+  </div>
+  <script is:inline define:vars={{ base: url('/') }}>
+    // GitHub Pages serves this for any address it has no page for, so the address asked for is still in the bar: it is
+    // offered to Search and, where it could be a page's, to the editor as a new page.
+    const asked = decodeURIComponent(location.pathname.slice(base.replace(/\/$/, '').length).replace(/^\/+|\/+$/g, ''));
+    if (asked) {
+      document.getElementById('nf-search').href += `?q=${encodeURIComponent(asked.replace(/[-_/]+/g, ' '))}`;
+      if (/^[a-z0-9][a-z0-9-]*$/.test(asked)) {
+        const w = document.getElementById('nf-write');
+        w.href += `?a=${encodeURIComponent(asked)}`;
+        w.hidden = false;
+      }
+    }
+  </script>
+  <style>
+    .nf-links { display: flex; gap: 18px; }
+    .nf-links a[hidden] { display: none; }
+  </style>
+</Base>

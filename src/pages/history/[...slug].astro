@@ -56,10 +56,10 @@ const net = (r) => {
               <span class="rev-plusminus">{'+' + r.added + ' \u2212' + r.removed}</span>
               {said(r.summary)
                 ? <span class="rev-said">{said(r.summary)}</span>
-                : <span class="rev-said none">no summary</span>}
+                : <span class="rev-said none">No Summary</span>}
             </div>
             <details>
-              <summary>Show changes</summary>
+              <summary>Show Changes</summary>
               <pre class="diff">{lines(r.patch).map((l) => <span class={l.cls}>{l.text + '\n'}</span>)}</pre>
             </details>
           </li>

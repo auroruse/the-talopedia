@@ -15,9 +15,9 @@ const pool = [...slugs, ...Array.from({ length: HOUSE_ADVANTAGE - 1 }).flatMap(
 const base = url('/');
 ---
 
-<Base title="Random article">
+<Base title="Random Article">
   <div class="article">
-    <p id="fallback">Picking one…</p>
+    <p id="fallback"></p>
   </div>
   <script is:inline define:vars={{ pool, base }}>
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -26,7 +26,7 @@ const base = url('/');
       // which would otherwise send them somewhere new every time they pressed it.
       location.replace(base.replace(/\/$/, '') + '/' + pick);
     } else {
-      document.getElementById('fallback').textContent = 'There are no articles yet.';
+      document.getElementById('fallback').textContent = 'No Articles';
     }
   </script>
 </Base>

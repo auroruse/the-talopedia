@@ -36,14 +36,14 @@ function readJson(req, res, limit, done) {
     body += chunk;
     if (body.length > limit) {
       aborted = true;
-      reply(413, { error: `Over ${Math.round(limit / 1e6)} MB.` });
+      reply(413, { error: 'Too Large' });
       req.destroy();
     }
   });
   req.on('end', () => {
     if (aborted) return;
     try { done(JSON.parse(body), reply); }
-    catch { reply(400, { error: 'Malformed request.' }); }
+    catch { reply(400, { error: 'Invalid Request' }); }
   });
 }
 
@@ -100,20 +100,20 @@ function devSave() {
         readJson(req, res, LIMIT, (payload, reply) => {
           const { slug, markdown, kind = 'article' } = payload ?? {};
           if (typeof slug !== 'string' || !/^[a-z0-9][a-z0-9-]{0,80}$/.test(slug)) {
-            return reply(400, { error: 'Filename must be lowercase letters, digits and hyphens.' });
+            return reply(400, { error: 'Invalid URL' });
           }
           // A portal and a navbox share their slug with the nation's own article, so
           // which directory is written to cannot be read off the name.
           const target = KINDS[kind];
-          if (!target) return reply(400, { error: `Unknown page kind "${kind}".` });
+          if (!target) return reply(400, { error: 'Invalid Page' });
           if (typeof markdown !== 'string' || (target.ext === '.md' && !markdown.startsWith('---'))) {
-            return reply(400, { error: 'That does not look like an article.' });
+            return reply(400, { error: 'Invalid Page' });
           }
           const { dir } = target;
           const file = path.join(dir, `${slug}${target.ext}`);
           // The slug pattern already bars traversal. This proves it rather than trusting it.
           if (path.dirname(path.resolve(file)) !== dir) {
-            return reply(400, { error: `Refusing to write outside ${path.relative(process.cwd(), dir)}.` });
+            return reply(400, { error: 'Invalid URL' });
           }
           const existed = fs.existsSync(file);
           try { fs.writeFileSync(file, markdown); }
@@ -128,13 +128,13 @@ function devSave() {
         readJson(req, res, UPLOAD_LIMIT, (payload, reply) => {
           const { name, data } = payload ?? {};
           if (typeof name !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,120}$/.test(name) || name.includes('..')) {
-            return reply(400, { error: 'Bad file name.' });
+            return reply(400, { error: 'Invalid Image Name' });
           }
           const ext = path.extname(name).toLowerCase();
           if (!IMAGE_EXT.has(ext)) {
-            return reply(400, { error: `${ext || 'That'} is not an allowed image type.` });
+            return reply(400, { error: `Unsupported Image: ${ext || name}` });
           }
-          if (typeof data !== 'string') return reply(400, { error: 'No file data.' });
+          if (typeof data !== 'string') return reply(400, { error: 'Invalid Image' });
 
           fs.mkdirSync(MEDIA, { recursive: true });
           // Never clobber an existing image; a second upload becomes name-2.jpg.
@@ -142,7 +142,7 @@ function devSave() {
           let file = path.join(MEDIA, name);
           for (let n = 2; fs.existsSync(file); n++) file = path.join(MEDIA, `${stem}-${n}${ext}`);
           if (path.dirname(path.resolve(file)) !== MEDIA) {
-            return reply(400, { error: 'Refusing to write outside public/assets/media.' });
+            return reply(400, { error: 'Invalid Image Name' });
           }
           try { fs.writeFileSync(file, Buffer.from(data, 'base64')); }
           catch (e) { return reply(500, { error: String(e.message || e) }); }

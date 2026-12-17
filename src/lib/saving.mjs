@@ -174,29 +174,31 @@ export function rawOf(kind, slug, text, commit) {
   const s = split(text);
   return { slug: kind === 'portal' ? `portal:${slug}` : slug, data: SCHEMA[kind].parse(load(s.head) || {}), body: s.body, commit };
 }
+/** A page's details by the names the editor gives them. */
+const FIELD = { title: 'Title', sidebarTitle: 'Sidebar Title', nativeTitle: 'Native Title', romaji: 'Romanisation', type: 'Type', nation: 'Nation',
+  authors: 'Author', navbox: 'Navbox', coords: 'Coordinates', infobox: 'Sidebar', banner: 'Banner', welcome: 'Welcome Line' };
 /** Why the site could not be built with this page in it, or null. */
 export function faultOf(kind, slug, text) {
-  const name = `/${kind === 'article' ? '' : `${kind}/`}${slug}`;
-  if (text.length > 1_500_000) return `${name}: Too Large`;
+  if (text.length > 1_500_000) return `Too Large: ${slug}`;
   if (kind === 'navbox') {
     let d;
-    try { d = parseYaml(text); } catch (e) { return `${name}: ${String(e.message).split('\n')[0]}`; }
+    try { d = parseYaml(text); } catch { return `Invalid Navbox: ${slug}`; }
     const list = (x) => x == null || Array.isArray(x);
-    if (!d || typeof d !== 'object' || !Array.isArray(d.groups)) return `${name}: No Groups`;
+    if (!d || typeof d !== 'object' || !Array.isArray(d.groups)) return `Empty Navbox: ${slug}`;
     for (const g of d.groups) {
-      if (!g || typeof g !== 'object' || !list(g.rows) || !list(g.items)) return `${name}: Unreadable Group`;
-      for (const r of g.rows || []) if (!r || typeof r !== 'object' || !list(r.items)) return `${name}: Unreadable Row`;
+      if (!g || typeof g !== 'object' || !list(g.rows) || !list(g.items)) return `Invalid Navbox: ${slug}`;
+      for (const r of g.rows || []) if (!r || typeof r !== 'object' || !list(r.items)) return `Invalid Navbox: ${slug}`;
     }
     return null;
   }
   const s = split(text);
-  if (!s) return `${name}: No Page Details`;
+  if (!s) return `Details Required: ${slug}`;
   let data;
-  try { data = load(s.head); } catch (e) { return `${name}: ${String(e.message).split('\n')[0]}`; }
+  try { data = load(s.head); } catch { return `Invalid Details: ${slug}`; }
   const got = SCHEMA[kind].safeParse(data || {});
   if (got.success) return null;
-  const at = got.error.issues[0];
-  return `${name}: ${at.path.join('.')} ${at.message}`;
+  const at = got.error.issues[0], field = FIELD[at.path[0]] || 'Details';
+  return `${field} ${at.received === 'undefined' ? 'Required' : 'Invalid'}: ${slug}`;
 }
 
 /* ---------- the save itself ---------- */
@@ -207,24 +209,24 @@ const line = (s, n = 300) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0
 export function readSave(b) {
   const errors = [], pages = [], at = new Set();
   if (!b || !Array.isArray(b.pages) || !b.pages.length) return { errors: ['No Changes'] };
-  if (b.pages.length > MAX_PAGES) return { errors: [`Over ${MAX_PAGES} Pages`] };
+  if (b.pages.length > MAX_PAGES) return { errors: [`Page Limit: ${MAX_PAGES}`] };
   for (const p of b.pages) {
     const k = parseKey(p?.key);
-    if (!k || typeof p.text !== 'string') { errors.push('Unreadable Page'); continue; }
+    if (!k || typeof p.text !== 'string') { errors.push('Invalid Page'); continue; }
     const path = pathFor(k.kind, k.slug);
-    if (at.has(path)) { errors.push(`/${k.slug} Sent Twice`); continue; }
+    if (at.has(path)) { errors.push(`Duplicate Page: ${k.slug}`); continue; }
     at.add(path);
     const moved = p.moved ? parseKey(p.moved) : null;
-    if (p.moved && (!moved || moved.kind !== 'article' || k.kind !== 'article' || moved.slug === k.slug)) { errors.push(`/${k.slug}: Unreadable Move`); continue; }
+    if (p.moved && (!moved || moved.kind !== 'article' || k.kind !== 'article' || moved.slug === k.slug)) { errors.push(`Invalid Move: ${k.slug}`); continue; }
     pages.push({ ...k, path, text: p.text.replace(/\r\n/g, '\n'), title: line(p.title, 200) || k.slug, summary: line(p.summary), fresh: !!p.fresh,
       from: /^[0-9a-f]{40}$/.test(p.from || '') ? p.from : '', moved: moved && moved.slug, was: moved ? pathFor('article', moved.slug) : path });
   }
   const pictures = [];
   for (const i of Array.isArray(b.pictures) ? b.pictures : []) {
-    if (!PICTURE.test(i?.path || '') || i.path.includes('..') || !/^[0-9a-f]{40}$/.test(i.sha || '')) errors.push('Unreadable Picture');
+    if (!PICTURE.test(i?.path || '') || i.path.includes('..') || !/^[0-9a-f]{40}$/.test(i.sha || '')) errors.push('Invalid Image');
     else pictures.push({ path: i.path, sha: i.sha });
   }
-  if (pictures.length > MAX_PICTURES) errors.push(`Over ${MAX_PICTURES} Pictures`);
+  if (pictures.length > MAX_PICTURES) errors.push(`Image Limit: ${MAX_PICTURES}`);
   // The pages the site says link to one that moves, rewritten with it.
   const links = [];
   if (pages.some((p) => p.moved)) {
@@ -260,10 +262,10 @@ export async function plan(save, { scope, nations, read, blob }) {
   for (const p of pages) {
     const there = texts[n++], ours = texts[n++], base = p.from ? texts[n++] : null;
     const title = (t) => clean(headOf(t).match(/^title:[ \t]*(.*)$/m)?.[1] || p.slug);
-    if (p.moved && there != null) { errors.push(`/${p.slug} Is ${title(there)}`); continue; }
-    if (p.moved && ours == null) { errors.push(`/${p.moved} Not Found`); continue; }
+    if (p.moved && there != null) { errors.push(`URL Taken: ${title(there)}`); continue; }
+    if (p.moved && ours == null) { errors.push(`Page Not Found: ${p.moved}`); continue; }
     // A page started from nothing at an address main has since filled.
-    if (p.fresh && there != null && p.kind === 'article') { errors.push(`/${p.slug} Is ${title(there)}`); continue; }
+    if (p.fresh && there != null && p.kind === 'article') { errors.push(`URL Taken: ${title(there)}`); continue; }
 
     let text = pointed(p.kind, p.kind === 'navbox' ? p.text : fixEmphasis(p.text));
     const had = creditOf(p.kind, p.moved || p.slug, ours);
@@ -305,7 +307,7 @@ export async function plan(save, { scope, nations, read, blob }) {
     }
     pictures.forEach((i, at) => {
       if (placed.has(i.path) || there[at] === i.sha || !list.some((d) => d.text.includes(i.path))) return;
-      if (there[at] && !scope.admin) { errors.push(`${i.path.split('/').pop()} Already Exists`); return; }
+      if (there[at] && !scope.admin) { errors.push(`Image Name Taken: ${i.path.split('/').pop()}`); return; }
       placed.add(i.path);
       entries.push({ path: `public${i.path}`, sha: i.sha });
     });

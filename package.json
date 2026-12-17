@@ -13,6 +13,7 @@
     "sync": "node scripts/sync.mjs",
     "server": "node server/local.mjs",
     "test-server": "node server/test.mjs",
+    "check-labels": "node scripts/check-labels.mjs",
     "sync-pickem": "node scripts/sync-pickem.mjs",
     "sync-pickem-wc1936": "node scripts/sync-pickem-wc1936.mjs",
     "project-pickem-wc1936": "node scripts/project-pickem-wc1936.mjs"

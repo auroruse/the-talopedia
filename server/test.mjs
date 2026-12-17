@@ -53,7 +53,7 @@ await test('it is read back as it stands, before any deploy', async () => {
 });
 await test('a second new page cannot take its address', async () => {
   const r = await save(SKJ, [{ key: 'server-test', text: page('Other', 'skjarnland', 'x'), from: first, fresh: true }]);
-  assert.equal(r.status, 422); assert.deepEqual(r.errors, ['/server-test Is T']);
+  assert.equal(r.status, 422); assert.deepEqual(r.errors, ['URL Taken: T']);
 });
 await test('changes to different paragraphs both stand', async () => {
   const mine = page('T', 'skjarnland', P[0].replace('spring', 'summer'), P[1], P[2]), theirs = page('T', 'skjarnland', P[0], P[1], P[2].replace('autumn', 'May'));
@@ -87,10 +87,10 @@ await test('nothing new is said to be live, and nothing is committed', async () 
 });
 await test('a page the site could not be built with is refused', async () => {
   const head = main(), bad = (text) => save(SKJ, [{ key: 'server-bad', text, from: head, fresh: true }]);
-  assert.match((await bad(page('T', 'skjarnland', 'x').replace('character', 'wizard'))).errors[0], /^\/server-bad: type/);
+  assert.match((await bad(page('T', 'skjarnland', 'x').replace('character', 'wizard'))).errors[0], /^Type Invalid: server-bad$/);
   assert.equal((await bad('no details')).status, 422);
   assert.equal((await bad('---\ntitle: "T\ntype: character\n---\n')).status, 422);
-  assert.equal((await save(SKJ, [{ key: 'navbox:skjarnland', text: 'title: "x"\n', from: head }])).errors[0], '/navbox/skjarnland: No Groups');
+  assert.equal((await save(SKJ, [{ key: 'navbox:skjarnland', text: 'title: "x"\n', from: head }])).errors[0], 'Empty Navbox: skjarnland');
   assert.equal(main(), head);
 });
 await test('addresses and pictures outside the content are refused', async () => {
@@ -140,7 +140,7 @@ await test('a picture goes in with the page that shows it, and cannot replace on
   const r = await save(SKJ, [{ key: 'server-test', text, from: main() }], { pictures: [{ path, sha: pic.sha }, { path: '/assets/media/unused.png', sha: pic.sha }] });
   assert.equal(r.status, 200); assert.equal(on(`public${path}`), 'png'); assert.equal(on('public/assets/media/unused.png'), null);
   const other = await up('other'), again = await save(SKJ, [{ key: 'server-test', text: `${text} x`, from: main() }], { pictures: [{ path, sha: other.sha }] });
-  assert.deepEqual(again.errors, ['server-test.png Already Exists']);
+  assert.deepEqual(again.errors, ['Image Name Taken: server-test.png']);
 });
 await test('a moved page takes its links along', async () => {
   await save(SKJ, [{ key: 'server-links', text: page('L', 'skjarnland', 'See [[server-test|the test]] and :icon[server-test].'), from: main(), fresh: true }]);

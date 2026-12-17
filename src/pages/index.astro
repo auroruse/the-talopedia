@@ -68,7 +68,7 @@ const origin = (e) => {
 };
 /** @param {Array<{e, meta: string}>} rows each page and the line under its title */
 function tops(rows) {
-  if (!rows.length) return '<p>Nothing yet.</p>';
+  if (!rows.length) return '<p>None</p>';
   return '<ol class="tops">' + rows.map(({ e, meta }, i) => {
     const href = url('/' + e.id);
     const pic = pictureOf(e);
@@ -157,7 +157,7 @@ const headings = (rendered?.metadata?.headings ?? []).filter((h) => h.slug !== '
     {lede && <Fragment set:html={lede} />}
     {body
       ? <Fragment set:html={body} />
-      : <p>The front page lives in <code>src/content/articles/home.md</code>.</p>}
+      : <p>No Front Page</p>}
   </div>
   {/* At the foot, as on every article that carries one. */}
   {home?.data.navbox && home.data.navbox !== 'none' && <Fragment set:html={renderNavbox(home.data.navbox, 'Navigation')} />}

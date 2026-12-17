@@ -36,7 +36,7 @@ const coords = found && { ...found, href: found.type === 'nation' ? mapUrl(natio
 ---
 <Base title={d.title} image={d.banner} headings={headings} coords={coords} nationId={d.nation} slug={`portal:${entry.id}`}
   editSlug={hasNavbox ? `navbox:${d.nation}` : `portal:${entry.id}`}
-  editLabel={hasNavbox ? 'Edit navbox' : 'Edit'}>
+  editLabel={hasNavbox ? 'Edit Navbox' : 'Edit'}>
   {d.welcome && <p class="portal-welcome" style={bar ? `background:${bar};color:${inkOn(bar)}` : undefined}>{d.welcome}</p>}
   {d.banner && <img class="portal-banner" src={asset(d.banner)} alt={d.title} />}
   <div class="portal-lede article">

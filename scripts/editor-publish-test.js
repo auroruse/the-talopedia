@@ -29,7 +29,7 @@
     ok('the session in the address is kept, and taken out of it', localStorage.getItem('avium-session') && !location.hash, location.href);
     await publish();
     ok('opening a page is not an edit', !$('#pub-list').children.length || [...$('#pub-list').children].length === 0, $('#pub-list').textContent);
-    ok('signed in as the writer', $('#pa-who').textContent === me && $('#pub-token-row').hidden, $('#pa-who').textContent);
+    ok('signed in as the writer, in the top bar', $('#acct .me')?.getAttribute('aria-label') === me && $('#pub-token-row').hidden, $('#acct').textContent);
     $('#pub-x').click();
     type(paras()[0], ' Added by the test.'); await sleep(700);
     await publish();
@@ -77,8 +77,8 @@
     $('#pub-x').click(); localStorage.setItem('avium-session', session(me)); $('#publish').click();
     await until(() => /Live/.test($('#pub-sent').firstChild?.textContent));
     ok('and its writer sees it Live', /Live/.test($('#pub-sent').firstChild.textContent), $('#pub-sent').textContent);
-    $('#pa-out').click();
-    ok('signing out', !$('#pa-none').hidden && !localStorage.getItem('avium-session'));
+    $('#pub-x').click(); $('#acct .me').click(); $('#acct-menu, .acct-menu button').click();
+    ok('signing out', !!$('#acct .signin') && !localStorage.getItem('avium-session'), $('#acct').textContent);
   } catch (e) { out.push(`FAIL ${e.stack}`); }
   const pre = document.createElement('pre'); pre.id = 'undo-results'; pre.textContent = out.join('\n'); document.body.append(pre);
 })();

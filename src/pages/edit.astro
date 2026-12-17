@@ -47,22 +47,22 @@ const ADMIN = REPO.split('/')[0];
 <Base title="Editor" chrome={false} wide>
   <div class="ed">
     <div class="ed-tools">
-      <button id="back" type="button" title="Back to the article" disabled>
+      <button id="back" type="button" title="Back" disabled>
         <svg viewBox="0 0 16 16"><path d="M13.2 8H3.4M7.6 3.8 3.2 8l4.4 4.2"/></svg>
       </button>
       <span class="div"></span>
       <div class="drop">
         <button id="file" type="button">File <span class="caret">▾</span></button>
         <div class="drop-menu list" id="file-menu" hidden>
-          <button id="new" type="button">New article</button>
-          <button id="new-portal" type="button">New portal</button>
-          <button id="new-navbox" type="button">New navbox</button>
+          <button id="new" type="button">New Article</button>
+          <button id="new-portal" type="button">New Portal</button>
+          <button id="new-navbox" type="button">New Navbox</button>
           <div class="menu-sep"></div>
-          <button id="open-file" type="button">Open a file…</button>
-          <button id="duplicate" type="button">Duplicate as a new page…</button>
+          <button id="open-file" type="button">Open File…</button>
+          <button id="duplicate" type="button">Duplicate…</button>
           <input id="open-file-input" type="file" accept=".md,.markdown,.yaml,.yml" hidden />
           <div class="menu-sep"></div>
-          <input id="file-q" type="search" placeholder="Search articles" autocomplete="off" />
+          <input id="file-q" type="search" placeholder="Search Articles" autocomplete="off" />
           <div class="menu-list" id="file-list"></div>
         </div>
       </div>
@@ -86,7 +86,7 @@ const ADMIN = REPO.split('/')[0];
 
       <span class="div"></span>
       <div class="drop">
-        <button id="style" type="button" title="Insert text">
+        <button id="style" type="button" title="Text">
           <svg viewBox="0 0 16 16"><path d="M3 4V2.6h10V4M8 2.8v10.4M6 13.4h4"/></svg>
           Text <span class="caret">▾</span>
         </button>
@@ -111,7 +111,7 @@ const ADMIN = REPO.split('/')[0];
             </div>
           </div>
           <div class="ins-item" data-ins="data-table">
-            <button type="button">Data table<span class="ins-arrow">›</span></button>
+            <button type="button">Data Table<span class="ins-arrow">›</span></button>
             <div class="ins-sub">
               <div class="tbl-pick" id="dtbl-pick"></div>
               <p class="tbl-size"><span id="dtbl-label">0 × 0</span></p>
@@ -134,26 +134,26 @@ const ADMIN = REPO.split('/')[0];
             </div>
           </div>
           <div class="ins-item num-item">
-            <button type="button" data-list="bullet" title="Bulleted list (⌘⇧8)">List<span class="ins-arrow">›</span></button>
+            <button type="button" data-list="bullet" title="Bulleted List (⌘⇧8)">List<span class="ins-arrow">›</span></button>
             <div class="ins-sub num-sub">
-              <button type="button" class="num-tile" data-list="bullet" title="Bulleted (⌘⇧8)">
+              <button type="button" class="num-tile" data-list="bullet" title="Bulleted List (⌘⇧8)">
                 <span class="nt">•</span><span class="nt l1">◦</span><span class="nt l1">◦</span><span class="nt l2">▪</span><span class="nt">•</span>
               </button>
-              <button type="button" class="num-tile" data-num="alpha" title="Numbered 1. a. i. (⌘⇧7)">
+              <button type="button" class="num-tile" data-num="alpha" title="Numbered List (⌘⇧7)">
                 <span class="nt">1.</span><span class="nt l1">a.</span><span class="nt l1">b.</span><span class="nt l2">i.</span><span class="nt">2.</span>
               </button>
-              <button type="button" class="num-tile" data-num="outline" title="Numbered 1. 1.1. 1.2.1.">
+              <button type="button" class="num-tile" data-num="outline" title="Outline List">
                 <span class="nt">1.</span><span class="nt l1">1.1.</span><span class="nt l1">1.2.</span><span class="nt l2">1.2.1.</span><span class="nt">2.</span>
               </button>
             </div>
           </div>
           <div class="ins-item" data-ins="nested">
-            <button id="ins-nested" type="button">Nested list</button>
+            <button id="ins-nested" type="button">Nested List</button>
           </div>
         </div>
       </div>
       <div class="drop">
-        <button id="insert" type="button" title="Insert media">
+        <button id="insert" type="button" title="Media">
           <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="5.6" cy="6.4" r="1.1"/><path d="m2.6 11.4 3.2-3 2.4 2.2 2.6-2.5 3.2 3"/></svg>
           Media <span class="caret">▾</span>
         </button>
@@ -174,11 +174,10 @@ const ADMIN = REPO.split('/')[0];
                     <button type="button" data-as="grid"><svg class="mp-pic" viewBox="0 0 22 16" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="12" y="2" width="8" height="8" rx="1"/><path d="M2 13.5h8M12 13.5h8"/></svg>Grid</button>
                     <button type="button" data-as="icon"><svg class="mp-pic" viewBox="0 0 22 16" aria-hidden="true"><path d="M2 8h6M15 8h5"/><rect x="9.5" y="5" width="4" height="6" rx=".8"/></svg>Icon</button>
                   </span>
-                  <p class="mp-desc" id="mp-as-desc">Full width, on a line of its own.</p>
                 </div>
               </div>
               <div class="mp-row" id="mp-outline-row" hidden>
-                <span class="mp-lbl" title="The white outline a flag gets against the page">Outline</span>
+                <span class="mp-lbl" title="Flag Outline">Outline</span>
                 <span class="mp-seg" id="mp-outline">
                   <button type="button" class="on" data-outline="1">Yes</button>
                   <button type="button" data-outline="0">No</button>
@@ -198,15 +197,14 @@ const ADMIN = REPO.split('/')[0];
             </div>
             <div class="mp-src">
               <div class="mp-link-row">
-                <input id="mp-link" type="url" placeholder="Paste an image link" autocomplete="off" />
+                <input id="mp-link" type="url" placeholder="Image Link" autocomplete="off" />
                 <button id="mp-link-go" type="button" class="primary">Insert</button>
               </div>
               <p class="mp-hint" id="mp-link-note"></p>
               {DEV && (
                 <Fragment>
                   <div class="mp-upload">
-                    <button id="mp-add" type="button" class="mp-file-btn">Choose files…</button>
-                    <span class="mp-or">or drop pictures onto the article</span>
+                    <button id="mp-add" type="button" class="mp-file-btn">Choose Files…</button>
                     <input id="mp-file" type="file" accept="image/*" multiple hidden />
                   </div>
                   <div class="mp-queue" id="mp-queue" hidden>
@@ -218,7 +216,7 @@ const ADMIN = REPO.split('/')[0];
             </div>
           </div>
           <div class="mp-pane" id="pane-icons" hidden>
-            <input id="mp-iq" type="search" placeholder="Search icons" autocomplete="off" />
+            <input id="mp-iq" type="search" placeholder="Search Icons" autocomplete="off" />
             <div class="mp-body" id="mp-icons"></div>
           </div>
 
@@ -226,19 +224,18 @@ const ADMIN = REPO.split('/')[0];
       </div>
 
 
-      <button id="find-btn" type="button" title="Find and replace (⌘F)">
+      <button id="find-btn" type="button" title="Find and Replace (⌘F)">
         <svg viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.4"/><path d="m10.1 10.1 3.9 3.9"/></svg>
       </button>
 
       <span class="spacer"></span>
-      <span id="status" class="status"></span>
-      <span class="draft-state" id="draft-state" hidden>Draft saved</span>
-      <button id="publish" type="button" class="commit" title="Publish your changes">Publish<span class="cart-n" id="pub-n" hidden></span></button>
+      <span class="draft-state" id="draft-state" hidden>Draft Saved</span>
+      <button id="publish" type="button" class="commit" title="Publish">Publish<span class="cart-n" id="pub-n" hidden></span></button>
       <div class="drop">
         <button id="more" type="button" title="More">⋯</button>
         <div class="drop-menu right list" id="more-menu" hidden>
-          {DEV && <button id="save" type="button" title="⌘S">Save to disk</button>}
-          <button id="reset-page" type="button">Reset page</button>
+          {DEV && <button id="save" type="button" title="⌘S">Save to Disk</button>}
+          <button id="reset-page" type="button">Reset Page</button>
           <div class="menu-sep"></div>
           <button id="download" type="button">Download .md</button>
           <button id="copy" type="button">Copy Markdown</button>
@@ -247,22 +244,22 @@ const ADMIN = REPO.split('/')[0];
       </div>
       <div class="findbar" id="findbar" hidden>
         <div class="fb-row">
-          <button id="fb-expand" class="fb-ico" type="button" title="Replace (⌘⇧H)" aria-label="Show replace">
+          <button id="fb-expand" class="fb-ico" type="button" title="Replace (⌘⇧H)" aria-label="Replace">
             <svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg>
           </button>
           <span class="fb-field">
             <input id="fb-find" type="text" placeholder="Find" spellcheck="false" autocomplete="off" />
             <span class="fb-in">
-              <button type="button" class="fb-opt" data-opt="case" aria-pressed="false" title="Match case">Aa</button>
-              <button type="button" class="fb-opt fb-word" data-opt="word" aria-pressed="false" title="Whole words only">ab</button>
-              <button type="button" class="fb-opt" data-opt="regex" aria-pressed="false" title="Regular expression">.*</button>
+              <button type="button" class="fb-opt" data-opt="case" aria-pressed="false" title="Match Case">Aa</button>
+              <button type="button" class="fb-opt fb-word" data-opt="word" aria-pressed="false" title="Whole Words">ab</button>
+              <button type="button" class="fb-opt" data-opt="regex" aria-pressed="false" title="Regular Expression">.*</button>
             </span>
           </span>
           <span class="fb-count" id="fb-count"></span>
-          <button id="fb-prev" class="fb-ico" type="button" title="Previous (⇧Enter)" aria-label="Previous match">
+          <button id="fb-prev" class="fb-ico" type="button" title="Previous (⇧Enter)" aria-label="Previous Match">
             <svg viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></svg>
           </button>
-          <button id="fb-next" class="fb-ico" type="button" title="Next (Enter)" aria-label="Next match">
+          <button id="fb-next" class="fb-ico" type="button" title="Next (Enter)" aria-label="Next Match">
             <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
           </button>
           <button id="fb-close" class="fb-ico" type="button" title="Close (Esc)" aria-label="Close">
@@ -274,11 +271,11 @@ const ADMIN = REPO.split('/')[0];
           <span class="fb-field">
             <input id="fb-repl" type="text" placeholder="Replace" spellcheck="false" autocomplete="off" />
             <span class="fb-in">
-              <button type="button" class="fb-opt" data-opt="keep" aria-pressed="false" title="Keep each match's capitals">AB</button>
+              <button type="button" class="fb-opt" data-opt="keep" aria-pressed="false" title="Keep Capitals">AB</button>
             </span>
           </span>
-          <button id="fb-one" class="fb-txt" type="button" title="Replace this match (Enter)">Replace</button>
-          <button id="fb-all" class="fb-txt" type="button" title="Replace every match (⌘Enter)">Replace all</button>
+          <button id="fb-one" class="fb-txt" type="button" title="Replace (Enter)">Replace</button>
+          <button id="fb-all" class="fb-txt" type="button" title="Replace All (⌘Enter)">Replace All</button>
         </div>
         <div class="fb-scope">
           <span class="fb-ico-space"></span>
@@ -293,7 +290,7 @@ const ADMIN = REPO.split('/')[0];
 
     <div class="ed-main">
     <aside class="ed-rail">
-      <div class="toc-head"><b>Contents</b><button id="ed-toc-toggle" type="button">hide</button></div>
+      <div class="toc-head"><b>Contents</b><button id="ed-toc-toggle" type="button">Hide</button></div>
       <ul class="toc-list" id="ed-toc"></ul>
     </aside>
     <div class="ed-canvas">
@@ -302,7 +299,7 @@ const ADMIN = REPO.split('/')[0];
         not publicly available in-character (IC).
       </p>
       <div class="title-row">
-        <h1 id="canvas-title" contenteditable="true" spellcheck="false" data-ph="Article title"></h1>
+        <h1 id="canvas-title" contenteditable="true" spellcheck="false" data-ph="Article Title"></h1>
         <button class="pp-toggle" id="pp-toggle" type="button" aria-expanded="false" aria-controls="settings">
           Details<svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
         </button>
@@ -352,12 +349,12 @@ const ADMIN = REPO.split('/')[0];
         <div class="pp-row" id="banner-field" hidden>
           <span class="pp-k">Banner</span>
           <span class="pp-v f-with-btn">
-            <input id="f-banner" class="path" type="text" placeholder="Paste an image link, or Choose" />
+            <input id="f-banner" class="path" type="text" placeholder="Image Link" />
             <button id="f-banner-pick" class="pp-btn" type="button">Choose</button>
           </span>
         </div>
         <div class="pp-row" id="welcome-field" hidden>
-          <span class="pp-k">Welcome line</span>
+          <span class="pp-k">Welcome Line</span>
           <input id="f-welcome" type="text" placeholder="「日輪へようこそ！」" />
         </div>
         <div class="pp-row set-toggles">
@@ -376,27 +373,22 @@ const ADMIN = REPO.split('/')[0];
             {/* Edited where it is read. Blank takes the article's own title; the two
                 below are left out of the page entirely when they are empty. */}
             <tr><td class="ib-head" colspan="2">
-              <b id="ib-title" contenteditable="true" spellcheck="false" data-ph="Article title"></b>
+              <b id="ib-title" contenteditable="true" spellcheck="false" data-ph="Article Title"></b>
               <span class="native" id="ib-native" contenteditable="true" spellcheck="false"
-                data-ph="Native title" title="Shift ↵ for another language"></span>
+                data-ph="Native Title" title="Shift ↵: Another Language"></span>
               <span class="romaji" id="ib-romaji" contenteditable="true" spellcheck="false"
-                data-ph="Romanisation" title="Shift ↵ for another language"></span>
+                data-ph="Romanisation" title="Shift ↵: Another Language"></span>
             </td></tr>
           </tbody></table>
           <div id="ib-steps"></div>
-          <div class="ib-add"><button id="ib-first" type="button">+ Add a field</button></div>
+          <div class="ib-add"><button id="ib-first" type="button">+ Add Field</button></div>
         </aside>
         {/* The history series this page is in, as the page will show it, so pictures
             and tables are placed knowing what sits down the right-hand side. */}
         <div id="ed-series"></div>
         <div class="portal-note" id="portal-note" hidden>
-          <h2>A portal is a template</h2>
-          <p>Three things are yours to set: the <b>banner</b> and the <b>welcome line</b>,
-             both in page settings, and the nation's <b>navbox</b>.</p>
-          <p>The opening paragraph is not written here. It is taken from the nation's
-             overview article automatically, as soon as one exists —
-             <span id="portal-overview"></span></p>
-          <p><button id="go-navbox" type="button">Edit this nation's navbox</button></p>
+          <p><b>Opening Paragraph</b> <span id="portal-overview"></span></p>
+          <p><button id="go-navbox" type="button">Edit Navbox</button></p>
         </div>
         <div id="body"></div>
       </div>
@@ -407,22 +399,22 @@ const ADMIN = REPO.split('/')[0];
     <div class="link-pop" id="link-pop" hidden>
       <div class="lp-row">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7"/></svg>
-        <input id="lp-text" type="text" placeholder="Text to display" autocomplete="off" />
+        <input id="lp-text" type="text" placeholder="Text" autocomplete="off" />
       </div>
       <div class="lp-row">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
-        <input id="lp-target" type="text" placeholder="Search for an article or paste a link" autocomplete="off" />
+        <input id="lp-target" type="text" placeholder="Article or Link" autocomplete="off" />
         <button id="lp-apply" type="button">Apply</button>
       </div>
       <div class="lp-list" id="lp-list"></div>
-      <button id="lp-remove" type="button" class="lp-remove" hidden>Remove link</button>
+      <button id="lp-remove" type="button" class="lp-remove" hidden>Remove Link</button>
     </div>
 
     <div class="pub-back" id="pub-panel" hidden>
       <div class="pub pubs">
         <div class="pub-head"><h2>Publish</h2><button id="pub-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
         <div class="pr-list" id="pub-list"></div>
-        <p class="pr-empty" id="pub-empty" hidden>No changes.</p>
+        <p class="pr-empty" id="pub-empty" hidden>No Changes</p>
         <div class="pr-sent" id="pub-review-box" hidden>
           <h3>For Review</h3>
           <div id="pub-review"></div>
@@ -431,18 +423,13 @@ const ADMIN = REPO.split('/')[0];
           <h3>Sent</h3>
           <div id="pub-sent"></div>
         </div>
-        <div class="pub-token" id="pub-account" hidden>
-          <span class="pt-k">GitHub</span>
-          <span class="pt-set" id="pa-in"><span id="pa-who"></span><button id="pa-out" class="pt-link" type="button">Sign Out</button></span>
-          <span class="pt-set" id="pa-none"><button id="pa-sign" class="pt-link" type="button">Sign In</button></span>
-        </div>
         <div class="pub-token" id="pub-token-row">
           <span class="pt-k">GitHub Token</span>
           <span class="pt-set" id="pt-set">Saved<button id="pub-forget" class="pt-link" type="button">Forget</button></span>
           <span class="pt-new" id="pt-new">
             <input id="pub-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" />
           </span>
-          <button id="pt-how" class="pub-ico pt-help" type="button" title="GitHub Token help" aria-label="GitHub Token help">
+          <button id="pt-how" class="pub-ico pt-help" type="button" title="GitHub Token Help" aria-label="GitHub Token Help">
             <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.4"/><path d="M8 11.6v.1"/></svg>
           </button>
         </div>
@@ -465,13 +452,14 @@ const ADMIN = REPO.split('/')[0];
       </div>
     </div>
 
+    {/* labels-off: the token route's guide, which goes with it */}
     <div class="pub-back guide-back" id="pub-help" hidden>
       <div class="pub guide">
         <div class="pub-head"><h2>GitHub Token</h2><button id="guide-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
         <p class="guide-lead">Publishing opens a pull request on GitHub under your account. The token is what lets the editor do that. You make it once.</p>
         <ol class="guide-steps">
           <li><span>Open GitHub's token page. Sign in if it asks.</span>
-            <a id="pub-make" class="guide-go" href="#" target="_blank" rel="noopener">Open token page</a></li>
+            <a id="pub-make" class="guide-go" href="#" target="_blank" rel="noopener">Open Token Page</a></li>
           <li><span>The name and the <b>public_repo</b> box are already filled in. Leave every other box empty.</span></li>
           <li><span>Pick any expiry. When it runs out, make a new token the same way.</span></li>
           <li><span>Press <b>Generate token</b> at the bottom of the page.</span></li>
@@ -486,12 +474,12 @@ const ADMIN = REPO.split('/')[0];
         <div class="pub-foot"><button id="guide-close" type="button" class="go">Done</button></div>
       </div>
     </div>
+    {/* labels-on */}
 
     <div class="pub-back" id="move-panel" hidden>
       <div class="pub mv">
-        <div class="pub-head"><h2>Move page</h2><button id="mv-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
+        <div class="pub-head"><h2>Move Page</h2><button id="mv-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
         <label class="mv-f"><span>/</span><input id="mv-slug" type="text" spellcheck="false" autocomplete="off" /></label>
-        <p class="mv-err" id="mv-err"></p>
         <div class="mv-head">Linked from<span id="mv-n"></span></div>
         <div class="mv-list" id="mv-list"></div>
         <div class="pub-foot">
@@ -500,6 +488,18 @@ const ADMIN = REPO.split('/')[0];
         </div>
       </div>
     </div>
+
+    <div class="pub-back guide-back" id="ask-panel" hidden>
+      <div class="pub asks" role="dialog" aria-modal="true" aria-labelledby="ask-text">
+        <div class="pub-head"><h2 id="ask-text"></h2></div>
+        <div class="pub-foot">
+          <button id="ask-no" type="button">Cancel</button>
+          <button id="ask-yes" type="button" class="go"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notices" id="status"></div>
 
     <div class="ed-source" id="source-panel" hidden>
       <div class="src-head"><b>Markdown</b><button id="source-close" type="button">Close</button></div>
@@ -968,7 +968,7 @@ const ADMIN = REPO.split('/')[0];
     function grip(node) {
       const g = el('button', 'grip');
       g.type = 'button';
-      g.title = 'Drag to move';
+      g.title = 'Move';
       g.setAttribute('aria-label', 'Move block (arrow keys)');
       g.innerHTML = '<svg viewBox="0 0 10 16" aria-hidden="true">'
         + [3, 8, 13].map((y) => `<circle cx="2.5" cy="${y}" r="1.4"/><circle cx="7.5" cy="${y}" r="1.4"/>`).join('')
@@ -1152,13 +1152,13 @@ const ADMIN = REPO.split('/')[0];
     $('#ins').addEventListener('click', () => {
       const off = !nestedAt();
       $('#ins-nested').disabled = off;
-      $('#ins-nested').title = off ? 'Put the cursor on a line in the sidebar first' : '';
+      $('#ins-nested').title = off ? 'Sidebar Only' : '';
     });
     $('#ins-nested').onmousedown = (e) => e.preventDefault();
     $('#ins-nested').onclick = () => {
       const boxOf = nestedBoxOf;
       const at = nestedAt();
-      if (!at) { flash('Put the cursor on a line in the sidebar first.', true); return; }
+      if (!at) { flash('Sidebar Line Required', true); return; }
       const box = boxOf(at);
       box.focus();
       putRange(at.cloneRange());
@@ -1242,7 +1242,7 @@ const ADMIN = REPO.split('/')[0];
           const src = el('input', 'path'); src.value = d.src || '';
           src.tabIndex = -1;
           const choose = (e) => { e.stopPropagation(); openFor(src); };
-          const empty = el('button', 'fig-empty', 'No picture'); empty.type = 'button';
+          const empty = el('button', 'fig-empty', 'No Image'); empty.type = 'button';
           empty.onclick = choose;
           const paint = () => {
             if (src.value) { img.src = srcFor(src.value); img.hidden = false; } else img.hidden = true;
@@ -1257,7 +1257,7 @@ const ADMIN = REPO.split('/')[0];
           img.addEventListener('dragstart', (e) => pictureDrag(e, box));
           img.addEventListener('dragend', pictureDone);
           const tools = el('div', 'fig-tools');
-          const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change this picture';
+          const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change Image';
           swap.onmousedown = (e) => e.preventDefault();
           swap.onclick = choose;
           tools.append(swap);
@@ -1365,9 +1365,9 @@ const ADMIN = REPO.split('/')[0];
       const nested = [...tr.querySelectorAll('.ce.outline > div')].some((d) => nlLevel(d) > 0);
       depthButton.hidden = guidesButton.hidden = !nested;
       depthButton.textContent = depth;
-      depthButton.title = `Nests ${depth} level${depth === 1 ? '' : 's'} deep; click for ${depth % 4 + 1}`;
+      depthButton.title = `Depth ${depth}`;
       guidesButton.classList.toggle('off', !on);
-      guidesButton.title = on ? 'Guide lines drawn; click to leave them out' : 'No guide lines; click to draw them';
+      guidesButton.title = on ? 'Guide Lines On' : 'Guide Lines Off';
       tr.querySelectorAll('.ce.outline').forEach((b) => b.classList.toggle('bare', !on));
     }
 
@@ -1437,7 +1437,7 @@ const ADMIN = REPO.split('/')[0];
       const wrap = el('div', 'ctl-add');
       const b = el('button', null, '+');
       b.type = 'button';
-      b.title = 'Add a row below';
+      b.title = 'Add Row';
       const menu = el('div', 'drop-menu ctl-menu');
       menu.hidden = true;
       for (const entry of SEEDS) {
@@ -1912,7 +1912,7 @@ const ADMIN = REPO.split('/')[0];
             const li = el('li');
             if (level > 0) li.dataset.level = level;
             const box = el('div', 'ce');
-            box.dataset.ph = 'List item';
+            box.dataset.ph = 'List Item';
             box.innerHTML = html || '';
             li.append(box);
             return li;
@@ -1985,7 +1985,7 @@ const ADMIN = REPO.split('/')[0];
                 let box = boxOf(n);
                 if (!box) {
                   box = el('div', 'ce');
-                  box.dataset.ph = 'List item';
+                  box.dataset.ph = 'List Item';
                   while (n.firstChild) box.append(n.firstChild);
                   n.append(box);
                   changed = true;
@@ -2106,9 +2106,9 @@ const ADMIN = REPO.split('/')[0];
             setNumbering: (n) => { if (n === 'outline') ul.dataset.numbering = 'outline'; else delete ul.dataset.numbering; tidy(); } };
           b.append(ul);
         } else {
-          const ph = kind === 'section' ? 'Section heading'
-            : kind === 'subsection' ? 'Subsection heading'
-            : kind === 'subsubsection' ? 'Sub-subsection heading' : 'Write here';
+          const ph = kind === 'section' ? 'Heading'
+            : kind === 'subsection' ? 'Subheading'
+            : kind === 'subsubsection' ? 'Sub-Subheading' : 'Paragraph';
           // Enter never splits a block: it starts a new paragraph under it.
           const box = editable(mdToHtml(data.text || ''), ph, () => {
             const n = block('para');
@@ -2177,7 +2177,7 @@ const ADMIN = REPO.split('/')[0];
         bar.onmousedown = (e) => e.preventDefault();   // flipping the side keeps the caret
         // Drag the edge to size it, the way a word processor does.
         const grip = el('div', 'float-grip');
-        grip.title = 'Drag to resize';
+        grip.title = 'Resize';
         grip.onmousedown = (e) => {
           e.preventDefault();
           const x0 = e.clientX, w0 = parseFloat(f.style.width);
@@ -2206,7 +2206,7 @@ const ADMIN = REPO.split('/')[0];
         b.append(tableEditor(seed));
         if (data.sortable) {
           b.dataset.sortable = '';
-          b.querySelector('.blk-tag').textContent = 'Data table';
+          b.querySelector('.blk-tag').textContent = 'Data Table';
         }
       }
 
@@ -2219,7 +2219,7 @@ const ADMIN = REPO.split('/')[0];
     // The three shapes a picture can take, in the order the button walks them.
     const LAYOUTS = ['image', 'float', 'grid'];
     const LAYOUT_GLYPH = { image: '\u25AD', float: '\u25E7', grid: '\u25A6' };
-    const LAYOUT_NAME = { image: 'static', float: 'floating', grid: 'grid' };
+    const LAYOUT_NAME = { image: 'Static', float: 'Floating', grid: 'Grid' };
 
     /** Rebuild this picture's block as the next shape, keeping what it holds. */
     function cycleLayout(fig) {
@@ -2243,7 +2243,7 @@ const ADMIN = REPO.split('/')[0];
       }
       made[0]?.querySelector('.cap')?.focus();
       sync();
-      flash(`Now ${LAYOUT_NAME[to]}${made.length > 1 ? `, ${made.length} blocks` : ''}.`);
+      flash(`${LAYOUT_NAME[to]}${made.length > 1 ? `, ${made.length} Blocks` : ''}`);
     }
 
     function figure(d = {}, removable = false) {
@@ -2256,7 +2256,7 @@ const ADMIN = REPO.split('/')[0];
       src.tabIndex = -1;
       const choose = (e) => { e.stopPropagation(); openFor(src); };
       // Only until a picture is chosen: an empty figure has nothing to see or aim at.
-      const empty = el('button', 'fig-empty', 'No picture'); empty.type = 'button';
+      const empty = el('button', 'fig-empty', 'No Image'); empty.type = 'button';
       empty.onclick = choose;
       const paint = () => {
         if (src.value) { img.src = srcFor(src.value); img.hidden = false; } else img.hidden = true;
@@ -2292,12 +2292,12 @@ const ADMIN = REPO.split('/')[0];
         lay.textContent = LAYOUT_GLYPH[kind];
         lay.title = `Layout: ${LAYOUT_NAME[kind]}. Click for ${LAYOUT_NAME[next]}.`;
       });
-      const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change this picture';
+      const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change Image';
       swap.onmousedown = (e) => e.preventDefault();
       swap.onclick = choose;
       tools.append(lay, swap);
       if (removable) {
-        const x = el('button', null, '✕'); x.type = 'button'; x.title = 'Remove this picture';
+        const x = el('button', null, '✕'); x.type = 'button'; x.title = 'Remove Image';
         x.onmousedown = (e) => e.preventDefault();
         x.onclick = () => { f.remove(); sync(); };
         tools.append(x);
@@ -2951,29 +2951,29 @@ const ADMIN = REPO.split('/')[0];
         const head = cells.every((c) => c.tagName === 'TH');
         const act = (fn) => () => { drop(); fn(); sync(); };
         pointMenu([
-          { label: 'Insert row above', run: act(() => { addRowAt(box.r1); settle(box.r1, box.c1); }) },
-          { label: 'Insert row below', run: act(() => { addRowAt(box.r2 + 1); settle(box.r2 + 1, box.c1); }) },
-          { label: 'Insert column left', run: act(() => { addColAt(box.c1); settle(box.r1, box.c1); }) },
-          { label: 'Insert column right', run: act(() => { addColAt(box.c2 + 1); settle(box.r1, box.c2 + 1); }) },
+          { label: 'Insert Row Above', run: act(() => { addRowAt(box.r1); settle(box.r1, box.c1); }) },
+          { label: 'Insert Row Below', run: act(() => { addRowAt(box.r2 + 1); settle(box.r2 + 1, box.c1); }) },
+          { label: 'Insert Column Left', run: act(() => { addColAt(box.c1); settle(box.r1, box.c1); }) },
+          { label: 'Insert Column Right', run: act(() => { addColAt(box.c2 + 1); settle(box.r1, box.c2 + 1); }) },
           '-',
-          { label: nr > 1 ? `Delete ${nr} rows` : 'Delete row', run: () => {
+          { label: nr > 1 ? `Delete ${nr} Rows` : 'Delete Row', run: () => {
             drop();
             if (nr >= tbody.rows.length) { deleteTable(); return; }
             for (let r = box.r2; r >= box.r1; r--) deleteRow(r);
             sync(); settle(box.r1, box.c1);
           } },
-          { label: nc > 1 ? `Delete ${nc} columns` : 'Delete column', run: () => {
+          { label: nc > 1 ? `Delete ${nc} Columns` : 'Delete Column', run: () => {
             drop();
             if (nc >= width()) { deleteTable(); return; }
             for (let c = box.c2; c >= box.c1; c--) deleteCol(c);
             sync(); settle(box.r1, box.c1);
           } },
-          { label: 'Delete table', run: () => { drop(); deleteTable(); } },
+          { label: 'Delete Table', run: () => { drop(); deleteTable(); } },
           '-',
-          { label: 'Merge cells', off: cells.length < 2, run: act(() => { merge(box); settle(box.r1, box.c1); }) },
-          { label: 'Unmerge cells', off: !cells.some((c) => c.colSpan > 1 || c.rowSpan > 1),
+          { label: 'Merge Cells', off: cells.length < 2, run: act(() => { merge(box); settle(box.r1, box.c1); }) },
+          { label: 'Unmerge Cells', off: !cells.some((c) => c.colSpan > 1 || c.rowSpan > 1),
             run: act(() => { unmerge(cells); settle(box.r1, box.c1); }) },
-          { label: head ? (nr > 1 ? 'Make body rows' : 'Make body row') : (nr > 1 ? 'Make header rows' : 'Make header row'),
+          { label: head ? (nr > 1 ? 'Body Rows' : 'Body Row') : (nr > 1 ? 'Header Rows' : 'Header Row'),
             run: act(() => { setHead(box.r1, box.r2, !head); settle(box.r1, box.c1); }) },
         ], e.clientX, e.clientY);
       });
@@ -3792,7 +3792,7 @@ const ADMIN = REPO.split('/')[0];
       resetHistory();
       sync();
       paintPending();
-      flash(`Unsent edits put back, saved ${ago(d.at)}.`);
+      flash(`Draft Restored, ${ago(d.at)}`);
     }
 
     /** Throw a page's unsent edits away; on screen, it goes back to the site's copy. */
@@ -3810,10 +3810,10 @@ const ADMIN = REPO.split('/')[0];
 
     const tocToggle = $('#ed-toc-toggle');
     tocToggle.onclick = () => {
-      tocToggle.textContent = $('.ed-rail').classList.toggle('collapsed') ? 'show' : 'hide';
+      tocToggle.textContent = $('.ed-rail').classList.toggle('collapsed') ? 'Show' : 'Hide';
     };
     // A long contents list above the article is in the way on a phone.
-    if (innerWidth <= 1000) { $('.ed-rail').classList.add('collapsed'); tocToggle.textContent = 'show'; }
+    if (innerWidth <= 1000) { $('.ed-rail').classList.add('collapsed'); tocToggle.textContent = 'Show'; }
 
     function paintToc() {
       const nav = $('#ed-toc');
@@ -3888,10 +3888,7 @@ const ADMIN = REPO.split('/')[0];
       document.querySelector('.ed').dataset.kind = pageKind;
       if (portal) {
         const n = $('#f-nation').value;
-        const named = n ? ($('#f-nation').selectedOptions[0]?.textContent || n) : 'this nation';
-        $('#portal-overview').textContent = n
-          ? `the overview article for ${named}.`
-          : 'choose the nation in page settings first.';
+        $('#portal-overview').textContent = n ? `${$('#f-nation').selectedOptions[0]?.textContent || n} Overview` : 'Nation Required';
         $('#go-navbox').disabled = !n;
       }
       // Where this page lives when it is not being edited. A navbox has no page of
@@ -4121,9 +4118,9 @@ const ADMIN = REPO.split('/')[0];
       // A portal or navbox that does not exist yet is not an error: it is the one
       // you are about to write, which is how a new nation gets either of them.
       if (!r.ok) {
-        if (pageKind === 'article') { flash('Could not open that page.', true); return; }
+        if (pageKind === 'article') { flash('Page Not Found', true); return; }
         blank(pageKind, bare);
-        flash(`New ${pageKind}: ${bare}. Nothing saved yet.`);
+        flash(`New ${pageKind === 'portal' ? 'Portal' : 'Navbox'}: ${NATION_NAMES[bare] || bare}`);
         return;
       }
       const loaded = await r.json();
@@ -4167,17 +4164,51 @@ const ADMIN = REPO.split('/')[0];
       opened = loadedBody;
       kept = { key: draftKey, markdown: opened };
       paintPending();
-      flash(`Opened ${data.title}.`);
+      flash(`Opened: ${data.title}`);
     }
 
     /* ---------- chrome ---------- */
-    let statusTimer;
+    /**
+     * A notice in the corner, as the Football Engine and the Anthology give theirs: what was
+     * done for four seconds, what failed for eight, three at most, and a click puts one away.
+     * In Title Case, a term rather than a sentence (scripts/check-messages.mjs).
+     */
     function flash(msg, bad = false) {
-      const s = $('#status');
-      s.textContent = msg;
-      s.className = 'status ' + (bad ? 'bad' : 'good');
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => { s.textContent = ''; s.className = 'status'; }, 4000);
+      if (!msg) return;
+      const box = $('#status');
+      for (const n of [...box.children]) if (n.textContent === msg) n.remove();
+      const n = el('div', 'notice' + (bad ? ' bad' : ''), msg);
+      n.setAttribute('role', bad ? 'alert' : 'status');
+      n.onclick = () => n.remove();
+      box.append(n);
+      while (box.children.length > 3) box.firstChild.remove();
+      setTimeout(() => n.remove(), bad ? 8000 : 4000);
+    }
+    /** What a failed request says: each of the server's reasons a notice of its own. */
+    function flashError(e) {
+      for (const m of e.errors || [e instanceof TypeError ? 'Server Unreachable' : String(e.message || e)]) flash(m, true);
+    }
+    /** Marks a field as wrong, the reason on hover, and says it too when an action was stopped by it. */
+    function invalid(field, why, stopped = false) {
+      field.classList.toggle('invalid', !!why);
+      field.title = why;
+      if (why) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+      if (why && stopped) { flash(why, true); field.focus(); }
+    }
+    /** A question over the page. The answer is whether it was agreed to. */
+    function ask(text, yes) {
+      return new Promise((done) => {
+        const box = $('#ask-panel');
+        const end = (v) => { box.hidden = true; done(v); };
+        $('#ask-text').textContent = text;
+        $('#ask-yes').textContent = yes;
+        $('#ask-yes').onclick = () => end(true);
+        $('#ask-no').onclick = () => end(false);
+        box.onclick = (e) => { if (e.target === box) end(false); };
+        box.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(false); } };
+        box.hidden = false;
+        $('#ask-no').focus();
+      });
     }
 
     function dropdown(btn, menu) {
@@ -4202,7 +4233,7 @@ const ADMIN = REPO.split('/')[0];
       const list = $('#file-list');
       list.innerHTML = '';
       const hits = ARTICLES.filter((a) => !q || a.title.toLowerCase().includes(q) || a.slug.includes(q));
-      if (!hits.length) { list.innerHTML = '<p class="mp-empty">No article matches.</p>'; return; }
+      if (!hits.length) { list.innerHTML = '<p class="mp-empty">No Results</p>'; return; }
       for (const a of hits) {
         const b = el('button', null, a.title);
         b.type = 'button';
@@ -4333,7 +4364,7 @@ const ADMIN = REPO.split('/')[0];
 
     function openLink() {
       const where = activeText();
-      if (!where) { flash('Put the cursor in the text first.', true); return; }
+      if (!where) { flash('Cursor Required', true); return; }
       const sel = window.getSelection();
       savedRange = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
       editingAnchor = anchorAtCaret();
@@ -4362,7 +4393,7 @@ const ADMIN = REPO.split('/')[0];
       const list = $('#lp-list');
       list.innerHTML = '';
       if (/^https?:/i.test(q)) {
-        list.innerHTML = '<p class="lp-empty">External link. Apply to insert it.</p>';
+        list.innerHTML = '<p class="lp-empty">External Link</p>';
         return;
       }
       const hits = ARTICLES.filter((a) => !q || a.title.toLowerCase().includes(q) || a.slug.includes(q)).slice(0, 6);
@@ -4378,12 +4409,12 @@ const ADMIN = REPO.split('/')[0];
       if (slug && !ARTICLES.some((a) => a.slug === slug)) {
         const b = el('button', 'lp-hit new');
         b.type = 'button';
-        b.innerHTML = `<span class="lp-title">Link to a new article</span><span class="lp-slug">${esc(slug)} — shows red until it is written</span>`;
+        b.innerHTML = `<span class="lp-title">New Article</span><span class="lp-slug">${esc(slug)}</span>`;
         b.onmousedown = (e) => e.preventDefault();
         b.onclick = () => { lpTarget.value = slug; applyLink(); };
         list.append(b);
       }
-      if (!list.children.length) list.innerHTML = '<p class="lp-empty">Type a title, a slug, or a URL.</p>';
+      if (!list.children.length) list.innerHTML = '<p class="lp-empty">No Results</p>';
     }
 
     function applyLink() {
@@ -4490,8 +4521,8 @@ const ADMIN = REPO.split('/')[0];
       });
     }
 
-    $('#f-type').onchange = () => {
-      if (ib.querySelector('tr[data-kind]') && !confirm('Replace the sidebar with this type’s template?')) return;
+    $('#f-type').onchange = async () => {
+      if (ib.querySelector('tr[data-kind]') && !await ask('Replace Sidebar', 'Replace')) return;
       setInfobox(TEMPLATES[$('#f-type').value] || []);
       sync();
     };
@@ -4582,7 +4613,7 @@ const ADMIN = REPO.split('/')[0];
         entries.push({ name: path.replace(/^\//, ''), data: new Uint8Array(await s.file.arrayBuffer()) });
       }
       saveAs(zip(entries), `${stem}.zip`);
-      flash(`Zipped with ${used.length} image${used.length === 1 ? '' : 's'}.`);
+      flash(`Downloaded, ${used.length} ${used.length === 1 ? 'Image' : 'Images'}`);
     }
     /* ---------- publish: a pull request, straight from the browser ----------
        api.github.com allows cross-origin calls, so the whole flow runs here with no
@@ -4639,10 +4670,10 @@ const ADMIN = REPO.split('/')[0];
       return `src/content/articles/${slug}.md`;
     }
 
+    /** How far a publish has got, in its panel. What went wrong is a notice. */
     const pubSay = (msg, bad = false) => {
-      const el = $('#pub-status');
-      el.textContent = msg;
-      el.className = 'pub-status' + (bad ? ' bad' : '');
+      $('#pub-status').textContent = bad ? '' : msg;
+      if (bad) flash(msg, true);
     };
 
     async function putFile(repo, branch, path, contentB64, message) {
@@ -4870,9 +4901,9 @@ const ADMIN = REPO.split('/')[0];
           draftKey = newKey();
           opened = toMarkdown();
           kept = { key: draftKey, markdown: opened };
-          flash(`Opened ${f.name}.`);
+          flash(`Opened: ${f.name}`);
         } catch (err) {
-          flash(`Could not read ${f.name}: ${err.message}`, true);
+          flash(`Unreadable File: ${f.name}`, true);
         }
       };
     }
@@ -4956,9 +4987,7 @@ const ADMIN = REPO.split('/')[0];
     /** What to tell the writer once the pull request is open. */
     function sentWord(changes, login) {
       const held = heldBack(changes, login);
-      if (!held) return 'Your edit is on its way.';
-      const who = held.by.map((n) => NATION_NAMES[n] || n).join(' and ');
-      return `Sent. ${held.title} is credited to ${who || 'nobody'}, so it waits for a look.`;
+      return held ? 'For Review' : 'Sent';
     }
 
     /* ---------- sending them ---------- */
@@ -5002,8 +5031,9 @@ const ADMIN = REPO.split('/')[0];
      * old file goes, and every page linking to it is rewritten to the new address: the
      * ones in this batch in their own text, the rest read off the branch.
      */
+    // labels-off: the token route, which goes once the server has proved itself.
     async function publishAll(list) {
-      if (!list.length) { pubSay('Nothing ticked.', true); return; }
+      if (!list.length) { pubSay('Page Required', true); return; }
       if (SERVER) { await sendAll(list); return; }
 
       $('#pub-go').disabled = true;
@@ -5128,6 +5158,7 @@ const ADMIN = REPO.split('/')[0];
       }
     }
 
+    // labels-on
     /* ---------- publishing through the server ----------
        server/worker.js takes the pages, merges them with main and commits them under the
        writer's name. Who the writer is comes from signing in, the same way and with the
@@ -5145,6 +5176,7 @@ const ADMIN = REPO.split('/')[0];
     }
     function signOut() {
       for (const k of ['avium-session', 'avium-scope', LOGIN_KEY]) { try { localStorage.removeItem(k); } catch {} }
+      dispatchEvent(new Event('avium-session'));
     }
     /** To GitHub's sign-in and back to this page, with Publish open again. */
     async function signIn() {
@@ -5157,21 +5189,21 @@ const ADMIN = REPO.split('/')[0];
       location.href = `${from}/login?return=${encodeURIComponent(at.href)}`;
     }
     /** Ask the server. What it refuses is thrown, with the status and whatever it said. */
-    async function ask(path, body, opts = {}) {
+    async function api(path, body, opts = {}) {
       const r = await fetch(SERVER + path, {
         method: body === undefined ? 'GET' : 'POST',
         headers: { authorization: `Bearer ${session()?.token || ''}`, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
         body: body === undefined ? undefined : JSON.stringify(body), ...opts,
       });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw Object.assign(new Error((data.errors || [r.statusText || 'Server Error']).join('. ')), { status: r.status, conflicts: data.conflicts });
+      if (!r.ok) throw Object.assign(new Error('Server Error'), { status: r.status, errors: data.errors || ['Server Error'], conflicts: data.conflicts });
       return data;
     }
     /** A page as main has it, shaped as a fetch of the site's copy, or null to read that instead. */
     async function livePage(key) {
       if (!SERVER || !session()) return null;
       try {
-        const page = await ask(`/page?key=${encodeURIComponent(key)}`, undefined, { signal: AbortSignal.timeout(5000) });
+        const page = await api(`/page?key=${encodeURIComponent(key)}`, undefined, { signal: AbortSignal.timeout(5000) });
         return { ok: true, json: async () => page };
       } catch { return null; }
     }
@@ -5231,9 +5263,9 @@ const ADMIN = REPO.split('/')[0];
       try {
         const files = list.flatMap((c) => c.images), pictures = [];
         for (const im of files) {
-          pubSay(`Sending Picture ${pictures.length + 1} of ${files.length}`);
+          pubSay(`Sending Image ${pictures.length + 1} of ${files.length}`);
           const content = b64(new Uint8Array(await im.file.arrayBuffer()));
-          pictures.push({ path: im.path, sha: (await ask('/picture', { content, encoding: 'base64' })).sha });
+          pictures.push({ path: im.path, sha: (await api('/picture', { content, encoding: 'base64' })).sha });
         }
         const into = list.some((c) => c.moved) ? await linksIndex() : {};
         const save = {
@@ -5243,7 +5275,7 @@ const ADMIN = REPO.split('/')[0];
         let out = null;
         while (!out) {
           pubSay('Publishing');
-          try { out = await ask('/save', save); }
+          try { out = await api('/save', save); }
           catch (e) {
             if (!e.conflicts) throw e;
             pubSay('');
@@ -5280,29 +5312,27 @@ const ADMIN = REPO.split('/')[0];
         paintPending();
       } catch (e) {
         if (e.status === 401) { signOut(); paintAccount(); }
-        pubSay(String(e.message || e), true);
+        pubSay('');
+        flashError(e);
       } finally {
         paintGo();
       }
     }
 
-    /** The account row in Publish. */
+    /** The token row in Publish is the old way's; signing in is in the top bar (Base.astro). */
     function paintAccount() {
-      $('#pub-account').hidden = !SERVER;
       $('#pub-token-row').hidden = !!SERVER;
-      if (!SERVER) return;
-      const s = session();
-      $('#pa-in').hidden = !s;
-      $('#pa-none').hidden = !!s;
-      $('#pa-who').textContent = s?.login || '';
+      const s = SERVER && session();
       try { if (s) localStorage.setItem(LOGIN_KEY, s.login); } catch {}
     }
+    // Signed in or out from the top bar while the editor is open.
+    addEventListener('avium-session', () => { if (!$('#pub-panel').hidden) { paintAccount(); paintReview(); paintPublish(); } });
 
     /** Edits waiting on the admin, each to be taken or turned down. */
     async function paintReview() {
       const s = SERVER && session(), box = $('#pub-review');
       if (!s || s.login.toLowerCase() !== ADMIN.toLowerCase()) { $('#pub-review-box').hidden = true; return; }
-      const list = await ask('/review').catch(() => []);
+      const list = await api('/review').catch(() => []);
       box.replaceChildren();
       $('#pub-review-box').hidden = !list.length;
       for (const r of list) {
@@ -5317,7 +5347,7 @@ const ADMIN = REPO.split('/')[0];
             if (!armed) { b.textContent = `Confirm ${name}`; armed = setTimeout(() => { armed = 0; b.textContent = name; }, 4000); return; }
             clearTimeout(armed); armed = 0;
             row.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-            try { if (await run()) flash(name === 'Accept' ? 'Live' : 'Declined'); pubSay(''); } catch (e) { pubSay(e.message, true); }
+            try { if (await run()) flash(name === 'Accept' ? 'Live' : 'Declined'); } catch (e) { flashError(e); }
             paintReview();
           };
           return b;
@@ -5325,7 +5355,7 @@ const ADMIN = REPO.split('/')[0];
         const accept = async () => {
           const choices = {};
           for (;;) {
-            try { await ask('/review/accept', { id: r.id, choices }); return true; }
+            try { await api('/review/accept', { id: r.id, choices }); return true; }
             catch (e) {
               if (!e.conflicts) throw e;
               const picks = await pickVersions(e.conflicts, 'Accept');
@@ -5335,7 +5365,7 @@ const ADMIN = REPO.split('/')[0];
           }
         };
         row.append(el('span', 'pr-sent-title', r.title), el('span', 'pr-who', r.login), a, act('Accept', accept),
-          act('Decline', async () => { await ask('/review/decline', { id: r.id }); return true; }));
+          act('Decline', async () => { await api('/review/decline', { id: r.id }); return true; }));
         box.append(row);
       }
     }
@@ -5402,9 +5432,9 @@ const ADMIN = REPO.split('/')[0];
     }
     /** What stops a change going: the address another page has, or a page written over. */
     function problem(c, d) {
-      if (!c.slug) return 'No title';
+      if (!c.slug) return 'Title Required';
       const held = ARTICLES.find((a) => a.slug === indexKey(c.kind, c.slug));
-      if (held && c.slug !== c.file && held.title !== c.title) return `/${c.slug} is ${held.title}`;
+      if (held && c.slug !== c.file && held.title !== c.title) return `URL Taken: ${held.title}`;
       if (c.file === c.slug && d.loadedTitle && c.title !== d.loadedTitle
           && wordsKept(d.loadedBody, d.markdown) < 0.35) return `Replaces ${d.loadedTitle}`;
       return null;
@@ -5481,7 +5511,7 @@ const ADMIN = REPO.split('/')[0];
         if (c.moved) meta.append(el('span', null, `/${c.moved}`), el('span', 'pr-arrow', '→'), el('span', 'pr-to', `/${c.slug}`));
         else meta.append(el('span', null, `/${c.kind === 'portal' ? 'portal/' : ''}${c.slug}`));
         const note = el('input', 'pr-note');
-        note.placeholder = 'What changed?';
+        note.placeholder = 'Summary';
         note.value = c.summary;
         note.oninput = () => notes.set(d.key, { summary: note.value });
         main.append(top, meta, note);
@@ -5502,7 +5532,7 @@ const ADMIN = REPO.split('/')[0];
         reset.title = 'Reset';
         reset.type = 'button';
         reset.onclick = async () => {
-          if (!confirm(`Reset ${c.title}?`)) return;
+          if (!await ask(`Reset ${c.title}`, 'Reset')) return;
           await resetDraft(d);
           paintPublish();
         };
@@ -5548,7 +5578,7 @@ const ADMIN = REPO.split('/')[0];
           }).catch(() => {});
       }
       if (!waits.size || !SERVER || !session()) return;
-      const now = await ask('/sent', { items: [...waits.values()].map(({ p }) => ({ id: p.id, path: p.path })) }).catch(() => ({}));
+      const now = await api('/sent', { items: [...waits.values()].map(({ p }) => ({ id: p.id, path: p.path })) }).catch(() => ({}));
       const settled = {};
       for (const [id, state] of Object.entries(now)) {
         if (!waits.has(id)) continue;
@@ -5575,8 +5605,7 @@ const ADMIN = REPO.split('/')[0];
       paintReview();
       await paintPublish();
     };
-    $('#pa-sign').onclick = signIn;
-    $('#pa-out').onclick = () => { signOut(); paintAccount(); paintReview(); paintPublish(); };
+
     const closePub = () => { $('#pub-panel').hidden = true; };
     $('#pub-close').onclick = closePub;
     $('#pub-x').onclick = closePub;
@@ -5590,7 +5619,7 @@ const ADMIN = REPO.split('/')[0];
     $('#pub-help').onclick = (e) => { if (e.target === $('#pub-help')) closeGuide(); };
     $('#pub-forget').onclick = () => { token.set(''); paintToken(); };
     $('#pub-go').onclick = async () => {
-      if (!SERVER && !token.get()) { pubSay('Paste a token first.', true); $('#pub-token').focus(); return; }
+      if (!SERVER && !token.get()) { pubSay('Token Required', true); $('#pub-token').focus(); return; }
       const all = (await drafts.all().catch(() => [])).map((d) => [changeOf(d), d]);
       publishAll(all.filter(([c, d]) => !c.skip && !problem(c, d)).map(([c]) => c));
     };
@@ -5598,10 +5627,10 @@ const ADMIN = REPO.split('/')[0];
       $('#more-menu').hidden = true;
       await keep();
       const d = (await drafts.all().catch(() => [])).find((x) => x.key === draftKey);
-      if (!d) { flash('No changes.'); return; }
-      if (!confirm(`Reset ${d.title || 'this page'}?`)) return;
+      if (!d) { flash('No Changes'); return; }
+      if (!await ask(`Reset ${d.title || 'Page'}`, 'Reset')) return;
       await resetDraft(d);
-      flash('Reset.');
+      flash('Reset');
     };
 
     /* ---------- the page's details, under its title ---------- */
@@ -5635,7 +5664,7 @@ const ADMIN = REPO.split('/')[0];
       const shown = ids.length ? ids : ($('#f-nation').value.trim() ? [$('#f-nation').value.trim()] : []);
       for (const id of shown) {
         const chip = el('span', 'pp-chip');
-        if (!ids.length) chip.title = 'Credited through the nation.';
+        if (!ids.length) chip.title = 'Credited Through Nation';
         if (FLAGS[id]) { const im = el('img'); im.src = assetSrc(FLAGS[id]); im.alt = ''; chip.append(im); }
         chip.append(el('span', null, NATION_NAMES[id] || id));
         if (!locked && ids.length) {
@@ -5695,7 +5724,7 @@ const ADMIN = REPO.split('/')[0];
     /* Moving: a new address, and the pages that link to the old one. */
     async function openMove() {
       $('#mv-slug').value = slugify(slugValue() || pageSlug);
-      $('#mv-err').textContent = '';
+      invalid($('#mv-slug'), '');
       $('#move-panel').hidden = false;
       $('#mv-slug').focus();
       $('#mv-slug').select();
@@ -5708,9 +5737,9 @@ const ADMIN = REPO.split('/')[0];
     }
     function moveTo() {
       const to = slugify($('#mv-slug').value);
-      if (!to) { $('#mv-err').textContent = 'Empty'; return; }
+      if (!to) { invalid($('#mv-slug'), 'URL Required', true); return; }
       const taken = to !== pageSlug && ARTICLES.find((a) => a.slug === to);
-      if (taken) { $('#mv-err').textContent = `Taken: ${taken.title}`; return; }
+      if (taken) { invalid($('#mv-slug'), `URL Taken: ${taken.title}`, true); return; }
       setSlug(to);
       slugTouched = true;
       $('#move-panel').hidden = true;
@@ -5726,13 +5755,13 @@ const ADMIN = REPO.split('/')[0];
       if (e.key === 'Enter') { e.preventDefault(); moveTo(); }
       if (e.key === 'Escape') $('#move-panel').hidden = true;
     };
-    $('#mv-slug').oninput = () => { $('#mv-err').textContent = ''; };
+    $('#mv-slug').oninput = () => invalid($('#mv-slug'), '');
 
 
     $('#download').onclick = downloadPage;
     $('#copy').onclick = async () => {
       await navigator.clipboard.writeText(toMarkdown());
-      flash('Markdown copied.');
+      flash('Copied');
     };
 
     /* ---------- save to disk (dev server only) ---------- */
@@ -5744,13 +5773,12 @@ const ADMIN = REPO.split('/')[0];
       $('#save').onclick = async () => {
         $('#more-menu').hidden = true;
         const slug = slugify(slugValue() || $('#f-title').value);
-        if (!slug) { flash('Give the article a title first.', true); return; }
+        if (!slug) { flash('Title Required', true); return; }
         const held = occupiedBy(slug);
         if (held) { refuseReplace(slug, held); return; }
         if (overwrites(slug)) {
           if (keptFraction() < 0.35) { refuseReplace(slug, loadedTitle); return; }
-          if (!confirm(`${slug} is "${loadedTitle}". Saving renames it to "${$('#f-title').value.trim()}".\n\n`
-              + 'To keep both, cancel and use File \u25b8 Duplicate as a new page.')) return;
+          if (!await ask(`Rename ${loadedTitle}`, 'Rename')) return;
         }
         setSlug(slug);
         try {
@@ -5761,13 +5789,13 @@ const ADMIN = REPO.split('/')[0];
           });
           const out = await r.json();
           if (!r.ok) throw new Error(out.error || r.statusText);
-          const line = `${out.created ? 'Created' : 'Updated'} ${out.file}`;
+          const line = `${out.created ? 'Created' : 'Updated'}: ${out.file.split('/').pop()}`;
           flash(line);
           // Writing into src/ restarts the dev server, which reloads this page; the line
           // is said again once it has, over the page as now saved.
           try { sessionStorage.setItem(SAVED, line); } catch {}
         } catch (e) {
-          flash(`Not saved: ${e.message}`, true);
+          flash(`Save Failed: ${e.message}`, true);
         }
       };
     }
@@ -5779,7 +5807,7 @@ const ADMIN = REPO.split('/')[0];
 
     /** Writes an upload to disk. Only the dev server offers uploads, so only it calls this. */
     async function takeImage(file, chosen) {
-      if (!ALLOWED.test(file.name)) { flash(`${file.name} is not an allowed image type.`, true); return null; }
+      if (!ALLOWED.test(file.name)) { flash(`Unsupported Image: ${file.name}`, true); return null; }
       // Every upload is named by hand; that name, kebab-cased, is the filename the article carries.
       const ext = (file.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
       const name = chosen ? slugFile(chosen).replace(/\.[^.]*$/, '') + ext : slugFile(file.name);
@@ -5793,8 +5821,8 @@ const ADMIN = REPO.split('/')[0];
         body: JSON.stringify({ name, data }),
       });
       const out = await r.json();
-      if (!r.ok) { flash(out.error || 'Upload failed.', true); return null; }
-      flash(`Uploaded ${out.path}`);
+      if (!r.ok) { flash(out.error || 'Upload Failed', true); return null; }
+      flash(`Uploaded: ${out.path.split('/').pop()}`);
       loadAssets(true);
       return out.path;
     }
@@ -5816,7 +5844,7 @@ const ADMIN = REPO.split('/')[0];
       if (!force && assetsLoaded) return assetsLoaded;
       assetsLoaded = fetch(`${BASE.replace(/\/$/, '')}/assets.json`)
         .then((r) => r.json()).then((a) => { ASSETS = a; paintAssets(); })
-        .catch(() => { $('#mp-icons').innerHTML = '<p class="mp-empty">Could not read the asset list.</p>'; });
+        .catch(() => { $('#mp-icons').innerHTML = '<p class="mp-empty">Images Unavailable</p>'; });
       return assetsLoaded;
     }
 
@@ -5879,7 +5907,7 @@ const ADMIN = REPO.split('/')[0];
       const place = (i) => (i.kind === 'medal' ? PODIUM.findIndex((m) => i.label.toLowerCase().startsWith(m)) : 0);
       icons.sort((a, b) => RANK[a.kind] - RANK[b.kind] || place(a) - place(b) || a.label.localeCompare(b.label));
       const shown = icons.filter((i) => !iq || fold(i.label).includes(iq) || fold(i.slug).includes(iq));
-      if (!shown.length && !arrows.length) { mpIcons.innerHTML = '<p class="mp-empty">Nothing matches.</p>'; }
+      if (!shown.length && !arrows.length) { mpIcons.innerHTML = '<p class="mp-empty">No Results</p>'; }
       let kind = null;
       for (const i of shown) {
         if (i.kind !== kind) {
@@ -5946,27 +5974,25 @@ const ADMIN = REPO.split('/')[0];
     /** What is wrong with this link, or '' if nothing is. */
     function linkTrouble(u) {
       const host = hostOf(u);
-      if (!host) return 'That is not a link.';
+      if (!host) return 'Invalid Link';
       // imgbb and imgur give a page for the picture first, and that is the link people
       // copy. The page is not an image, so the picture never shows.
       if (host === 'ibb.co' || host === 'imgur.com') {
-        return `That is ${host}'s page for the picture, not the picture itself. Use the `
-          + `direct link, the one starting https://i.${host}/`;
+        return `Direct Link Required: i.${host}`;
       }
       if (host === 'photos.google.com' || host.endsWith('goo.gl')) {
-        return 'That is the share page rather than the picture. Open it, right-click the '
-          + 'picture, Copy image address, and paste that.';
+        return 'Image Address Required';
       }
       if (!allowed(u)) {
         return /discord/.test(host)
-          ? 'Discord links expire after a few days. Upload it to imgbb instead.'
-          : `${host} is not on the list.`;
+          ? 'Unsupported Host: Discord Links Expire'
+          : `Unsupported Host: ${host}`;
       }
       if (host === 'drive.google.com' && !DRIVE_ID.test(u)) {
-        return 'That Drive link has no file id in it. Use Share \u2192 Copy link.';
+        return 'File Link Required';
       }
       if (host === 'lh3.googleusercontent.com' && !PHOTO_ID.test(u) && !DRIVE_ID.test(u)) {
-        return 'That is a Google address but not a picture. Use Copy image address.';
+        return 'Image Address Required';
       }
       return '';
     }
@@ -5974,18 +6000,16 @@ const ADMIN = REPO.split('/')[0];
     function linkNote() {
       const raw = $('#mp-link').value.trim();
       const note = $('#mp-link-note');
-      if (!raw) {
+      invalid($('#mp-link'), raw ? linkTrouble(raw) : '');
+      if (!raw || linkTrouble(raw)) {
         note.textContent = 'Accepted: imgbb, imgur, catbox, Google Drive, Google Photos';
         note.className = 'mp-hint';
         return;
       }
-      const bad = linkTrouble(raw);
       const host = hostOf(raw);
-      note.textContent = bad
-        || (PHOTO_ID.test(raw) ? 'Google Photos \u2713  the picture must be shared'
-        : host.includes('google') ? 'Google Drive \u2713  the file must be shared with anyone who has the link'
-        : `${host} \u2713`);
-      note.className = 'mp-hint ' + (bad ? 'bad' : 'ok');
+      note.textContent = PHOTO_ID.test(raw) ? 'Google Photos (Shared Only)'
+        : host.includes('google') ? 'Google Drive (Shared Only)' : host;
+      note.className = 'mp-hint ok';
     }
 
     /**
@@ -5994,7 +6018,7 @@ const ADMIN = REPO.split('/')[0];
      * original is the accident this exists to prevent.
      */
     function duplicate() {
-      if (!pageSlug && !slugValue()) { flash('Nothing is open to copy.', true); return; }
+      if (!pageSlug && !slugValue()) { flash('No Page Open', true); return; }
       keep();
       const from = pageSlug || slugValue();
       pageSlug = '';
@@ -6012,7 +6036,7 @@ const ADMIN = REPO.split('/')[0];
       opened = toMarkdown();
       kept = { key: draftKey, markdown: opened };
       $('#canvas-title').focus();
-      flash(`Copy of ${from}.`);
+      flash(`Duplicated: ${from}`);
     }
 
     /**
@@ -6050,7 +6074,7 @@ const ADMIN = REPO.split('/')[0];
 
     /** Refuse the write and put the writer in the field they have to change. */
     function refuseReplace(slug, held) {
-      flash(`/${slug} is \u201c${held}\u201d.`, true);
+      flash(`URL Taken: ${held}`, true);
       if (!$('#pp-move').hidden) { openMove(); return; }
       showDetails(true);
       $('#f-slug').focus();
@@ -6110,19 +6134,8 @@ const ADMIN = REPO.split('/')[0];
         document.querySelectorAll('[data-as]').forEach((x) => x.classList.toggle('on', x.dataset.as === want));
         insertAs = want;
       }
-      paintAsDesc();
       openMedia();
     };
-    /** A line under Placement saying what the chosen one does, which the names alone don't. */
-    function paintAsDesc() {
-      const d = $('#mp-as-desc');
-      if (!d) return;
-      const side = !!pickTarget?.closest?.('.ib-media');
-      d.textContent = side
-        ? { image: 'One picture across the sidebar.', grid: 'Two pictures side by side in this row.' }[insertAs] || ''
-        : { image: 'Full width, on a line of its own.', float: 'Beside the text, which wraps around it.',
-            grid: 'Several pictures side by side in a row.', icon: 'Small, inside a line of text, like a flag.' }[insertAs] || '';
-    }
 
     /** Make a sidebar picture row hold one picture or two. */
     function setSidebarSlots(cell, n) {
@@ -6291,7 +6304,7 @@ const ADMIN = REPO.split('/')[0];
       const mark = 'tok-' + Date.now();
       const html = tokenHtml(kind, slug).replace('<img ', `<img data-new="${mark}" `) + '\u00a0';
       if (!insertAtCaret(html)) {
-        flash('Put the cursor where it should go.', true);
+        flash('Cursor Required', true);
         return false;                    // the caller leaves its menu open to retry
       }
       // execCommand leaves a trailing <br> after the inserted run; a table cell
@@ -6322,7 +6335,6 @@ const ADMIN = REPO.split('/')[0];
     $('#insert').addEventListener('click', () => {
       pickTarget = null;
       document.querySelectorAll('[data-as="float"], [data-as="icon"]').forEach((b) => b.removeAttribute('hidden'));
-      paintAsDesc();
     });
     document.querySelectorAll('#insert-menu > .mp-tabs button').forEach((b) => b.onclick = () => {
       document.querySelectorAll('#insert-menu > .mp-tabs button')
@@ -6332,7 +6344,6 @@ const ADMIN = REPO.split('/')[0];
     document.querySelectorAll('[data-as]').forEach((b) => b.onclick = () => {
       document.querySelectorAll('[data-as]').forEach((x) => x.classList.toggle('on', x === b));
       insertAs = b.dataset.as;
-      paintAsDesc();
       // An icon is a mark in the line at the height of its text, whatever the picture's
       // own size: it takes an outline or not, and no shape.
       $('#mp-outline-row').hidden = insertAs !== 'icon';
@@ -6404,7 +6415,7 @@ const ADMIN = REPO.split('/')[0];
       queue.forEach((item, i) => {
         const row = el('div', 'mp-qrow');
         const thumb = el('img'); thumb.src = item.url; thumb.alt = '';
-        const name = el('input'); name.type = 'text'; name.placeholder = 'Name this image';
+        const name = el('input'); name.type = 'text'; name.placeholder = 'Image Name';
         name.value = item.name;
         name.oninput = () => { queue[i].name = name.value; refreshBtn(); };
         const ext = el('span', 'mp-qext', (item.file.name.match(/\.[^.]+$/) || [''])[0].toLowerCase());
@@ -6421,7 +6432,7 @@ const ADMIN = REPO.split('/')[0];
 
     function enqueue(files) {
       for (const f of files) {
-        if (!ALLOWED.test(f.name)) { flash(`${f.name} is not an allowed image type.`, true); continue; }
+        if (!ALLOWED.test(f.name)) { flash(`Unsupported Image: ${f.name}`, true); continue; }
         queue.push({ file: f, name: '', url: URL.createObjectURL(f) });
       }
       paintQueue();
@@ -6436,7 +6447,7 @@ const ADMIN = REPO.split('/')[0];
         await takeImage(it.file, it.name);
         URL.revokeObjectURL(it.url);
       }
-      flash(`Uploaded ${items.length} image${items.length === 1 ? '' : 's'}.`);
+      flash(`${items.length} ${items.length === 1 ? 'Image' : 'Images'} Uploaded`);
     };
 
     if ($('#mp-file')) $('#mp-file').onchange = (e) => { enqueue(e.target.files); e.target.value = ''; };
@@ -6546,12 +6557,8 @@ const ADMIN = REPO.split('/')[0];
       try { if (!given || !sessionStorage.getItem('talopedia-publish')) return; sessionStorage.removeItem('talopedia-publish'); } catch { return; }
       $('#publish').click();
     }
-    // Back from GitHub's sign-in, which hands the session over in the address.
-    const given = location.hash.match(/avium_session=([^&]+)/);
-    if (given) {
-      try { localStorage.setItem('avium-session', decodeURIComponent(given[1])); } catch {}
-      history.replaceState(history.state, '', location.pathname + location.search);
-    }
+    // Back from GitHub's sign-in: the session was taken out of the address as the page began (Base.astro).
+    const given = window.aviumArrived;
     const want = new URLSearchParams(location.search).get('a');
     if (want) {
       setInfobox([]);
@@ -6691,7 +6698,7 @@ const ADMIN = REPO.split('/')[0];
         hits.forEach((h, i) => (i === at ? nowHL : findHL).add(h.range));
       }
       const re = pattern();
-      $('#fb-count').textContent = re === 'bad' ? 'Not a pattern' : !re ? '' : hits.length ? `${at + 1} of ${hits.length}` : 'No results';
+      $('#fb-count').textContent = re === 'bad' ? 'Invalid Pattern' : !re ? '' : hits.length ? `${at + 1} of ${hits.length}` : 'No Results';
       $('#fb-count').classList.toggle('none', !!re && !hits.length);
       for (const id of ['#fb-prev', '#fb-next', '#fb-one', '#fb-all']) $(id).disabled = !hits.length;
       if (scroll && hits[at]) {
@@ -6782,7 +6789,7 @@ const ADMIN = REPO.split('/')[0];
     $('#fb-all').onclick = () => {
       const n = replaceHits(hits.slice());
       findAll();
-      flash(`Replaced ${n} ${n === 1 ? 'match' : 'matches'}.`);
+      flash(`${n} Replaced`);
     };
     fb.querySelectorAll('[data-opt]').forEach((b) => b.onclick = () => {
       fbOpts[b.dataset.opt] = !fbOpts[b.dataset.opt];
@@ -6938,17 +6945,16 @@ const ADMIN = REPO.split('/')[0];
       .ed-tools { flex-wrap: nowrap; }
       .ed-tools > * { flex-shrink: 0; }
     }
-    /* What the editor just did, said at the foot of the window and gone again, so
-       the toolbar never has to make room for it. */
-    .ed-tools .status {
-      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90;
-      max-width: min(560px, calc(100vw - 32px)); overflow: hidden; text-overflow: ellipsis;
-      font-size: 13px; color: var(--ink); padding: 9px 16px; white-space: nowrap;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 9px; box-shadow: 0 8px 24px rgb(0 0 0 / .5);
+    /* Notices, in the corner where the other Avium apps have theirs. */
+    .notices { position: fixed; right: 20px; bottom: 20px; z-index: 95; display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+    .notice {
+      max-width: min(380px, calc(100vw - 40px)); padding: 10px 14px; cursor: pointer; pointer-events: auto;
+      font: 13px/1.45 var(--body); color: var(--ink); overflow-wrap: anywhere;
+      background: var(--lift); border: 1px solid var(--rule); border-left: 3px solid #7fae8a; box-shadow: 0 10px 28px rgb(0 0 0 / .5);
     }
-    .ed-tools .status:empty { display: none; }
-    .ed-tools .status.good { color: var(--ink); }
-    .ed-tools .status.bad { color: var(--link-new); }
+    .notice.bad { border-left-color: #e0655c; }
+    input.invalid, .mv .mv-f:has(input.invalid) { border-color: #e0655c !important; }
+    .pub.asks { width: min(400px, 100%); padding: 0; }
 
     .drop { position: relative; }
     .drop-menu {
@@ -7024,7 +7030,6 @@ const ADMIN = REPO.split('/')[0];
       flex: none; width: 72px; line-height: 28px; white-space: nowrap;
       font: 12px/28px var(--body); color: var(--muted);
     }
-    .mp-desc { margin: 0; font: 11.5px var(--body); color: var(--muted); }
     /* A segmented control is one bordered strip; a hidden option leaves no gap in it. */
     .mp-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
     .mp-seg button {
@@ -7046,9 +7051,7 @@ const ADMIN = REPO.split('/')[0];
     .mp-hint { margin: 7px 0 0; font: 11.5px var(--body); color: var(--muted); }
     .mp-hint:empty { display: none; }
     .mp-upload { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-    .mp-or { font: 11.5px var(--body); color: var(--muted); }
     .mp-hint.ok { color: #7fae8a; }
-    .mp-hint.bad { color: #d08a8a; }
     /* The editor shows a chosen shape the same way the article does. */
     .blk figure[class*="r-"] img { width: 100%; height: 100%; object-fit: cover; }
     .blk .r-16x9 img { aspect-ratio: 16 / 9; }
@@ -7351,8 +7354,6 @@ const ADMIN = REPO.split('/')[0];
     }
     .mv .mv-f:focus-within { border-color: var(--link); }
     .mv .mv-f input { margin: 0; height: 34px; padding: 0 10px 0 1px; border: 0; background: none; font-size: 14px; }
-    .mv-err { min-height: 0; margin: 6px 22px 0; font-size: 12.5px; color: #e8a0a0; }
-    .mv-err:empty { display: none; }
     .mv-head { display: flex; gap: 8px; margin: 16px 22px 6px; font: 600 11px var(--body); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
     .mv-head span { color: var(--ink); }
     .mv-list { max-height: 200px; overflow-y: auto; margin: 0 22px 16px; padding: 4px 0; border: 1px solid var(--hair); border-radius: 7px; font-size: 13px; }
@@ -7492,7 +7493,6 @@ const ADMIN = REPO.split('/')[0];
       border: 1px solid var(--rule); border-left: 4px solid var(--link);
       background: var(--band); padding: 16px 20px; border-radius: 4px;
     }
-    .portal-note h2 { font: 400 20px/1.3 var(--display); margin: 0 0 10px; }
     .portal-note p { font-size: 13.5px; line-height: 1.65; color: var(--muted); margin: 0 0 10px; }
     .portal-note p:last-child { margin: 14px 0 0; }
     .portal-note b { color: var(--ink); font-weight: 600; }
@@ -7882,7 +7882,6 @@ const ADMIN = REPO.split('/')[0];
     .pub-help[open] summary { margin-bottom: 4px; }
     .pub { max-height: calc(100vh - 80px); overflow-y: auto; }
     .pub-status { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; min-height: 1.2em; }
-    .pub-status.bad { color: #e08c8c; }
     .pub-row { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
     .pub-row .spacer { flex: 1; }
     .pub-row button {
@@ -7976,7 +7975,6 @@ const ADMIN = REPO.split('/')[0];
       .ed-tools .drop-menu.wide { width: auto; }
       .save-group { flex: 1; min-width: 0; }
       .save-group input { width: 100%; min-width: 0; }
-      .status { order: 99; width: 100%; padding: 2px 4px; white-space: normal; }
     }
 
     /* ---- short viewports (landscape phones) keep nothing pinned ---- */

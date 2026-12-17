@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Search results">
+<Base title="Search Results">
   <div id="sr-list" class="sr-page"></div>
 </Base>
 
@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
   const q = new URLSearchParams(location.search).get('q') || '';
   const list = document.getElementById('sr-list');
   // Base already owns the page heading; fill it in rather than adding a second one.
-  document.querySelector('.title-block h1').textContent = q ? `Search results for “${q}”` : 'Search';
+  document.querySelector('.title-block h1').textContent = q ? `Search Results: ${q}` : 'Search';
   const note = document.createElement('span');
   note.className = 'byline';
   document.querySelector('.title-block .subline').append(note);
@@ -21,11 +21,11 @@ import Base from '../layouts/Base.astro';
   if (box) box.value = q;
 
   if (!q) {
-    note.textContent = 'Type a term in the search box above.';
+    box?.focus();
   } else {
     // Every match, not a preview: this is the page the Search button leads to.
     search(q, 500).then(({ titled, mentions }) => {
-      if (!titled.length && !mentions.length) note.textContent = `No articles match “${q}”.`;
+      if (!titled.length && !mentions.length) note.textContent = 'No Results';
       const group = (label, items, kind) => {
         if (!items.length) return;
         const h = document.createElement('h2');

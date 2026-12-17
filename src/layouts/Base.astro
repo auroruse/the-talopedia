@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { url, nation, exists } from '../lib/registry.mjs';
 import { renderInline, asset } from '../lib/inline.mjs';
+import { SERVER, REGISTRY } from '../lib/server.mjs';
+import { ACCOUNT_OF } from '../lib/contributors.mjs';
+import { nations } from '../lib/registry.mjs';
 
 const { title, description, image = null, headings = [], coords = null, chrome = true, nationId = null, authorIds = null, wide = false, slug = null, editSlug = null, editLabel = 'Edit', view = 'article', words = null } = Astro.props;
 const pageTitle = title && title !== 'The Talopedia' ? `${title} - The Talopedia` : 'The Talopedia';
@@ -21,6 +24,9 @@ const cite = (id) => {
   const to = exists('portal:' + id) ? 'portal:' + id : exists(id) ? id : null;
   return `:flag[${id}] ` + (to ? `[[${to}|${name}]]` : name);
 };
+// Which nations each GitHub account writes for, as the account menu names them.
+const WRITES = {};
+for (const [id, login] of Object.entries(ACCOUNT_OF)) (WRITES[login.toLowerCase()] ||= []).push(nations().find((n) => n.id === id)?.name || id);
 const byline = credits.length ? renderInline(credits.map(cite).join(' and ')) : null;
 
 // Contents is three levels deep, the same as the article: section, subsection and sub-subsection.
@@ -59,11 +65,22 @@ for (const h of headings) {
     <meta name="theme-color" content="#6485d1" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    {/* Back from GitHub's sign-in, the session is in the address. It is kept, under the name every Avium site
+        reads it by, and taken out before anything else sees the address. */}
+    <script is:inline>
+      (() => {
+        const i = location.hash.indexOf('avium_session=');
+        if (i < 0) return;
+        try { localStorage.setItem('avium-session', decodeURIComponent(location.hash.slice(i + 14).split(/[&#]/)[0])); } catch {}
+        history.replaceState(history.state, '', location.pathname + location.search + location.hash.slice(0, i).replace(/[#&?]+$/, ''));
+        window.aviumArrived = true;
+      })();
+    </script>
   </head>
   <body>
     <header class="masthead">
       <div class="menu-wrap">
-        <button id="menu-toggle" class="hamburger" type="button" aria-label="Main menu" aria-expanded="false">
+        <button id="menu-toggle" class="hamburger" type="button" aria-label="Main Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
         <nav class="menu" id="menu" hidden>
@@ -88,6 +105,11 @@ for (const h of headings) {
         <button class="search-go" type="submit">Search</button>
         <div class="search-drop" id="search-drop" hidden></div>
       </form>
+      {SERVER && (
+        <div class="acct" id="acct">
+          <button class="signin" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Sign In</span></button>
+        </div>
+      )}
     </header>
 
     <div class:list={['shell', toc.length === 0 && !slug && 'no-rail']}>
@@ -97,7 +119,7 @@ for (const h of headings) {
           <nav class="toc" id="toc">
             <div class="toc-head">
               <b>Contents</b>
-              <button id="toc-toggle" type="button">hide</button>
+              <button id="toc-toggle" type="button">Hide</button>
             </div>
             <ul class="toc-list">
               <li class="top"><a href="#">(Top)</a></li>
@@ -182,7 +204,7 @@ for (const h of headings) {
         if (!titled.length && !mentions.length) {
           const p = document.createElement('p');
           p.className = 'sr-none';
-          p.textContent = `No articles match ${q}.`;
+          p.textContent = 'No Results';
           drop.append(p);
         }
         const group = (label, items, kind) => {
@@ -198,7 +220,7 @@ for (const h of headings) {
           const all = document.createElement('a');
           all.className = 'sr-all';
           all.href = href('/search') + '?q=' + encodeURIComponent(q);
-          all.textContent = `See all results for ${q}`;
+          all.textContent = 'All Results';
           drop.append(all);
         }
         drop.hidden = false;
@@ -216,6 +238,56 @@ for (const h of headings) {
     <script>
       import '../lib/sortable.js';
     </script>
+
+    {SERVER && (
+      <script is:inline define:vars={{ SERVER, REGISTRY, WRITES }}>
+        // Signing in, as the Anthology and the Football Engine do it: with GitHub through the registry, one session for
+        // every Avium site on this address. The editor reads the same session to publish.
+        const box = document.getElementById('acct'), signin = box.querySelector('.signin');
+        const session = () => {
+          try {
+            const t = localStorage.getItem('avium-session'), b = (t || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+            const o = b && JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b + '==='.slice((b.length + 3) % 4)), (c) => c.charCodeAt(0))));
+            return o && o.login && o.exp > Date.now() / 1000 ? { token: t, login: String(o.login) } : null;
+          } catch { return null; }
+        };
+        const signOut = () => {
+          for (const k of ['avium-session', 'avium-scope', 'talopedia-gh-login']) { try { localStorage.removeItem(k); } catch {} }
+          dispatchEvent(new Event('avium-session'));
+        };
+        signin.onclick = () => {
+          const from = /^http:\/\/localhost\b/.test(SERVER) ? SERVER : REGISTRY;
+          location.href = `${from}/login?return=${encodeURIComponent(location.href.split('#')[0])}`;
+        };
+        const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+        let checked = '';
+        function draw() {
+          const s = session();
+          if (!s) { box.replaceChildren(signin); return; }
+          const nations = WRITES[s.login.toLowerCase()] || [];
+          const face = el('button', 'me'), pic = el('img');
+          pic.src = `https://github.com/${encodeURIComponent(s.login)}.png?size=60`; pic.alt = '';
+          face.type = 'button'; face.append(pic);
+          face.setAttribute('aria-haspopup', 'menu'); face.setAttribute('aria-expanded', 'false'); face.setAttribute('aria-label', s.login);
+          const out = el('button', null, 'Sign Out'); out.type = 'button'; out.setAttribute('role', 'menuitem');
+          const who = el('p', 'who'); who.append(el('b', null, s.login), el('span', null, nations.length ? nations.join(', ') : 'Reader'));
+          const menu = el('div', 'acct-menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); menu.append(who, out);
+          const open = (yes) => { menu.hidden = !yes; face.setAttribute('aria-expanded', String(yes)); if (yes) out.focus(); };
+          face.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
+          out.onclick = signOut;
+          box.onkeydown = (e) => { if (e.key === 'Escape') { open(false); face.focus(); } };
+          document.addEventListener('click', (e) => { if (!box.contains(e.target)) open(false); });
+          box.replaceChildren(face, menu);
+          // Whether the session still stands, asked once a page.
+          if (checked === s.token) return;
+          checked = s.token;
+          fetch(`${REGISTRY}/me`, { headers: { Authorization: `Bearer ${s.token}` } }).then((r) => { if (r.status === 401) signOut(); }).catch(() => {});
+        }
+        addEventListener('avium-session', draw);
+        addEventListener('storage', (e) => { if (e.key === 'avium-session') draw(); });
+        draw();
+      </script>
+    )}
 
     <div id="lightbox" hidden>
       <button id="lb-close" type="button" aria-label="Close">&#10005;</button>
@@ -277,9 +349,9 @@ for (const h of headings) {
         const tt = document.getElementById('toc-toggle');
         if (tt) {
           // Narrow screens put Contents above the article, so it starts folded.
-          if (innerWidth <= 1000) { toc.classList.add('collapsed'); tt.textContent = 'show'; }
+          if (innerWidth <= 1000) { toc.classList.add('collapsed'); tt.textContent = 'Show'; }
           tt.onclick = () => {
-            tt.textContent = toc.classList.toggle('collapsed') ? 'show' : 'hide';
+            tt.textContent = toc.classList.toggle('collapsed') ? 'Show' : 'Hide';
           };
         }
       });
