@@ -1,6 +1,6 @@
-// Where the editor's own server is (server/worker.js). Until it is deployed AT is empty, and the editor sends pull
-// requests with a GitHub token as it always has. Once it is deployed, its address goes here; emptying it goes back.
-const AT = '';
+// Where the editor's own server is (server/worker.js). With AT empty the editor goes back to sending pull
+// requests with a GitHub token.
+const AT = 'https://avium-talopedia.avium.workers.dev';
 const env = import.meta.env || {};
 /** Where saves go. Empty on the dev server unless PUBLIC_TALOPEDIA_SERVER (.env.development.local) names one. */
 export const SERVER = env.PUBLIC_TALOPEDIA_SERVER ?? (env.DEV ? '' : AT);
