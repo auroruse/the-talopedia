@@ -4,7 +4,7 @@ type: city
 nation: marskapia
 authors: [marskapia]
 infobox:
-  - { image: "https://i.ibb.co/LXWwBThQ/Sem-t-tulo-1.png", caption: "" }
+  - { image: "https://i.ibb.co/VYMndhqf/Molina.png", caption: "" }
   - { image: "https://i.ibb.co/9HqhP3dp/Molina.png", caption: "Flag" }
   - { image: "https://i.ibb.co/TMhVF2FV/molinacoat.png", caption: "" }
   - { image: "https://i.ibb.co/5xzzKY5J/MOLINALOC.png", caption: "Location" }
