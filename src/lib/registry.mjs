@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { slugTitle } from './slug-title.mjs';
 import { categoryOf, retired } from './categories.mjs';
+import { atlasTable, hasAtlas } from './atlas.mjs';
 
 const ROOT = path.resolve('src/content');
 const BASE = (process.env.BASE_PATH || '/').replace(/\/+$/, '');
@@ -35,14 +36,20 @@ function scanArticles() {
   return out;
 }
 
-// A nation has a portal when its portal file exists. Kept as a flag in nations.yaml it went
-// stale whenever the wiki editor made a portal, since the editor cannot touch that file.
+// The nations are the Avium Map's: each row of its nations.tsv with a SLUG is a nation here, under that address.
+// One that no longer exists is in former-nations.yaml, kept for the flags and names on the pages of its history.
+// A nation has a portal when its portal file exists.
 function scanNations() {
-  const f = path.join(ROOT, 'data/nations.yaml');
-  if (!fs.existsSync(f)) return [];
-  return (parseYaml(fs.readFileSync(f, 'utf8')) || []).map((n) => ({
-    ...n, portal: fs.existsSync(path.join(ROOT, 'portals', n.id + '.md')),
+  if (!hasAtlas()) throw new Error('No map data: run node scripts/map-data.mjs');
+  const rows = atlasTable('nations.tsv');
+  // A map from before the SLUG column would leave the site with no nations at all, and no error to say why.
+  if (!rows.length || !('SLUG' in rows[0])) throw new Error('The map data has no SLUG column: push the Avium Map first');
+  const now = rows.filter((r) => r.SLUG).map((r) => ({
+    id: r.SLUG, name: r['COMMON NAME'], adjective: r.ADJECTIVE || undefined, continent: r.CONTINENT, flag: r.FLAG || undefined, code: r['ALPHA-3 CODE'],
   }));
+  const f = path.join(ROOT, 'data/former-nations.yaml');
+  const gone = (fs.existsSync(f) ? parseYaml(fs.readFileSync(f, 'utf8')) || [] : []).map((n) => ({ ...n, former: true }));
+  return [...now, ...gone].map((n) => ({ ...n, portal: fs.existsSync(path.join(ROOT, 'portals', n.id + '.md')) }));
 }
 
 function load() {
@@ -52,7 +59,9 @@ function load() {
 }
 
 export const articles = () => load().articles;
-export const nations = () => load().nations;
+/** The nations that exist. */
+export const nations = () => load().nations.filter((n) => !n.former);
+/** A nation by its address, one that no longer exists included, for its flag and its name. */
 export const nation = (id) => load().nations.find((n) => n.id === id) || null;
 
 export function navbox(id) {

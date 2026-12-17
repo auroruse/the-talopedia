@@ -1,0 +1,6 @@
+# Nations that no longer exist. They are not listed as nations anywhere, but their flags and names still
+# stand on the pages of their history (a war's belligerents, a cup's old winners). The nations that do exist
+# come from the Avium Map's nations.tsv, rows with a SLUG; src/lib/registry.mjs reads both.
+- { id: livonia, name: Livonia, adjective: Livonian, continent: Evria, flag: /assets/flags/livonia.png, into: alemannia }
+- { id: nordmark, name: Nordmark, adjective: Nordmarker, continent: Evria, into: alemannia }
+- { id: turulia, name: Turulia, adjective: Turulian, continent: Evria, flag: /assets/flags/turulia.png, into: cortesia }

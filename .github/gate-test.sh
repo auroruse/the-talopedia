@@ -91,8 +91,8 @@ run wait  SwiftorArrow      "'adds' a picture that is already on main"
 print "everything that is not a page"
 start; print "# x" >> README.md; commit
 run wait  SwiftorArrow      "the readme"
-start; print "# x" >> src/content/data/nations.yaml; commit
-run wait  auroruse          "the nations table, even for the admin"
+start; print "# x" >> src/content/data/former-nations.yaml; commit
+run wait  auroruse          "the former nations, even for the admin"
 start; git rm -q src/content/articles/hephae.md; commit
 run wait  SwiftorArrow      "deleting a communal page"
 

@@ -5,7 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { FILES } from '../src/lib/map-data.mjs';
+import { FILES } from '../src/lib/atlas.mjs';
 
 const SIBLING = path.resolve('../avium-atlas/src/data');
 const OUT = path.resolve('.map-data');

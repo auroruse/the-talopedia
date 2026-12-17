@@ -16,17 +16,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { nations } from './registry.mjs';
 import { renderInline, esc } from './inline.mjs';
+import { atlasDir, atlasTable, FILES } from './atlas.mjs';
 
-const SIBLING = path.resolve('../avium-atlas/src/data');
-const FETCHED = path.resolve('.map-data');
-export const FILES = ['nations.tsv', 'cities.tsv', 'areas.json'];
+export { FILES };
 
 // Renamed on the site and not yet on the map: the map's name and the current one.
 const RENAMED = { Mizuho: 'Iriria', 'Hōrai': 'Shashanka', 'Ryūgu': 'Dar Hadid' };
 // The flag a dependency already has on the site under another name.
 const FLAG_OF = { 'napolyon-bonparterre-islands': 'bonparterre-islands' };
 
-const dir = () => (fs.existsSync(path.join(SIBLING, 'nations.tsv')) ? SIBLING : FETCHED);
+const dir = atlasDir;
 const num = (s) => {
   const n = parseFloat(String(s ?? '').replace(/[,%$]/g, ''));
   return Number.isFinite(n) ? n : null;
@@ -34,11 +33,7 @@ const num = (s) => {
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const slugify = (s) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-function tsv(file) {
-  const [head, ...lines] = fs.readFileSync(file, 'utf8').trim().split('\n');
-  const keys = head.split('\t');
-  return lines.map((l) => Object.fromEntries(l.split('\t').map((v, i) => [keys[i], v.trim()])));
-}
+const tsv = (file) => atlasTable(path.basename(file));
 
 let cache = { at: 0, rows: null };
 const TTL = process.env.NODE_ENV === 'production' ? Infinity : 1500;
