@@ -31,7 +31,7 @@ infobox:
   - { label: "Literacy Rate", value: "15.6%" }
 ---
 
-**Molina** (mow-LEE-nah) is the capital and largest city of [[Marskapia]]. It is located within Central District and it has a population of 4 million people. Molina is the cultural, economical and political center of Marskapia as a whole, bearing the nation's most important institutions. The city's Municipal government is composed by a Prefect and a Chamber of Councilors, the Councilors are elected by the people every 5 years, and the Councilors are responsible for appointing the city's prefect for the next quinquennium.
+**Molina** (mow-LEE-nah) is the capital and largest city of [[marskapia]] It is located within Central District and it has a population of 4 million people. Molina is the cultural, economical and political center of Marskapia as a whole, bearing the nation's most important institutions. The city's Municipal government is composed by a Prefect and a Chamber of Councilors, the Councilors are elected by the people every 5 years, and the Councilors are responsible for appointing the city's prefect for the next quinquennium.
 
 ## Etymology
 
