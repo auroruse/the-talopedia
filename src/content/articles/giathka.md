@@ -12,7 +12,7 @@ infobox:
   - label: "Motto"
     value:
       - "\"Čelovek grešil od časa kada sotvorih Boga da oprosti im grehe.\""
-      - "\"Man has sinned since they invented God to forgive them for it..\""
+      - "\"Man has sinned since they invented God to forgive them for it.\""
   - label: "Anthem"
     value:
       - "[O veličestvena Respublikav!](https://www.youtube.com/watch?v=k3IQC3HCg-w)"
@@ -90,17 +90,29 @@ Glorinna subsequently subjugated Xerhnem, crowning king Tömür Yengišähär as
 
 The Meshkavits dynasty would rule peacefully until 1932, when a revolution installed Ivan Tarnovetsky as supreme leader and turned Giathka into a republic.
 
+Since becoming a republic, Giathka has seen changes such as a rise in literacy and the end of native language use by politicians, with the powerful mostly using Rudanian.
+
 ## Military
 
-The Giathkan Armed Forces (Oružane snage Giathka) serve as the military of the Armed Republic of Giathka. It is organized into four principal branches: the Ground Forces, the Naval Forces, and the Aerial Forces. Supreme command is vested in the Grand Military Command, chaired by the Minister of Defence, who holds absolute authority as Commander-in-Chief.
+The Giathkan Armed Forces (Oružane snage Giathka) serve as the military of the Armed Republic of Giathka. It is organized into four principal branches: the Ground Forces, the Naval Forces, and the Aerial Forces. Supreme command is vested in the Grand Military Command, chaired by the Minister of Defence, who holds absolute authority as Commander-in-Chief. The vast majority of military budget is focused on building the Aerial Forces, with it recieving almost half of the national military budget.
 
 Giathka is yet to participate in a major conflict.
 
-## Government
+## Politics
+
+### Government
 
 The Giathkan government is a unitary dictatorship founded on July 11, 1932. It is headed by the Supreme Leader, who holds absolute executive authority. The government is openly anti-democratic, believing democracy to be inherently weak.
 
 The legislative function is carried out by decree, with laws and regulations issued directly by the Supreme Leader. There is no representative legislature, and political parties are banned. A state-controlled judiciary operates under the Ministry of Justice, with courts structured hierarchically on local, prefectural, and national levels. While the judiciary handles civil, criminal, and administrative matters. Judges are career bureaucrats appointed by the central government, and judicial decisions are subject to review by executive authorities in politically sensitive cases. Before 1932, the Tsar was the head of state of Giathka. After extreme hyperinflation, and the Tsar's failure to fix it, a revolution overthrew the government, abolishing democracy and the monarchy.
+
+### Subdivisions
+
+Giathka is divided into administrative regions called Oblasts. Each oblast retains the power to create its own budget plan, and pass minor laws regarding issues within the Oblast and those around it. Decisions by Oblast authorities are subject to review and VETO by the federal government, should it be deemed necessary.
+
+### Foreign Affairs
+
+Giathka's foreign affairs are run by the Minister of Foreign Affairs and the Supreme Leader. The current Minister of Foreign Affairs is Geogio Malenkov, who entered office in 1932 when Tarnovetsky took control of Giathka. Malenkov is starkly anti-monarchist, believing that the presence of a monarchy creates a god complex in the leadership. He is also anti-communist, viewing it as having the same weakness as Tarnovetsky claims democracy has (inherent weakness).
 
 ## Economy
 
@@ -114,7 +126,7 @@ Giathka's infrastructure is mainly revolved around efficiency, with housing bloc
 
 Giathka is a medium sized nation, at 1,731,481 km². It ranks #12 in the world in terms of land area, and 38th in terms of population density. Summers can range from 30**°** to 40°C, with winters ranging between 9°C and 24°C.
 
-Giathka borders Perovska and Rudania to the north, and the Himalayan sea to the east.
+Giathka borders Perovska and Rudania to the north, Zephran to the south, and the Himalayan sea to the east.
 
 ## Demographics
 
