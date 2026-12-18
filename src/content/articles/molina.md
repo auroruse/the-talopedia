@@ -13,8 +13,8 @@ infobox:
       - "*Libertas quæ sera tamen*"
       - "\"Freedom albeit late\""
   - { section: "Geography" }
-  - { label: "Country", value: "[[Marskapia]]" }
-  - { label: "Region", value: "[[Evria]]" }
+  - { label: "Country", value: "[[marskapia]]" }
+  - { label: "Region", value: "[[evria]]" }
   - { label: "Prefecture", value: "Prefecture of Molina" }
   - { section: "Administration" }
   - { label: "Body", value: "Chamber of Councilors" }
