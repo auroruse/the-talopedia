@@ -136,7 +136,7 @@ This list displays the 150 companies in the 1934 Nikkei 150, which the Nikkei Da
 <tr><td>92</td><td>Hanabusa Sugar<br><small>花房製糖</small><br><small>*Hanabusa Seitō*</small></td><td>Sugar</td><td>9,494</td><td>11,460</td><td>14,900</td><td>[[shiwane]]</td><td>–</td></tr>
 <tr><td>93</td><td>Suzuran Spinning<br><small>鈴蘭紡績</small><br><small>*Suzuran Bōseki*</small></td><td>Cotton spinning</td><td>9,387</td><td>8,471</td><td>37,300</td><td>Hakkōran</td><td>–</td></tr>
 <tr><td>94</td><td>Bank of Hōrai<br><small>蓬莱銀行</small><br><small>*Hōrai Ginkō*</small></td><td>Banking</td><td>9,353</td><td>133,100</td><td>6,440</td><td>Tsubayo</td><td>–</td></tr>
-<tr><td>95</td><td>Kōrin Kyōeiken Development Corporation<br><small>光輪共栄圏開発</small><br><small>*Kōrin Kyōeiken Kaihatsu*</small></td><td>Colonial development</td><td>9,327</td><td>123,100</td><td>9,170</td><td>Shinkeisei</td><td>–</td></tr>
+<tr><td>95</td><td>Kōrin Kyōeiken Development Corporation<br><small>光輪共栄圏開発</small><br><small>*Kōrin Kyōeiken Kaihatsu*</small></td><td>Colonial development</td><td>9,327</td><td>123,100</td><td>9,170</td><td>Hikusa</td><td>–</td></tr>
 <tr><td>96</td><td>Mikuriya Smelting<br><small>御厨製錬</small><br><small>*Mikuriya Seiren*</small></td><td>Mining</td><td>9,202</td><td>15,910</td><td>47,600</td><td>[[hyotanjima|Hyōtanjima]]</td><td>Izumiya</td></tr>
 <tr><td>97</td><td>Kasumiya<br><small>霞屋</small><br><small>*Kasumiya*</small></td><td>Retail</td><td>9,181</td><td>9,060</td><td>15,800</td><td>Shinkeisei</td><td>–</td></tr>
 <tr><td>98</td><td>Nikaidō Savings Bank<br><small>二階堂貯蓄銀行</small><br><small>*Nikaidō Chochiku Ginkō*</small></td><td>Banking</td><td>9,168</td><td>138,800</td><td>6,650</td><td>Shinkeisei</td><td>Nikaidō</td></tr>
