@@ -11,8 +11,8 @@ infobox:
   - { image: "https://i.ibb.co/gshpkjP/Marskapia-MApa.png", caption: "Location of Marskapia" }
   - label: "Motto"
     value:
-      - "*Unia tra lu Popel*"
-      - "\"Union amongst the People\""
+      - "*Fortuna subridi un audacial*"
+      - "\"Fornute smiles upon the brave\""
   - label: "Anthem"
     value:
       - "*Imnu Naziunel*"
