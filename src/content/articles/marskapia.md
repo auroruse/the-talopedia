@@ -12,7 +12,7 @@ infobox:
   - label: "Motto"
     value:
       - "*Fortuna subridi un audacial*"
-      - "\"Fornute smiles upon the brave\""
+      - "\"Fortune smiles upon the brave\""
   - label: "Anthem"
     value:
       - "*Imnu Naziunel*"
