@@ -195,7 +195,7 @@ The northern region, stretching from Havelland through Silmarien to the former n
 
 Forests cover large parts of the Alps, the Silver Forest, the Bairathian Forest, the Valdorian Forest, and the central Alemannian Uplands, while extensive agricultural plains characterize the East Alemannian Lowlands, the Hollmarien polders, the Danau Basin, and the fertile lowlands of Valdoria and Dravia. Major urban centers are concentrated along rivers, coasts, and historic trade routes, where favorable geographic location has fostered industrialization, maritime trade, and dense population. Mountainous regions are comparatively sparsely populated and primarily serve forestry, hydropower, tourism, and alpine agriculture.
 
-Alemannia also administers several overseas territories and peripheral island territories that do not belong to the mainland regions, such as Divia, Neuhollmar, Kogelland, Kienam, the Dämmerungs Islands, the Sankt Gerold Island, the Island of Hochbrunn-am-Saharameer, the Gonenitic Islands and the Andam Islands.
+Alemannia also administers several overseas territories and peripheral island territories that do not belong to the mainland regions, such as Divia, Neuhollmar, Kogelland, Neuwarnow, the Dämmerungs Islands, the Sankt Gerold Island, the Island of Hochbrunn-am-Saharameer, the Prinz Ruprecht Islands and the Andam Islands.
 
 ### Climate
 
