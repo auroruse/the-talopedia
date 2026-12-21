@@ -49,7 +49,7 @@ infobox:
   - { label: "Alpha-3 Code", value: "msk" }
 ---
 
-**Marskapia**, officially the **Democratic Republic of Marskapia** (marskapian: *Demokratikarepubblika di Marskapia*) is a country localized in western [[evria]], occupying the entirety of the [[alogian peninsula]].  It borders [[barbary]] to the east, the [[acadian sea]] to the north and the [[sahara sea]] to the south. [[molina]] is its capital and largest city. With a population of 37 million people, Marskapia is the 36th most populated country in the world. Its land area, comprising an area of 356,582 km², makes Marskapia the 49th biggest country in the world.
+**Marskapia**, officially the **Democratic Republic of Marskapia** (marskapian: *Demokratikarepubblika di Marskapia*) is a country in western [[evria]], occupying the entirety of the [[alogian peninsula]].  It borders [[barbary]] to the east, the [[acadian sea]] to the north and the [[sahara sea]] to the south. [[molina]] is its capital and largest city. With a population of 37 million people, Marskapia is the 36th most populated country in the world. Its land area, comprising an area of 356,582 km², makes Marskapia the 49th biggest country in the world.
 
 Marskapia is divided into 24 states (*statel*) and 1 central district (*distritu centrale*), which works as its own administrative region. The states don't work as federal entities due to the unitary nature of the republic, their power comes from the central government with no sovereignty of their own.
 
