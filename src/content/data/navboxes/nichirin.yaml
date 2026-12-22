@@ -9,10 +9,10 @@ groups:
       - label: "Prehistory"
         dates: "14000 BCE–189 CE"
         items:
-          - "nawame-period"
+          - "nawame-period|Nawame Period"
           - "age-of-the-kami"
           - "  kuniyuzuri"
-          - "  descent-onto-soten"
+          - "  descent-onto-soten|Descent Onto Soten"
           - "hinode-period|Hinode period"
           - "  war-of-the-hundred-chiefdoms"
       - label: "Imperial"
@@ -74,14 +74,14 @@ groups:
       - label: "Military"
         items:
           - "shogunate-armed-forces"
-          - "seele"
+          - "seele|Seele"
   - label: "Economy"
     rows:
       - items:
-          - "list-of-notable-nichirian-companies"
+          - "list-of-notable-nichirian-companies|List of Notable Nichirian Companies"
       - label: "“Big Four” Zaibatsu"
         items:
-          - "tsukumo"
+          - "tsukumo-group|Tsukumo"
           - "echigoya"
           - "izumiya"
           - "nikaido"
@@ -95,8 +95,10 @@ groups:
           - "rensei-islands"
           - "karafuto"
           - "northern-kurile-islands"
-          - "shashanka|Aureate Dominion of Shashanka"
-          - "kinshu|Aureate Dominion of Kinshū"
+          - "kinshu|Kinshū"
+          - "shashanka"
+          - "iriria"
+          - "dar-hadid"
       - label: "Elevations"
         items:
           - "greater-nichirian-alps"
@@ -147,7 +149,7 @@ groups:
           - "orkhanism"
       - label: "Sports"
         items:
-          - "nichirian-national-football-team|Nichirian national football team"
+          - "nichirin-national-football-team"
           - "nichirian-football-league-system|Nichirian football league system"
   - label: "Characters"
     rows:
@@ -160,13 +162,13 @@ groups:
         items:
           - "masashi-miyamoto"
           - "suiren-makinami"
-          - "akane-shikigami-hoffmann"
+          - "akane-shikigami-hoffmann|Akane Shikigami Hoffmann"
           - "kanade-tachibana"
       - label: "Notable Ministers"
         items:
           - "kriemhilt-von-bismarck"
           - "suzu-hibana"
-          - "kenzo-kamiya"
+          - "kenzo-kamiya|Kenzo Kamiya"
           - "izumi-shizuhata"
           - "fuka-asahina"
           - "munehiro-ogasawara"
