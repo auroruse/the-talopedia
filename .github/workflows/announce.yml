@@ -1,0 +1,31 @@
+name: Announce
+# Tells the Discord channel behind the DISCORD_WEBHOOK secret about each new article (scripts/announce.mjs), once the
+# deploy carrying it has gone through. A workflow of its own, not a job in Deploy: a push cancels a deploy under way, and
+# one cancelled after posting would be told of again by the next. With no secret it posts nothing.
+on:
+  workflow_run: { workflows: [Deploy], types: [completed], branches: [main] }
+  workflow_dispatch:
+    inputs:
+      article: { description: "Post one article to Discord to see how the message looks (its address, e.g. akane-shikigami-hoffmann)", required: true }
+permissions: { contents: read, actions: read }
+jobs:
+  announce:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, ref: "${{ github.event.workflow_run.head_sha || github.sha }}" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Tell Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          ARTICLE: ${{ inputs.article }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          SITE="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/"
+          if [ -n "$ARTICLE" ]; then node scripts/announce.mjs "$SITE" --only "$ARTICLE"; exit; fi
+          # The last deploy that went through before this one.
+          FROM=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --status success --limit 20 --json databaseId,headSha -q "[.[] | select(.databaseId < $RUN)][0].headSha // empty")
+          node scripts/announce.mjs "$SITE" --from "$FROM"

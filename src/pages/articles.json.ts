@@ -1,6 +1,22 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { ledeOf } from '../lib/inline.mjs';
+import { ledeOf, asset } from '../lib/inline.mjs';
+import { firstImage } from '../lib/featured.mjs';
+import { categoryOf } from '../lib/categories.mjs';
+import { nation } from '../lib/registry.mjs';
+
+/** What a Discord card says of a page beyond its name (scripts/announce.mjs, and Avium's Discord bot): its
+    category, its picture, and the nations on its byline. Left out when there is nothing to say. */
+const card = (e: any) => {
+  const picture = firstImage(e.data, e.body);
+  const by = (e.data.authors?.length ? e.data.authors : [e.data.nation]).map((id: string) => nation(id)).filter(Boolean);
+  return {
+    category: categoryOf(e.data.type).name,
+    ...(picture ? { picture: asset(picture) } : {}),
+    ...(by.length ? { nations: by.map((n: any) => n.name) } : {}),
+    ...(by[0]?.flag ? { flag: asset(by[0].flag) } : {}),
+  };
+};
 
 export const GET: APIRoute = async () => {
   const all = await getCollection('articles');
@@ -16,6 +32,7 @@ export const GET: APIRoute = async () => {
         type: e.data.type,
         icon: e.data.icon ?? null,
         lede: ledeOf(e.body),
+        ...card(e),
       })),
       ...portals.map((e) => ({
         slug: 'portal:' + e.id,
