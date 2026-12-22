@@ -4,7 +4,7 @@ type: character
 nation: esu
 ooc: true
 infobox:
-  - { image: "https://lh3.googleusercontent.com/d/1fwE9Vy2S-AmppF7LM9uO5KB75t4h0iQf=w2000", caption: "" }
+  - { image: "https://lh3.googleusercontent.com/d/1F5CFdbd2MRAKmRfDfn4X71jQJUEn8RBS=w2000", caption: "Portrait, c. 1935" }
   - { office: "Supreme Protector of the Unity State", term: "Incumbent | December 22nd, 1934 –" }
   - { label: "Preceded by", value: "[[archer-maine]]" }
   - { office: "Member of the Politburo", term: "October 14th, 1922 – December 22nd, 1934" }

@@ -4,7 +4,7 @@ type: character
 nation: esu
 ooc: true
 infobox:
-  - { image: "/assets/old-media/media/archer-maine-1.jpg", caption: "Official Portrait, 1934" }
+  - { image: "https://lh3.googleusercontent.com/d/1eUB5t-utgcKU1K4F1L23APf-IY7AxYFo=w2000", caption: "Portrait, c. 1927" }
   - { office: "Supreme Protector of the Unity State", term: "July 25th, 1922 - December 22nd, 1934" }
   - { label: "Preceded by", value: "*Office Established*" }
   - { label: "Succeeded by", value: "Arianne Malloran" }
@@ -38,6 +38,8 @@ Maine is a divisive figure on the world stage. While those who support him idoli
 ## Early Life
 
 Born on the 9th of June, 1888 in Midtown, Metro Regima as Archer Sisu Aalto as the only child of Markku and Leena Aalto, a Routan immigrant couple who’d moved to Elysia in search of better fortunes. Markku and Leena both worked at the biggest local newspaper, the Metropolitan, with Markku working in the printing department, while his wife worked as a reporter. Being an only-child, Archer’s parents did everything in their power to grant their son a good upbringing. He had some friends growing up, however was often bullied for his Karjanian accent when speaking Brantish, a habit he maintains to this day.
+
+<figure class="float float-right" style="width:300px"><img src="https://lh3.googleusercontent.com/d/109h6bTKEyjG9KeSF899-DIik6_w9Jyrd=w2000" alt="The Aalto family, c. 1896"><figcaption>The Aalto family, c. 1896</figcaption></figure>
 
 There is no record of the political leanings of Maine’s parents, however his father instilled within his son a strong moral code, as well as a sense of right and wrong. Archer was a keen outdoorsman and bookworm, often venturing to Axiom’s central park to read for hours on end. He also often played football with his friends, a habit which made the man a lifelong fan of the sport.  Archer would excel in a variety of subjects in school, namely history, biology and languages. After graduating from High School, he was accepted into the University of New Winscor on a scholarship. When he was 21, his mother Leena died of cardiovascular complications stemming from a lifelong undiagnosed heart disease. The death of his mother hit Archer hard, even going so far as to cause his father and him to break contact when Archer couldn’t attend her funeral. He would talk to his father only later during his time as the Supreme Protector.
 
