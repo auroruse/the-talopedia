@@ -37,11 +37,15 @@ const LIST = [
     ['Nomenclature', 'History', 'Characteristics', '- Physical Properties', '- Surface Conditions', '- Geology', 'Orbit and Rotation', 'Satellites', 'Observation']],
   ['Space', 'star', 'Star', 'celestial', 'sun giant dwarf pulsar', `
     []
-    Named after, Other Designations
-    # Observation Data: Constellation, Right Ascension, Declination, Distance, Apparent Magnitude, Absolute Magnitude
-    # Classification: Evolutionary Stage, Spectral Type, Variable Type
+    Names, Adjectives, Symbol, Named after, Other Designations
+    # Observation Data: Constellation, Right Ascension, Declination, Distance, Angular Size, Apparent Magnitude, Absolute Magnitude
+    # Classification: Evolutionary Stage, Spectral Type, Variable Type, Color Index (B-V)
     # Orbital Characteristics: Companion, Separation, Eccentricity, Orbital Period
-    # Physical Characteristics: Mass, Radius, Luminosity, Surface Temperature, Surface Gravity, Metallicity, Rotational Period, Age`,
+    # Orbit About Galactic Center: Distance to Galactic Center, Orbital Speed, Galactic Period
+    # Rotational Characteristics: Axial Tilt, North Pole Right Ascension, North Pole Declination, Rotational Period, Rotational Velocity
+    # Physical Characteristics: Age, Mass, Radius, Flattening, Surface Area, Volume, Mean Density, Surface Gravity, Moment of Inertia Factor, Escape Velocity, Luminosity, Mean Radiance
+    # Temperature: Core Temperature, Surface Temperature, Corona Temperature
+    # Composition: Metallicity, Photosphere Composition`,
     ['Nomenclature', 'Observation History', 'Characteristics', 'Evolution', 'Planetary System']],
   ['Space', 'black-hole', 'Black Hole', 'celestial', 'neutron star compact object', `
     []
