@@ -1,0 +1,19 @@
+name: Atlas
+# The build reads the Avium Atlas's nations, cities and coordinates. When the Atlas's
+# data has changed, the site is built again so the change shows here. A workflow of its
+# own, because a scheduled run of Deploy would cancel a deploy already going out.
+# It looks back three hours, as GitHub's schedules run late and are sometimes skipped.
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+permissions: { actions: write }
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/auroruse/avium-atlas/commits?path=src/data&since=$since" --jq length)
+          echo "$n changes to the Atlas's data since $since"
+          if [ "$n" -gt 0 ]; then gh workflow run deploy.yml -R "$GITHUB_REPOSITORY"; fi

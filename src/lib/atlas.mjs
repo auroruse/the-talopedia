@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const SIBLING = path.resolve('../avium-atlas/src/data');
 const FETCHED = path.resolve('.map-data');
-export const FILES = ['nations.tsv', 'cities.tsv', 'areas.json'];
+export const FILES = ['nations.tsv', 'cities.tsv', 'areas.json', 'coordinates.tsv'];
 
 export const atlasDir = () => (fs.existsSync(path.join(SIBLING, 'nations.tsv')) ? SIBLING : FETCHED);
 export const hasAtlas = () => FILES.every((f) => fs.existsSync(path.join(atlasDir(), f)));

@@ -115,26 +115,21 @@ export const hrefOf = (slug) =>
 
 /**
  * Coordinates come from the map's own coordinates.tsv, the only source for where
- * anything is. `npm run sync-coords` refreshes the vendored copy.
+ * anything is, read from the map itself as its nations are (src/lib/atlas.mjs).
  */
 let coordCache = null;
 function coordTable() {
   if (coordCache) return coordCache;
   coordCache = new Map();
-  const f = path.join(ROOT, 'data/coordinates.tsv');
-  if (!fs.existsSync(f)) return coordCache;
-  const [head, ...rows] = fs.readFileSync(f, 'utf8').trim().split('\n');
-  const col = Object.fromEntries(head.split('\t').map((h, i) => [h, i]));
-  for (const line of rows) {
-    const c = line.split('\t');
-    const name = (c[col.NAME] || '').trim();
+  for (const c of atlasTable('coordinates.tsv')) {
+    const name = c.NAME;
     if (!name) continue;
     const key = name.toLowerCase();
     const entry = {
       name,
-      kind: c[col.KIND],
-      type: c[col.TYPE],
-      position: c[col.POSITION],
+      kind: c.KIND,
+      type: c.TYPE,
+      position: c.POSITION,
     };
     // A nation label outranks a city of the same name, which is how "Nichirin"
     // resolves to the country rather than to some town called Nichirin.
