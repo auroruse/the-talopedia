@@ -2,7 +2,8 @@
 title: "Baudelairean Wars"
 nativeTitle: "Guerres Baudelairiennes"
 type: event
-nation: skjarnland
+authors: [skjarnland]
+navbox: site
 infobox:
   - { image: "https://i.imgur.com/yDaKojv.png", caption: "Battle of Bonnen" }
   - { label: "Date", value: "23 June 1810 - 14 July 1828" }

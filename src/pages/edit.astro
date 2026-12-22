@@ -3849,7 +3849,10 @@ const ADMIN = REPO.split('/')[0];
       // nation that is only choosing the navbox stays free. The dev server is the way
       // back in, and a save that moves a byline is reviewed rather than published.
       $('#pp-template').textContent = TEMPLATES.find((x) => x.id === $('#f-template').value)?.name || 'Choose';
-      const settled = !DEV && ARTICLES.some((a) => a.slug === indexKey(pageKind, slugValue()));
+      // The admin moves any byline, as the server lets them.
+      const login = session()?.login || (() => { try { return localStorage.getItem('talopedia-gh-login') || ''; } catch { return ''; } })();
+      const settled = !DEV && login.toLowerCase() !== ADMIN.toLowerCase()
+        && ARTICLES.some((a) => a.slug === indexKey(pageKind, slugValue()));
       $('#f-authors').readOnly = settled;
       $('#f-authors').title = settled ? 'Set when the page was created.' : '';
       $('#f-nation').disabled = settled && !$('#f-authors').value.trim();
@@ -5137,7 +5140,7 @@ const ADMIN = REPO.split('/')[0];
       try { if (s) localStorage.setItem(LOGIN_KEY, s.login); } catch {}
     }
     // Signed in or out from the top bar while the editor is open.
-    addEventListener('avium-session', () => { if (!$('#pub-panel').hidden) { paintAccount(); paintPublish(); } });
+    addEventListener('avium-session', () => { paintSettings(); if (!$('#pub-panel').hidden) { paintAccount(); paintPublish(); } });
 
     /* ---------- publishing ----------
        Every page with unsent edits is a change. Publish lists them: each can be left
