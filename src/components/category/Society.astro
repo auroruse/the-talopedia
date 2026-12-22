@@ -6,7 +6,7 @@ import { field, plain, yearOf, imageOf, ownerOf, firstSentence } from '../../lib
 /** Society: a column for each kind there are pages of, each page with its emblem and first sentence. */
 const { entries } = Astro.props;
 const KINDS = [['religion', 'Religions'], ['ideology', 'Ideologies'], ['ethnicity', 'Ethnic groups'],
-  ['organization', 'Organizations'], ['company', 'Companies']];
+  ['organization', 'Organizations'], ['company', 'Companies'], ['culture', 'Culture']];
 const cols = KINDS.map(([t, label]) => ({ label, list: entries.filter((e) => e.data.type === t)
   .sort((a, b) => a.data.title.localeCompare(b.data.title)) })).filter((c) => c.list.length);
 const founded = (e) => { const f = field(e, 'founded', 'established'); return f.startsWith(':date[') ? yearOf(f) : plain(f); };

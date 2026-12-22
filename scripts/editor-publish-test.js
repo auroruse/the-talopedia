@@ -29,7 +29,7 @@
     ok('the session in the address is kept, and taken out of it', localStorage.getItem('avium-session') && !location.hash, location.href);
     await publish();
     ok('opening a page is not an edit', !$('#pub-list').children.length || [...$('#pub-list').children].length === 0, $('#pub-list').textContent);
-    ok('signed in as the writer, in the top bar', $('#acct .me')?.getAttribute('aria-label') === me && $('#pub-token-row').hidden, $('#acct').textContent);
+    ok('signed in as the writer, in the top bar', $('#acct .me')?.getAttribute('aria-label') === me, $('#acct').textContent);
     $('#pub-x').click();
     type(paras()[0], ' Added by the test.'); await sleep(700);
     await publish();

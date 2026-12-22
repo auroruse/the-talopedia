@@ -5,5 +5,3 @@ b.
 i.
 # A navbox breadcrumb, shown as an example of what goes in the field.
 [[portal:nichirin|Portal:Nichirin]] • [[nichirin|Overview]]
-# The token box's sample, the start every GitHub token has.
-ghp_…

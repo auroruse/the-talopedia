@@ -1,0 +1,17 @@
+---
+import { url } from '../../lib/registry.mjs';
+import { asset } from '../../lib/inline.mjs';
+import { imageOf } from '../../lib/sidebar.mjs';
+
+/** The pages of a category that its own view has no place for, by title, under one heading. */
+const { title, list } = Astro.props;
+const shown = [...list].sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+{shown.length > 0 && (
+  <section class="cv-more">
+    <h2 class="cv-sec">{title}</h2>
+    <div class="cv-chips">
+      {shown.map((e) => <a class="cv-chip" href={url('/' + e.id)}>{imageOf(e) && <img src={asset(imageOf(e))} alt="" loading="lazy" />}{e.data.title}</a>)}
+    </div>
+  </section>
+)}

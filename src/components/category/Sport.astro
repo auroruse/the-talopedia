@@ -2,6 +2,7 @@
 import { url, nation } from '../../lib/registry.mjs';
 import { asset } from '../../lib/inline.mjs';
 import { field, plain, yearOf, imageOf, ownerOf } from '../../lib/sidebar.mjs';
+import More from './More.astro';
 
 /**
  * Sport: football by nation (national teams, leagues by their level on the pyramid,
@@ -87,3 +88,4 @@ const racesAt = (course) => of('horse-race').filter((r) => {
     </table>
   </>
 )}
+<More title="Clubs, Stadiums and More" list={of('sport')} />

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 
 // The byline a page carries, which is who may edit it once it exists. Same reading as
-// .github/gate.mjs: `authors` when it is set, `nation` when it is not.
+// src/lib/saving.mjs: `authors` when it is set, `nation` when it is not.
 const credit = (d) => (d.authors?.length ? d.authors : d.nation ? [d.nation] : []);
 
 const existing = [
@@ -38,9 +38,9 @@ const DEV = import.meta.env.DEV;
 // Which repository a contributor's work goes to. The deploy workflow passes the one
 // it is building, so a rename carries; the fallback is only for local use.
 const REPO = process.env.GITHUB_REPO || 'auroruse/the-talopedia';
-// Which nation a GitHub account writes for, so the editor can say whether a push will
-// merge itself or wait. The owner of the repository is exempt from the byline rule,
-// the same way .github/gate.mjs exempts them.
+// Which nation a GitHub account writes for, so the editor can say whether a page will go
+// live or wait for review. The owner of the repository is exempt from the byline rule, as
+// the server exempts them.
 const NATION_OF = Object.fromEntries(Object.entries(ACCOUNT_OF).map(([n, a]) => [a, n]));
 const ADMIN = REPO.split('/')[0];
 ---
@@ -327,6 +327,10 @@ const ADMIN = REPO.split('/')[0];
           <span class="pp-k">Breadcrumb</span>
           <input id="f-crumb" type="text" placeholder="[[portal:nichirin|Portal:Nichirin]] • [[nichirin|Overview]]" />
         </div>
+        <div class="pp-row" id="template-field">
+          <span class="pp-k">Template</span>
+          <span class="pp-v"><input id="f-template" type="hidden" /><button class="pp-add" id="pp-template" type="button">Choose</button></span>
+        </div>
         <div class="pp-row" id="type-field">
           <span class="pp-k">Type</span>
           <select id="f-type">{ARTICLE_TYPES.map((t) => <option value={t}>{t[0].toUpperCase() + t.slice(1).replace(/-/g, ' ')}</option>)}</select>
@@ -423,16 +427,6 @@ const ADMIN = REPO.split('/')[0];
           <h3>Sent</h3>
           <div id="pub-sent"></div>
         </div>
-        <div class="pub-token" id="pub-token-row">
-          <span class="pt-k">GitHub Token</span>
-          <span class="pt-set" id="pt-set">Saved<button id="pub-forget" class="pt-link" type="button">Forget</button></span>
-          <span class="pt-new" id="pt-new">
-            <input id="pub-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" />
-          </span>
-          <button id="pt-how" class="pub-ico pt-help" type="button" title="GitHub Token Help" aria-label="GitHub Token Help">
-            <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.4"/><path d="M8 11.6v.1"/></svg>
-          </button>
-        </div>
         <p class="pub-status" id="pub-status"></p>
         <div class="pub-foot">
           <button id="pub-close" type="button">Close</button>
@@ -451,30 +445,6 @@ const ADMIN = REPO.split('/')[0];
         </div>
       </div>
     </div>
-
-    {/* labels-off: the token route's guide, which goes with it */}
-    <div class="pub-back guide-back" id="pub-help" hidden>
-      <div class="pub guide">
-        <div class="pub-head"><h2>GitHub Token</h2><button id="guide-x" class="pub-ico" type="button" title="Close"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
-        <p class="guide-lead">Publishing opens a pull request on GitHub under your account. The token is what lets the editor do that. You make it once.</p>
-        <ol class="guide-steps">
-          <li><span>Open GitHub's token page. Sign in if it asks.</span>
-            <a id="pub-make" class="guide-go" href="#" target="_blank" rel="noopener">Open Token Page</a></li>
-          <li><span>The name and the <b>public_repo</b> box are already filled in. Leave every other box empty.</span></li>
-          <li><span>Pick any expiry. When it runs out, make a new token the same way.</span></li>
-          <li><span>Press <b>Generate token</b> at the bottom of the page.</span></li>
-          <li><span>Copy the token. It starts with <code>ghp_</code>, and GitHub shows it only once.</span></li>
-          <li><span>Paste it into the GitHub Token box here.</span></li>
-        </ol>
-        <dl class="guide-notes">
-          <dt>Where it is kept</dt><dd>In this browser only. It is sent to GitHub and nowhere else. Forget removes it.</dd>
-          <dt>No GitHub account</dt><dd>Make one at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</dd>
-          <dt>Review</dt><dd>Your edits go live by themselves once your account is linked to your nation. Until then, and for pages that are not your nation's alone, they wait for review.</dd>
-        </dl>
-        <div class="pub-foot"><button id="guide-close" type="button" class="go">Done</button></div>
-      </div>
-    </div>
-    {/* labels-on */}
 
     <div class="pub-back" id="move-panel" hidden>
       <div class="pub mv">
@@ -514,7 +484,7 @@ const ADMIN = REPO.split('/')[0];
     const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
     const q = (s) => '"' + String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
     // Quotes too: every caller puts this inside an attribute somewhere, and a page that
-    // closed one could run code in the tab holding the writer's GitHub token.
+    // closed one could run code in the tab holding the writer's session.
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
     // What is open: an article, a nation portal, or a navbox. Each lives in its own
@@ -525,10 +495,10 @@ const ADMIN = REPO.split('/')[0];
     // the published site this is the only thing that knows a portal is filed under its
     // nation rather than under "Portal:Nichirin".
     let pageSlug = '';
-    // The commit of main the open page was read from. It goes out with every commit as
-    // a Based-on line, and the auto-merge merges against it: a writer whose copy is
-    // behind main then neither collides with what landed since nor quietly undoes it.
-    // Empty where it cannot be known (a file opened from disk), which merges the old way.
+    // The commit of main the open page was read from. It goes with every save, and the
+    // server merges against it: a writer whose copy is behind main then neither collides
+    // with what landed since nor quietly undoes it. Empty where it cannot be known (a
+    // file opened from disk).
     let loadedFrom = '';
     // The title and the text the open page had when it was loaded. Saving under the
     // same file name with a different title is how an article gets used as a template
@@ -608,7 +578,7 @@ const ADMIN = REPO.split('/')[0];
       const style = size > 0 ? ` style="width:${size}px;height:auto"` : '';
       // The argument arrives escaped from the markdown and raw from a token already on the
       // page, so only what could close the attribute or open a tag is touched here: a path
-      // written as x" onerror="... would otherwise run in the tab that holds the token.
+      // written as x" onerror="... would otherwise run in the tab that holds the session.
       const lite = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       return src
         ? `<img class="tok ico${size > 0 ? ' sized' : ''}${sym}" data-tok="${kind}" data-slug="${esc(arg)}" src="${lite(src)}"${style} alt="" contenteditable="false">`
@@ -1856,6 +1826,7 @@ const ADMIN = REPO.split('/')[0];
     function block(kind, data = {}) {
       const b = el('div', `blk blk-${kind}`);
       b.dataset.kind = kind;
+      if (data.stub) b.dataset.stub = 'true';
       b.append(el('span', 'blk-tag', LABEL[kind] || kind));
 
       if (kind in TEXT) {
@@ -3243,7 +3214,7 @@ const ADMIN = REPO.split('/')[0];
           };
         }
         const dates = kind === 'subsection' ? b.querySelector('.blk-dates')?.value.trim() : '';
-        return { kind, text: htmlToMd(b.querySelector('.ce')).trim(), ...(dates && { dates }) };
+        return { kind, text: htmlToMd(b.querySelector('.ce')).trim(), ...(dates && { dates }), ...(b.dataset.stub && { stub: true }) };
       });
     }
 
@@ -3459,6 +3430,18 @@ const ADMIN = REPO.split('/')[0];
 
     /** The blocks of the article body alone, as markdown. A portal page has the
         same body and none of the frontmatter, so both callers share this. */
+    const RANK = { section: 1, subsection: 2, subsubsection: 3 };
+    /** Whether a block holds anything a reader would see. */
+    const holds = (b) => !!(b.text || b.src || b.rows?.length || b.items?.some((i) => (typeof i === 'string' ? i : i.src)));
+    /** The blocks that go on the page: all but a template's headings with nothing written under them. */
+    const written = (blocks) => blocks.filter((b, i) => {
+      if (!b.stub) return true;
+      for (const n of blocks.slice(i + 1)) {
+        if (RANK[n.kind] <= RANK[b.kind]) return false;
+        if (!n.stub && holds(n)) return true;
+      }
+      return false;
+    });
     function bodyMarkdown(blocks) {
       const fig = (i) => {
         const alt = (i.caption || '').replace(/"/g, '&quot;');
@@ -3466,7 +3449,7 @@ const ADMIN = REPO.split('/')[0];
         const cls = i.ratio ? ` class="r-${i.ratio}"` : '';
         return `<figure${cls}${style}><img src="${i.src}" alt="${alt}"><figcaption>${i.caption}</figcaption></figure>`;
       };
-      return readBody(blocks).map((b) => {
+      return written(readBody(blocks)).map((b) => {
         if (b.kind === 'section') return '## ' + b.text;
         if (b.kind === 'subsection') return '### ' + b.text;
         if (b.kind === 'subsubsection') return '#### ' + b.text;
@@ -3683,7 +3666,7 @@ const ADMIN = REPO.split('/')[0];
       const [n, unit] = s < 3600 ? [s / 60, 'minute'] : s < 86400 ? [s / 3600, 'hour'] : [s / 86400, 'day'];
       return new Intl.RelativeTimeFormat('en', { numeric: 'always' }).format(-Math.floor(n), unit);
     };
-    const fields = ['#f-title', '#f-boxtitle', '#f-native', '#f-romaji', '#f-type', '#f-nation', '#f-icon',
+    const fields = ['#f-title', '#f-boxtitle', '#f-native', '#f-romaji', '#f-template', '#f-type', '#f-nation', '#f-icon',
       '#f-authors', '#f-coords', '#f-banner', '#f-welcome', '#f-crumb'];
     const snapshot = () => ({
       meta: Object.fromEntries(fields.map((f) => [f, $(f).value])),
@@ -3861,14 +3844,15 @@ const ADMIN = REPO.split('/')[0];
       const art = pageKind === 'article', portal = pageKind === 'portal', nav = pageKind === 'navbox';
       for (const [id, on] of [
         ['#banner-field', portal], ['#welcome-field', portal], ['#crumb-field', nav],
-        ['#type-field', art], ['#authors-field', art],
+        ['#template-field', art], ['#type-field', art], ['#authors-field', art],
         ['#nation-field', !nav],
       ]) $(id).hidden = !on;
       // The byline says who may edit the page once it exists, so it stops being
       // editable once the page does. `authors` carries the byline when it is set and
       // `nation` carries it when it is not, so whichever one is holding it locks; a
       // nation that is only choosing the navbox stays free. The dev server is the way
-      // back in, and a pull request that moves a byline is reviewed rather than merged.
+      // back in, and a save that moves a byline is reviewed rather than published.
+      $('#pp-template').textContent = TEMPLATES.find((x) => x.id === $('#f-template').value)?.name || 'Choose';
       const settled = !DEV && ARTICLES.some((a) => a.slug === indexKey(pageKind, slugValue()));
       $('#f-authors').readOnly = settled;
       $('#f-authors').title = settled ? 'Set when the page was created.' : '';
@@ -4135,6 +4119,7 @@ const ADMIN = REPO.split('/')[0];
       $('#f-boxtitle').value = data.sidebarTitle || '';
       $('#f-native').value = [].concat(data.nativeTitle ?? []).join('\n');
       $('#f-romaji').value = [].concat(data.romaji ?? []).join('\n');
+      $('#f-template').value = '';
       $('#f-type').value = data.type || 'overview';
       $('#f-nation').value = data.nation || '';
       $('#f-icon').value = data.icon || '';
@@ -4521,11 +4506,73 @@ const ADMIN = REPO.split('/')[0];
       });
     }
 
-    $('#f-type').onchange = async () => {
-      if (ib.querySelector('tr[data-kind]') && !await ask('Replace Sidebar', 'Replace')) return;
-      setInfobox(TEMPLATES[$('#f-type').value] || []);
+    /* ---------- templates ---------- */
+    const some = (v) => (Array.isArray(v) ? v.length : v != null && v !== '');
+    /** Whether a sidebar row holds anything a writer put there. */
+    const inked = (r) => (r.pair ? r.pair.some((c) => c.items.length)
+      : r.images ? r.images.some((i) => i.src) : r.image != null ? !!r.image
+      : r.office != null ? !!(r.office || r.term) : r.section == null && some(r.value));
+    /**
+     * A template's rows with what the sidebar already says put into them. A row goes to
+     * the template's row of the same name, "Total" under "Area" apart from "Total" under
+     * "Population"; whatever has no row there keeps its own, in the section it was in.
+     * Nothing written is lost by choosing a template.
+     */
+    function fitRows(rows, template) {
+      const keyed = (list) => {
+        let over = '', head = '';
+        return list.map((r) => {
+          if (r.section != null) { head = r.section; over = ''; }
+          else if (r.label != null && !r.sub) over = r.label;
+          const key = r.label != null ? `${r.sub ? over + '/' : ''}${r.label}`
+            : r.pair ? `pair:${head}` : r.image != null || r.images ? 'image'
+            : r.office != null ? 'office' : r.section != null ? '' : `value:${head}`;
+          return { r, head, over, key: key.toLowerCase() };
+        });
+      };
+      const have = keyed(rows).filter((x) => inked(x.r));
+      const out = keyed(template).map((t) => {
+        const k = t.key ? have.findIndex((x) => x.key === t.key) : -1;
+        return k < 0 ? t.r : have.splice(k, 1)[0].r;
+      });
+      // A row the template has no place for joins the section it was under, before the next
+      // one begins, or brings its section along. One under no section stays above them all.
+      for (const x of have) {
+        let from = 0;
+        if (x.head) {
+          from = out.findIndex((r) => r.section === x.head) + 1;
+          if (!from) { out.push({ section: x.head }); from = out.length; }
+        }
+        const next = out.findIndex((r, k) => k >= from && r.section != null);
+        let at = next < 0 ? out.length : next;
+        if (x.r.sub && x.over) {
+          let k = out.findIndex((r, n) => n >= from && n < at && !r.sub && r.label === x.over);
+          if (k < 0) { out.splice(at, 0, { label: x.over, value: '' }); k = at; }
+          for (at = k + 1; out[at]?.sub;) at++;
+        }
+        out.splice(at, 0, x.r);
+      }
+      return out;
+    }
+    /** The sidebar a page of a type begins with, before a template is chosen. */
+    const rowsFor = (type) => (TEMPLATES.find((x) => x.id === type) || TEMPLATES.find((x) => x.type === type)).rows;
+    /** Put a template on the page: its type, its sidebar, and on an unwritten page its headings. */
+    function useTemplate(t) {
+      $('#f-template').value = t.id;
+      $('#f-type').value = t.type;
+      setInfobox(fitRows(readInfobox(), t.rows));
+      if (t.rows.length) $('#f-sidebar-on').checked = true;
+      if (!readBody().some((b) => !b.stub && holds(b))) {
+        body.replaceChildren(block('para'));
+        for (const h of t.heads) {
+          const under = h.startsWith('- ');
+          body.append(block(under ? 'subsection' : 'section', { text: under ? h.slice(2) : h, stub: true }), block('para'));
+        }
+      }
+      paintSettings();
       sync();
-    };
+    }
+    $('#pp-template').onclick = (e) => { e.stopPropagation(); templatePick(e.currentTarget); };
     /** Clear the desk and start a page of the given kind. */
     function blank(kind, slug = '') {
       keep();
@@ -4538,10 +4585,11 @@ const ADMIN = REPO.split('/')[0];
       $('#f-sidebar-on').checked = true;
       $('#canvas-title').textContent = '';
       setSlug(slug); slugTouched = !!slug;
-      setInfobox(kind === 'article' ? (TEMPLATES[$('#f-type').value] || []) : []);
+      setInfobox([]);
       body.innerHTML = '';
       // A portal has no body at all; a navbox opens on its first heading.
-      if (kind === 'article') body.append(block('para'));
+      // The headings come with a template somebody chooses, never with a page just begun.
+      if (kind === 'article') { setInfobox(rowsFor($('#f-type').value)); body.append(block('para')); }
       else if (kind === 'navbox') body.append(block('section'));
       // A portal or navbox is named after its nation, so the slug is the nation id.
       if (slug && kind !== 'article') {
@@ -4566,7 +4614,7 @@ const ADMIN = REPO.split('/')[0];
 
     // The page being left keeps its draft, so starting another throws nothing away.
     const NEW = { '#new': 'article', '#new-portal': 'portal', '#new-navbox': 'navbox' };
-    for (const [id, kind] of Object.entries(NEW)) $(id).onclick = () => blank(kind);
+    for (const [id, kind] of Object.entries(NEW)) $(id).onclick = () => { blank(kind); showDetails(true); };
 
     // The nation is what a portal or a navbox is filed under, so it names the file.
     $('#f-nation').addEventListener('change', () => {
@@ -4615,43 +4663,10 @@ const ADMIN = REPO.split('/')[0];
       saveAs(zip(entries), `${stem}.zip`);
       flash(`Downloaded, ${used.length} ${used.length === 1 ? 'Image' : 'Images'}`);
     }
-    /* ---------- publish: a pull request, straight from the browser ----------
-       api.github.com allows cross-origin calls, so the whole flow runs here with no
-       server of any kind. A contributor without push access gets a fork first. */
+    /* ---------- publish ---------- */
 
-    const GH = 'https://api.github.com';
-    const TOKEN_KEY = 'talopedia-gh-token';
-    const token = {
-      get: () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } },
-      set: (v) => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch {} },
-    };
-
-    async function gh(path, opts = {}) {
-      const r = await fetch(path.startsWith('http') ? path : GH + path, {
-        ...opts,
-        headers: {
-          accept: 'application/vnd.github+json',
-          authorization: `Bearer ${token.get()}`,
-          ...(opts.body ? { 'content-type': 'application/json' } : {}),
-          ...opts.headers,
-        },
-      });
-      const text = await r.text();
-      const data = text ? JSON.parse(text) : {};
-      if (!r.ok) {
-        const where = path.replace(GH, '').split('?')[0];
-        // GitHub's own wording says nothing about which permission is missing, and the
-        // cause is nearly always one of two things, so name whichever it is.
-        const msg = data.message || '';
-        const why = /Bad credentials/i.test(msg)
-          ? '. The token is wrong or has expired'
-          : /not accessible|Not Found|Resource not accessible/i.test(msg)
-          ? '. The token is missing the public_repo scope'
-          : '';
-        throw new Error(`${msg || r.statusText} (${opts.method || 'GET'} ${where})${why}.`);
-      }
-      return data;
-    }
+    // The editor once sent work with a GitHub token of the writer's own, kept in the browser.
+    try { localStorage.removeItem('talopedia-gh-token'); } catch {}
 
     /** base64 of a byte array, in chunks: spreading a whole file blows the call stack. */
     function b64(bytes) {
@@ -4661,32 +4676,12 @@ const ADMIN = REPO.split('/')[0];
       }
       return btoa(out);
     }
-    const b64text = (s) => b64(new TextEncoder().encode(s));
-
-    /** Where this page belongs in the repository. */
-    function targetPath(slug) {
-      if (pageKind === 'portal') return `src/content/portals/${slug}.md`;
-      if (pageKind === 'navbox') return `src/content/data/navboxes/${slug}.yaml`;
-      return `src/content/articles/${slug}.md`;
-    }
 
     /** How far a publish has got, in its panel. What went wrong is a notice. */
     const pubSay = (msg, bad = false) => {
       $('#pub-status').textContent = bad ? '' : msg;
       if (bad) flash(msg, true);
     };
-
-    async function putFile(repo, branch, path, contentB64, message) {
-      // An existing file needs the blob it replaces, or GitHub refuses the write.
-      let sha;
-      try {
-        sha = (await gh(`/repos/${repo}/contents/${encodeURI(path)}?ref=${branch}`)).sha;
-      } catch { /* new file */ }
-      await gh(`/repos/${repo}/contents/${encodeURI(path)}`, {
-        method: 'PUT',
-        body: JSON.stringify({ message, content: contentB64, branch, ...(sha && { sha }) }),
-      });
-    }
 
     /* ---------- reading a file back in ----------
        The editor writes a narrow slice of YAML, so it can read that slice back without
@@ -4864,6 +4859,7 @@ const ADMIN = REPO.split('/')[0];
       $('#f-boxtitle').value = data.sidebarTitle || '';
       $('#f-native').value = [].concat(data.nativeTitle ?? []).join('\n');
       $('#f-romaji').value = [].concat(data.romaji ?? []).join('\n');
+      $('#f-template').value = '';
       $('#f-type').value = data.type || 'overview';
       $('#f-nation').value = data.nation || '';
       $('#f-icon').value = data.icon || '';
@@ -4938,23 +4934,14 @@ const ADMIN = REPO.split('/')[0];
       };
     }
 
-    /** This page as a change: the file it writes, and the pictures it brings with it. */
-/**
- * The line that goes into the commit and so into the page's history. Every commit the
- * editor made before this field existed says the same thing, which made the log
- * useless for review.
- */
-    const commitMsg = (slug, summary, from) => `${slug}: ${summary || 'edit from the wiki editor'}`
-      + (from ? `\n\nBased-on: ${from}` : '');
-
     /** How a page is named in the index: bare for an article, prefixed for the rest.
         Declared rather than assigned: it is called from further up the file. */
     function indexKey(kind, slug) { return kind === 'article' ? slug : `${kind}:${slug}`; }
 
     /**
-     * The first page in a push that the workflow will not merge on its own, if there
-     * is one, so the writer is told what actually happens rather than a hopeful guess.
-     * The rule lives in .github/gate.mjs; this is the sentence of it that decides the
+     * The first page in a save that will not go live on its own, if there is one, so the
+     * writer is told what actually happens rather than a hopeful guess. The rule lives in
+     * src/lib/saving.mjs; this is the sentence of it that decides the
      * ordinary case, which is that a nation is editing a page credited to it alone.
      */
     function heldBack(changes, login) {
@@ -4963,7 +4950,7 @@ const ADMIN = REPO.split('/')[0];
       for (const c of changes) {
         const held = ARTICLES.find((a) => a.slug === indexKey(c.kind, c.slug));
         // A page not on the site yet is the writer's when it credits their own nation,
-        // which is the same test the gate puts it to.
+        // which is the same test the server puts it to.
         const by = held ? held.by : creditIn(c.markdown || '', c.kind, c.slug);
         // ...and one not on the site yet with no nation on it at all is theirs too: it
         // lands credited to their nation, which the merge writes in.
@@ -4973,7 +4960,7 @@ const ADMIN = REPO.split('/')[0];
       return null;
     }
 
-    /** Who a page's own text credits: the byline, as .github/gate.mjs reads it. */
+    /** Who a page's own text credits: the byline, as src/lib/saving.mjs reads it. */
     function creditIn(md, kind, slug) {
       if (kind === 'navbox') return slug === 'site' ? [] : [slug];
       // A portal is its nation's by its address (src/lib/saving.mjs).
@@ -4986,181 +4973,6 @@ const ADMIN = REPO.split('/')[0];
       return one ? [clean(one[1])] : [];
     }
 
-    /** What to tell the writer once the pull request is open. */
-    function sentWord(changes, login) {
-      const held = heldBack(changes, login);
-      return held ? 'For Review' : 'Sent';
-    }
-
-    /* ---------- sending them ---------- */
-
-    /** A page's text with everything the auto-merge rewrites on landing taken out, as a short hash. */
-    function pageHash(md) {
-      const t = String(md).replace(/^(nation|navbox):.*$/gm, '').replace(/[\s*]+/g, '');
-      let h = 5381;
-      for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
-      return `${t.length}:${h}`;
-    }
-
-    /**
-     * The commit a change should say it was opened from. A page sent once and then edited
-     * again is still the copy that was opened before the first send, so its Based-on line
-     * names a commit from before that send landed: for a new page, one where the page did
-     * not exist. Once the earlier pull request has landed, the commit it landed as is the
-     * copy the writer now holds, if the page there is what they sent. Where somebody else's
-     * words came in with it, the writer's copy is no commit of main's and the line is left
-     * out, which the auto-merge reads as "nearest version". Anything unknown (not landed
-     * yet, a commit that is not behind the landing) keeps what it had.
-     */
-    async function freshBase(c) {
-      const sent = sentList().find((x) => (x.pages || []).some((q) => q.key === c.key));
-      if (!sent || !c.from) return c.from;
-      const landed = (await gh(`/repos/${REPO}/issues/${sent.n}/comments`))
-        .map((m) => (m.body || '').match(/Landed on the wiki as ([0-9a-f]{40})/)).find(Boolean);
-      if (!landed) return c.from;
-      const sha = landed[1];
-      if (sha === c.from) return c.from;
-      const cmp = await gh(`/repos/${REPO}/compare/${c.from}...${sha}`);
-      if (cmp.status !== 'ahead') return c.from;
-      const f = await gh(`/repos/${REPO}/contents/${encodeURI(c.path)}?ref=${sha}`).catch(() => null);
-      if (!f) return '';
-      const text = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), (ch) => ch.charCodeAt(0)));
-      return pageHash(text) === sent.pages.find((q) => q.key === c.key).h ? sha : '';
-    }
-
-    /**
-     * Send these changes as one pull request. A moved page goes to its new address, its
-     * old file goes, and every page linking to it is rewritten to the new address: the
-     * ones in this batch in their own text, the rest read off the branch.
-     */
-    // labels-off: the token route, which goes once the server has proved itself.
-    async function publishAll(list) {
-      if (!list.length) { pubSay('Page Required', true); return; }
-      if (SERVER) { await sendAll(list); return; }
-
-      $('#pub-go').disabled = true;
-      try {
-        pubSay('Checking the token…');
-        const me = await gh('/user');
-        try { localStorage.setItem(LOGIN_KEY, me.login); } catch {}
-        const base = await gh(`/repos/${REPO}`);
-        const canPush = !!base.permissions?.push;
-        const mine = (base.owner?.login || '').toLowerCase() === (me.login || '').toLowerCase();
-
-        let work = REPO;
-        if (!canPush) {
-          if (mine) {
-            throw new Error(`This token cannot write to ${REPO}, which you own. `
-              + 'It needs the public_repo scope.');
-          }
-          pubSay(`Forking ${REPO}…`);
-          await gh(`/repos/${REPO}/forks`, { method: 'POST' });
-          work = `${me.login}/${base.name}`;
-          for (let i = 0; i < 20; i++) {
-            try { await gh(`/repos/${work}`); break; }
-            catch { await new Promise((r) => setTimeout(r, 1500)); }
-          }
-          // An old fork still sits where it was left, so bring it level first.
-          try {
-            await gh(`/repos/${work}/merge-upstream`, {
-              method: 'POST', body: JSON.stringify({ branch: base.default_branch }),
-            });
-          } catch {
-            // GitHub refuses whenever main has changed a workflow file, which this token
-            // may not touch, so a fork can sit days behind. The branch then starts from
-            // that old copy; the Based-on line on each commit is what lets it merge.
-          }
-        }
-
-        const main = base.default_branch;
-        const tip = await gh(`/repos/${work}/git/ref/heads/${main}`);
-        const branch = `talopedia/${list.length > 1 ? 'batch' : list[0].slug}-${Date.now().toString(36)}`;
-        pubSay('Making a branch…');
-        await gh(`/repos/${work}/git/refs`, {
-          method: 'POST',
-          body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: tip.object.sha }),
-        });
-
-        const moves = list.filter((c) => c.moved);
-        for (const m of moves) for (const c of list) c.markdown = relink(c.markdown, c.kind, m.moved, m.slug);
-
-        pubSay('Checking which copy each page was opened from…');
-        for (const c of list) c.from = await freshBase(c).catch(() => c.from);
-
-        let done = 0;
-        for (const c of list) {
-          pubSay(`Committing ${++done} of ${list.length}: ${c.title}…`);
-          await putFile(work, branch, c.path, b64text(c.markdown), commitMsg(c.slug, c.summary, c.from));
-          if (c.moved) {
-            await deleteFile(work, branch, pathFor('article', c.moved), commitMsg(c.slug, `moved from ${c.moved}`, c.from));
-          }
-          for (const im of c.images) {
-            const bytes = new Uint8Array(await im.file.arrayBuffer());
-            await putFile(work, branch, 'public' + im.path, b64(bytes),
-              `${c.slug}: add ${im.path.split('/').pop()}`);
-          }
-        }
-
-        if (moves.length) {
-          const into = await linksIndex();
-          const sending = new Set(list.map((c) => c.path));
-          const pages = new Map();
-          for (const m of moves) {
-            for (const key of into[m.moved] || []) {
-              const path = keyPath(key);
-              if (sending.has(path) || moves.some((x) => pathFor('article', x.moved) === path)) continue;
-              if (!pages.has(path)) {
-                pubSay(`Reading ${path.split('/').pop()}…`);
-                const f = await gh(`/repos/${work}/contents/${encodeURI(path)}?ref=${branch}`).catch(() => null);
-                if (!f) continue;
-                const text = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), (ch) => ch.charCodeAt(0)));
-                pages.set(path, { key, was: text, text });
-              }
-              const p = pages.get(path);
-              p.text = relink(p.text, key.startsWith('navbox:') ? 'navbox' : 'article', m.moved, m.slug);
-            }
-          }
-          for (const [path, p] of pages) {
-            if (p.text === p.was) continue;
-            pubSay(`Relinking ${path.split('/').pop()}…`);
-            const name = p.key.replace(/^(portal|navbox):/, '');
-            await putFile(work, branch, path, b64text(p.text),
-              commitMsg(name, `links to ${moves.map((m) => m.slug).join(', ')}`, tip.object.sha));
-          }
-        }
-
-        pubSay('Opening the pull request…');
-        const lines = list.map((c) => `- \`${c.path}\`${c.moved ? ` (moved from \`${pathFor('article', c.moved)}\`)` : ''}`).join('\n');
-        const pr = await gh(`/repos/${REPO}/pulls`, {
-          method: 'POST',
-          body: JSON.stringify({
-            title: list.length === 1 ? list[0].title : `${list.length} pages from the wiki editor`,
-            head: canPush ? branch : `${me.login}:${branch}`,
-            base: main,
-            body: `Written in the wiki editor by @${me.login}.\n\n${lines}\n`,
-          }),
-        });
-        saveSent([{ n: pr.number, url: pr.html_url, title: pr.title, at: Date.now(),
-          pages: list.map((c) => ({ key: c.key, h: pageHash(c.markdown) })) }, ...sentList()]);
-
-        // What went is in the pull request now, so its drafts go.
-        for (const c of list) { await drafts.drop(c.key).catch(() => {}); notes.drop(c.key); }
-        if (list.some((c) => c.key === draftKey)) {
-          opened = toMarkdown(); kept = { key: draftKey, markdown: opened };
-          if (slugValue() !== pageSlug) { pageSlug = slugify(slugValue()); }
-        }
-        pubSay('');
-        flash(sentWord(list, me.login));
-        await paintPublish();
-        paintPending();
-      } catch (e) {
-        pubSay(String(e.message || e), true);
-      } finally {
-        $('#pub-go').disabled = false;
-      }
-    }
-
-    // labels-on
     /* ---------- publishing through the server ----------
        server/worker.js takes the pages, merges them with main and commits them under the
        writer's name. Who the writer is comes from signing in, the same way and with the
@@ -5257,7 +5069,9 @@ const ADMIN = REPO.split('/')[0];
       return p;
     }
 
-    async function sendAll(list) {
+    async function publishAll(list) {
+      if (!list.length) { pubSay('Page Required', true); return; }
+      if (!SERVER) { pubSay('Server Unavailable', true); return; }
       if (!session()) { await signIn(); return; }
       const { login } = session();
       try { localStorage.setItem(LOGIN_KEY, login); } catch {}
@@ -5321,9 +5135,8 @@ const ADMIN = REPO.split('/')[0];
       }
     }
 
-    /** The token row in Publish is the old way's; signing in is in the top bar (Base.astro). */
+    /** The writer signed in, from the top bar (Base.astro), kept for the Publish list's tags. */
     function paintAccount() {
-      $('#pub-token-row').hidden = !!SERVER;
       const s = SERVER && session();
       try { if (s) localStorage.setItem(LOGIN_KEY, s.login); } catch {}
     }
@@ -5372,29 +5185,6 @@ const ADMIN = REPO.split('/')[0];
       }
     }
 
-    async function deleteFile(repo, branch, path, message) {
-      let sha;
-      try { sha = (await gh(`/repos/${repo}/contents/${encodeURI(path)}?ref=${branch}`)).sha; } catch { return; }
-      await gh(`/repos/${repo}/contents/${encodeURI(path)}`, {
-        method: 'DELETE', body: JSON.stringify({ message, sha, branch }),
-      });
-    }
-
-    /**
-     * A page's text with every link to `old` pointed at `now`: [[links]] and :icon[]
-     * tokens anywhere, and a navbox's bare entries. A bare nation id in a navbox names
-     * the nation rather than its article, and is left.
-     */
-    function relink(text, kind, old, now) {
-      const o = old.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      let t = text.replace(new RegExp(`\\[\\[${o}(?=[\\]|#])`, 'g'), `[[${now}`)
-        .replace(new RegExp(`:icon\\[${o}\\]`, 'g'), `:icon[${now}]`);
-      if (kind === 'navbox' && !NATION_NAMES[old]) {
-        t = t.replace(new RegExp(`(^\\s*-\\s*["']?\\s*|[\\[,]\\s*["']?|^\\s+["']?)${o}(?=(?:\\|[^"'\\],\\n]*)?["']?\\s*(?:,|\\]|$))`, 'gm'), `$1${now}`);
-      }
-      return t;
-    }
-
     /* ---------- publishing ----------
        Every page with unsent edits is a change. Publish lists them: each can be left
        out, opened, or reset to the site's copy, and carries a line for its history. */
@@ -5415,8 +5205,6 @@ const ADMIN = REPO.split('/')[0];
     };
     const pathFor = (kind, slug) => (kind === 'portal' ? `src/content/portals/${slug}.md`
       : kind === 'navbox' ? `src/content/data/navboxes/${slug}.yaml` : `src/content/articles/${slug}.md`);
-    const keyPath = (key) => (key.startsWith('portal:') ? pathFor('portal', key.slice(7))
-      : key.startsWith('navbox:') ? pathFor('navbox', key.slice(7)) : pathFor('article', key));
     let linksCache = null;
     const linksIndex = () => (linksCache ||= fetch(`${BASE.replace(/\/$/, '')}/links.json`)
       .then((r) => r.json()).catch(() => ({})));
@@ -5459,7 +5247,7 @@ const ADMIN = REPO.split('/')[0];
       for (const [w, n] of a) del += Math.max(0, n - (b.get(w) || 0));
       return [add, del];
     }
-    /** Whether the gate holds this change: the page is not the writer's alone, or a move
+    /** Whether this change waits for review: the page is not the writer's alone, or a move
         rewrites links on pages that are not. */
     async function held(c, login) {
       if (!login || login === ADMIN) return false;
@@ -5551,7 +5339,7 @@ const ADMIN = REPO.split('/')[0];
       $('#pub-go').disabled = !n;
     }
     async function paintSent() {
-      const sent = sentList().slice(0, 8);
+      const sent = sentList().filter((p) => !p.n).slice(0, 8);   // `n`: a pull request, from before the server
       $('#pub-sent-box').hidden = !sent.length;
       const box = $('#pub-sent');
       box.replaceChildren();
@@ -5560,24 +5348,13 @@ const ADMIN = REPO.split('/')[0];
       const waits = new Map();
       for (const p of sent) {
         const row = el('div', 'pr-sent-row');
-        const a = el('a', null, p.n ? `#${p.n}` : 'Changes');
+        const a = el('a', null, 'Changes');
         a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
         const tag = el('span', 'pr-tag');
         row.append(el('span', 'pr-sent-title', p.title), tag, a);
         box.append(row);
-        // Sent through the server rather than as a pull request.
-        if (!p.n) {
-          sentTag(tag, p.state || (p.sha ? 'live' : 'review'));
-          if (p.id && !p.state) waits.set(p.id, { p, tag });
-          continue;
-        }
-        const auth = token.get() ? { authorization: `Bearer ${token.get()}` } : {};
-        fetch(`${GH}/repos/${REPO}/pulls/${p.n}`, { headers: { accept: 'application/vnd.github+json', ...auth } })
-          .then((r) => (r.ok ? r.json() : null)).then((pr) => {
-            if (!pr) return;
-            const [t, cls] = pr.merged_at ? ['Live', 'live'] : pr.state === 'open' ? ['Review', 'review'] : ['Closed', 'closed'];
-            tag.textContent = t; tag.classList.add(cls);
-          }).catch(() => {});
+        sentTag(tag, p.state || (p.sha ? 'live' : 'review'));
+        if (p.id && !p.state) waits.set(p.id, { p, tag });
       }
       if (!waits.size || !SERVER || !session()) return;
       const now = await api('/sent', { items: [...waits.values()].map(({ p }) => ({ id: p.id, path: p.path })) }).catch(() => ({}));
@@ -5590,18 +5367,8 @@ const ADMIN = REPO.split('/')[0];
       if (Object.keys(settled).length) saveSent(sentList().map((x) => (settled[x.id] ? { ...x, state: settled[x.id] } : x)));
     }
 
-    /** The token row: saved, or a box to paste one into. */
-    function paintToken() {
-      const has = !!token.get();
-      $('#pt-set').hidden = !has;
-      $('#pt-new').hidden = has;
-    }
     $('#publish').onclick = async () => {
       $('#pub-panel').hidden = false;
-      $('#pub-token').value = '';
-      $('#pub-make').href = 'https://github.com/settings/tokens/new?scopes=public_repo'
-        + `&description=${encodeURIComponent('The Talopedia editor')}`;
-      paintToken();
       paintAccount();
       pubSay('');
       paintReview();
@@ -5612,16 +5379,7 @@ const ADMIN = REPO.split('/')[0];
     $('#pub-close').onclick = closePub;
     $('#pub-x').onclick = closePub;
     $('#pub-panel').onclick = (e) => { if (e.target === $('#pub-panel')) closePub(); };
-    $('#pub-token').oninput = () => { token.set($('#pub-token').value.trim()); };
-    $('#pub-token').onchange = paintToken;
-    $('#pt-how').onclick = () => { $('#pub-help').hidden = false; };
-    const closeGuide = () => { $('#pub-help').hidden = true; if (!token.get()) $('#pub-token').focus(); };
-    $('#guide-x').onclick = closeGuide;
-    $('#guide-close').onclick = closeGuide;
-    $('#pub-help').onclick = (e) => { if (e.target === $('#pub-help')) closeGuide(); };
-    $('#pub-forget').onclick = () => { token.set(''); paintToken(); };
     $('#pub-go').onclick = async () => {
-      if (!SERVER && !token.get()) { pubSay('Token Required', true); $('#pub-token').focus(); return; }
       const all = (await drafts.all().catch(() => [])).map((d) => [changeOf(d), d]);
       publishAll(all.filter(([c, d]) => !c.skip && !problem(c, d)).map(([c]) => c));
     };
@@ -5662,7 +5420,7 @@ const ADMIN = REPO.split('/')[0];
       const locked = $('#f-authors').readOnly;
       box.replaceChildren();
       // With no byline of its own a page is credited to its nation, which is what prints
-      // and what the auto-merge checks, so the row shows that rather than nothing.
+      // and what the server checks, so the row shows that rather than nothing.
       const shown = ids.length ? ids : ($('#f-nation').value.trim() ? [$('#f-nation').value.trim()] : []);
       for (const id of shown) {
         const chip = el('span', 'pp-chip');
@@ -5715,6 +5473,42 @@ const ADMIN = REPO.split('/')[0];
       };
       paint();
       pickPop.append(q, list);
+      const r = anchor.getBoundingClientRect();
+      pickPop.style.left = `${Math.min(r.left, innerWidth - 240)}px`;
+      pickPop.style.top = `${r.bottom + 4}px`;
+      pickPop.hidden = false;
+      q.focus();
+    }
+    /** The templates by group, under the button that asked, searched by name and by what else each covers. */
+    function templatePick(anchor) {
+      const q = el('input');
+      q.placeholder = 'Template';
+      const list = el('div', 'pp-pop-list');
+      const paint = () => {
+        list.replaceChildren();
+        const f = fold(q.value.trim());
+        // One named for what was typed comes before one that only covers it.
+        const rank = (t) => (fold(t.name).startsWith(f) ? 0 : fold(t.name).includes(f) ? 1 : 2);
+        const hits = TEMPLATES.filter((t) => fold(`${t.name} ${t.also} ${t.group}`).includes(f));
+        if (f) hits.sort((a, b) => rank(a) - rank(b));
+        let group = '';
+        for (const t of hits) {
+          if (!f && t.group !== group) { group = t.group; list.append(el('div', 'pp-pop-h', group)); }
+          const b = el('button', t.id === $('#f-template').value ? 'on' : null);
+          b.type = 'button';
+          b.append(el('span', null, t.name));
+          b.onclick = () => { pickPop.hidden = true; useTemplate(t); };
+          list.append(b);
+        }
+        if (!hits.length) list.append(el('div', 'pp-pop-h', 'No Results'));
+      };
+      q.oninput = paint;
+      q.onkeydown = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); list.querySelector('button')?.click(); }
+        if (e.key === 'Escape') pickPop.hidden = true;
+      };
+      paint();
+      pickPop.replaceChildren(q, list);
       const r = anchor.getBoundingClientRect();
       pickPop.style.left = `${Math.min(r.left, innerWidth - 240)}px`;
       pickPop.style.top = `${r.bottom + 4}px`;
@@ -6568,13 +6362,14 @@ const ADMIN = REPO.split('/')[0];
       load(want).then(() => { if (said) flash(said); backToPublish(); });
     } else {
       titlesReady.then(backToPublish);
-      setInfobox(TEMPLATES.overview);
       body.append(block('para'));
+      setInfobox(rowsFor('overview'));
+      showDetails(true);                 // a new page starts by choosing its template
       // Where the writer left off: the page they last wrote in and have not sent, unless
       // they have started on the blank one meanwhile.
       drafts.all().then((all) => {
         const last = all.sort((a, b) => b.at - a.at)[0];
-        if (last && toMarkdown() === opened) reopen(last);
+        if (last && toMarkdown() === opened) { reopen(last); showDetails(false); }
       }).catch(() => {});
     }
     sync();
@@ -6836,7 +6631,7 @@ const ADMIN = REPO.split('/')[0];
   </script>
 
   <script>
-    // The page above is inline and cannot import; the fix is shared with the auto-merge.
+    // The page above is inline and cannot import; the fix is shared with the server.
     import { fixEmphasis } from '../lib/emphasis.mjs';
     window.fixEmphasis = fixEmphasis;
   </script>
@@ -7237,7 +7032,8 @@ const ADMIN = REPO.split('/')[0];
       display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 7px; font: 13px var(--body);
       color: var(--ink); background: none; border: 0; border-radius: 5px; cursor: pointer; text-align: left;
     }
-    .pp-pop-list button:hover { background: var(--band); }
+    .pp-pop-list button:hover, .pp-pop-list button.on { background: var(--band); }
+    .pp-pop-h { padding: 9px 8px 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
     .pp-pop-list img { width: 18px; height: 12px; object-fit: contain; }
 
     /* ---- publish ---- */
@@ -7289,15 +7085,8 @@ const ADMIN = REPO.split('/')[0];
     .pr-sent-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; }
     .pr-sent-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .pr-sent-row a { color: var(--link); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    .pub-token { display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--hair); font-size: 13px; }
-    .pt-k { flex: none; color: var(--muted); }
-    .pt-set, .pt-new { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .pt-set[hidden], .pt-new[hidden] { display: none; }
-    .pub .pt-new input { margin: 0; height: 30px; padding: 0 9px; flex: 1; }
     .pt-link { flex: none; font: 12.5px var(--body); color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
     .pt-link:hover { text-decoration: underline; }
-    .pub-token .pt-help { margin-left: auto; }
-    .pub-token[hidden] { display: none; }
     .pr-who { flex: none; color: var(--muted); font-size: 12.5px; }
     .pr-sent-row button:disabled { opacity: .45; cursor: default; }
     .pub.pick { width: min(760px, 100%); padding: 0; display: flex; flex-direction: column; max-height: calc(100vh - 60px); overflow: hidden; }
@@ -7317,27 +7106,6 @@ const ADMIN = REPO.split('/')[0];
     @media (max-width: 640px) { .pick-pair { grid-template-columns: minmax(0, 1fr); } }
     .guide-back { z-index: 85; }
     .pub.guide { width: min(500px, 100%); padding: 0; }
-    .guide-lead { margin: 0 22px 14px; font-size: 13px; line-height: 1.55; color: var(--muted); }
-    .guide-steps { list-style: none; counter-reset: step; margin: 0 22px; padding: 0; display: grid; gap: 10px; }
-    .guide-steps li {
-      counter-increment: step; display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; row-gap: 8px;
-      font-size: 13.5px; line-height: 1.5; color: var(--ink);
-    }
-    .guide-steps li::before {
-      content: counter(step); grid-row: 1 / span 2; width: 22px; height: 22px; border-radius: 50%;
-      display: grid; place-items: center; font: 600 11.5px var(--body); color: var(--ink); background: var(--band); border: 1px solid var(--rule);
-    }
-    .guide-steps b { font-weight: 600; }
-    .guide-steps code { font: 12.5px ui-monospace, monospace; color: var(--ink); background: var(--band); padding: 1px 4px; border-radius: 4px; }
-    .guide-go {
-      justify-self: start; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 7px;
-      background: #37538c; border: 1px solid #47659f; color: #eef2fa; font: 600 12.5px var(--body); text-decoration: none;
-    }
-    .guide-go:hover { background: #40609e; }
-    .guide-notes { margin: 18px 22px 16px; padding-top: 14px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; font-size: 12.5px; line-height: 1.5; }
-    .guide-notes dt { color: var(--muted); }
-    .guide-notes dd { margin: 0; color: var(--ink); }
-    .guide-notes a { color: var(--link); }
     .pub .pub-status { margin: 0; padding: 0 22px; min-height: 0; }
     .pub .pub-status:not(:empty) { padding-bottom: 10px; }
     .pub-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--rule); }

@@ -1,5 +1,4 @@
-// Where the editor's own server is (server/worker.js). With AT empty the editor goes back to sending pull
-// requests with a GitHub token.
+// Where the editor's own server is (server/worker.js). It is the only way a page is saved.
 const AT = 'https://avium-talopedia.avium.workers.dev';
 const env = import.meta.env || {};
 /** Where saves go. Empty on the dev server unless PUBLIC_TALOPEDIA_SERVER (.env.development.local) names one. */

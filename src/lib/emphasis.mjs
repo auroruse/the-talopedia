@@ -12,7 +12,7 @@
  * Asterisks that were never meant as marks are left as they are: a mark with no
  * partner on its line, or a single pair with a space inside both ends, as in 2 * 3 * 4.
  *
- * The editor runs it over every page it writes out, and the auto-merge over every page
+ * The editor runs it over every page it writes out, and the server over every page
  * it lands, so it holds however the text got there: typed, pasted, written by hand on
  * GitHub, or sent from an older copy of the editor.
  */

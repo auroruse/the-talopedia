@@ -48,7 +48,7 @@ function readJson(req, res, limit, done) {
 }
 
 /**
- * Pulls merged pull requests down while the dev server runs, so a contribution that
+ * Pulls saves down while the dev server runs, so a contribution that
  * lands on GitHub shows up here without being asked for. It only ever fast-forwards
  * a clean checkout; anything else it reports and leaves alone.
  */

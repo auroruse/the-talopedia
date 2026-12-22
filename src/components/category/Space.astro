@@ -2,6 +2,7 @@
 import { url } from '../../lib/registry.mjs';
 import { asset } from '../../lib/inline.mjs';
 import { field, plain, imageOf } from '../../lib/sidebar.mjs';
+import More from './More.astro';
 
 /**
  * Space: the system's bodies in order out from its stars, each placed by its distance
@@ -15,9 +16,12 @@ const massOf = (v) => {
   const m = String(v).match(/([\d.]+)\s*×\s*10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/);
   return m ? parseFloat(m[1]) * 10 ** parseInt([...m[2]].map((c) => SUP[c]).join(''), 10) : 0;
 };
-const bodies = celestial.map((e) => ({ e, au: parseFloat(field(e, 'semi-major axis')), mass: massOf(field(e, 'mass')) }))
+// The orbit and the table are the system's planets: a moon's distance is in kilometers, and a comet or asteroid gives its type.
+const planet = (e) => /\bAU\b/.test(field(e, 'semi-major axis')) && !field(e, 'type');
+const bodies = celestial.filter(planet).map((e) => ({ e, au: parseFloat(field(e, 'semi-major axis')), mass: massOf(field(e, 'mass')) }))
   .filter((b) => b.au > 0).sort((a, b) => a.au - b.au);
-const system = celestial.find((e) => field(e, 'stellar objects'));
+const system = celestial.find((e) => e.id === 'ignis-system');
+const others = celestial.filter((e) => e !== system && !bodies.some((b) => b.e === e));
 const stars = system ? field(system, 'stellar objects').split(' / ').map(plain) : [];
 // Distance on a log scale, so the inner planets do not crowd into the first inch.
 const lo = Math.log10((bodies[0]?.au || 0.3) / 1.6), hi = Math.log10((bodies.at(-1)?.au || 10) * 1.25);
@@ -62,3 +66,4 @@ const mass = (e) => plain(field(e, 'mass')).replace(/^[\d.]+/, (n) => parseFloat
     ))}
   </tbody>
 </table>
+<More title="Other Objects" list={others} />

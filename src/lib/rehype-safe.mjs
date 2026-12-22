@@ -5,7 +5,7 @@ import { visit, SKIP } from 'unist-util-visit';
  * Strips anything that runs code out of an article as it is built. Pages written in the
  * editor go live without review when they are the writer's own, and raw HTML in the
  * markdown reaches the page as written. A script there would run on the same site as
- * the editor, which keeps every writer's GitHub token in the browser.
+ * the editor, which keeps every writer's session in the browser.
  *
  * Astro runs plugins like this one before it parses raw HTML, so the raw HTML is parsed
  * here first and checked as elements. Whatever Astro does after sees the same tree.

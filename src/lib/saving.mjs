@@ -2,8 +2,6 @@
  * What becomes of a save from the editor: whose pages they are, what they come to once
  * merged with main, and whether the site could be built from the result. No network and
  * no disk, so server/worker.js and its tests run the same thing.
- *
- * The rule on whose page is whose is the one .github/gate.mjs holds pull requests to.
  */
 import { load } from 'js-yaml';
 import { parse as parseYaml } from 'yaml';

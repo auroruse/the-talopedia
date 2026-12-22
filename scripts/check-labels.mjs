@@ -31,11 +31,8 @@ const PLACES = [
 const out = [];
 let read = 0;
 for (const f of FILES) {
-  let off = false;
   fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
-    // A stretch marked labels-off is the old token route, kept until it goes.
-    if (/labels-(off|on)/.test(l)) { off = /labels-off/.test(l); return; }
-    if (off || /^\s*(\/\/|\*|\/\*|\{\/\*)/.test(l)) return;
+    if (/^\s*(\/\/|\*|\/\*|\{\/\*)/.test(l)) return;
     for (const re of PLACES) for (const m of l.matchAll(re)) for (const g of m.slice(1)) {
       if (!g || g === "'" || g === '`') continue;
       const raw = g.trim();

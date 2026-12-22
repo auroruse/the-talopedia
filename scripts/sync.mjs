@@ -1,7 +1,7 @@
 /**
  * Bring the local checkout level with GitHub, and never do anything else.
  *
- * Contributions arrive as pull requests, so the moment one is merged this copy is
+ * Saves are committed to main by the editor's server, so the moment one lands this copy is
  * behind. This pulls that down. It fast-forwards or it reports why it did not: a
  * merge or a rebase decided by a background timer is how work in progress gets
  * mangled, and the whole point is that it can be left running and forgotten.

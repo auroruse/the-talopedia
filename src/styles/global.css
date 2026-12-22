@@ -777,6 +777,7 @@ a.cv-chip:hover { border-color: var(--rule); }
 /* sport */
 .cv-sec { font: 400 22px var(--display); margin: 0 0 10px; border: 0; padding: 0; }
 .cv-sec ~ .cv-sec { margin-top: 26px; }
+.cv-more { margin-top: 26px; }
 .cv-group { margin-bottom: 14px; }
 .cv-group:last-child { margin-bottom: 0; }
 .cv-group > .cv-k { display: block; margin-bottom: 8px; }

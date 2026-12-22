@@ -23,6 +23,8 @@ export const NAMES = {
   religion: 'Religions',
   ethnicity: 'Ethnic groups',
   event: 'Events',
+  sport: 'Sport',
+  culture: 'Culture',
   list: 'Lists',
 };
 
@@ -35,8 +37,8 @@ export const BROAD = [
   { slug: 'history', name: 'History', types: ['event'] },
   { slug: 'military', name: 'Military', types: ['military'] },
   { slug: 'space', name: 'Space', types: ['celestial'] },
-  { slug: 'sport', name: 'Sport', types: ['national-team', 'league', 'cup', 'racecourse', 'horse-race'] },
-  { slug: 'society', name: 'Society', types: ['ideology', 'religion', 'ethnicity', 'organization', 'company'] },
+  { slug: 'sport', name: 'Sport', types: ['national-team', 'league', 'cup', 'racecourse', 'horse-race', 'sport'] },
+  { slug: 'society', name: 'Society', types: ['ideology', 'religion', 'ethnicity', 'organization', 'company', 'culture'] },
 ];
 
 /** The type's own category, as it had a page before the broad ones. */

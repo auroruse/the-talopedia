@@ -515,15 +515,31 @@
     document.querySelector('#dt-mode button[data-mode=""]').click();
     ok('plain puts the label back and hides died', $('#dt-date-label').textContent === 'Date' && $('#dt-died-row').hidden, $('#dt-date-label').textContent);
 
-    // A type split out of Organizations brings its own sidebar.
-    $('#f-type').value = 'national-team';
-    $('#f-type').dispatchEvent(new Event('change'));
-    await sleep(150);                    // the question about the sidebar is answered
+    // A template brings its own sidebar and sets the type; what the sidebar said is kept.
+    const pick = (name) => {
+      document.querySelector('#pp-template').click();
+      const box = document.querySelector('.pp-pop input');
+      box.value = name; box.dispatchEvent(new Event('input'));
+      const first = document.querySelector('.pp-pop-list button');
+      const said = first?.textContent;
+      first?.click();
+      return said;
+    };
+    ok('a template is found by what it covers', pick('assassination') === 'Incident', $('#f-template').value);
+    ok('a template sets the type', $('#f-type').value === 'event', $('#f-type').value);
+    const cellOf = (label) => [...document.querySelectorAll('.ib-edit tr[data-kind="row"]')]
+      .find((tr) => tr.querySelector('.ce').textContent.trim() === label)?.querySelectorAll('.ce')[1];
+    cellOf('Deaths').textContent = 'Forty'; cellOf('Location').textContent = 'Axiom';
+    pick('national football team');
     const rows = [...document.querySelectorAll('.ib-edit tr[data-kind]')];
     const labels = rows.map((tr) => tr.dataset.kind === 'section' ? `§${tr.querySelector('.ce')?.textContent.trim()}` : tr.dataset.kind === 'full' ? '[value]'
       : tr.dataset.kind === 'row' ? tr.querySelector('.ce')?.textContent.trim() : `[${tr.dataset.kind}]`);
-    ok('national team sidebar comes from the Nichirin team', labels.includes('AFA Code') && labels.includes('§Biggest Win')
+    ok('national team sidebar comes from its template', labels.includes('AFA Code') && labels.includes('§Biggest Win')
       && labels[labels.indexOf('§Biggest Win') + 1] === '[value]', labels.join(' | '));
+    ok('rows with no place in the new template are kept', cellOf('Deaths')?.textContent === 'Forty' && cellOf('Location')?.textContent === 'Axiom'
+      && labels[labels.indexOf('Deaths') - 1] === '§Casualties and Losses' && labels.indexOf('Location') < labels.indexOf('§AFA Ranking'), labels.join(' | '));
+    ok('empty rows of the old template are gone', !labels.includes('Motive'), labels.join(' | '));
+    cellOf('Deaths').textContent = ''; cellOf('Location').textContent = '';
 
     // Any sidebar cell nests: its lines go under one another, drawn as the page draws them.
     const fieldRow = document.querySelector('.ib-edit tr[data-kind="row"]');

@@ -2,6 +2,7 @@
 import { url, nation, nations } from '../../lib/registry.mjs';
 import { asset, renderInline } from '../../lib/inline.mjs';
 import { field, figure, imageOf, ownerOf } from '../../lib/sidebar.mjs';
+import More from './More.astro';
 
 /**
  * Nations & Places: each continent with its figures, then its nations by population,
@@ -61,3 +62,4 @@ const continents = of('continent').map((c) => ({
     )}
   </section>
 ))}
+<More title="Geography" list={of('geography')} />
