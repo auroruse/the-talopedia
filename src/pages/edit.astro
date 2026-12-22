@@ -582,8 +582,45 @@ const ADMIN = REPO.split('/')[0];
     }
 
     /* ---------- markdown <-> editable html ---------- */
+    /**
+     * Asterisks as bold and italics, one inside the other as well: **a *b* c** and
+     * ***a** b*. Matching each pair on its own missed those, so a bold phrase with an
+     * italic word in it came back as plain text with its asterisks showing.
+     */
+    function starsToHtml(t) {
+      const parts = t.split(/(\*+)/), open = [];
+      const stars = (i) => i < parts.length && parts[i].length;
+      const closes = (i) => /\S$/.test(parts[i - 1] || ''), opens = (i) => /^\S/.test(parts[i + 1] || '');
+      const out = parts.slice();
+      for (let i = 1; i < parts.length; i += 2) {
+        let n = stars(i), html = '';
+        if (n > 3) continue;
+        while (n && closes(i) && open.length && open[open.length - 1].k <= n) {
+          const o = open.pop();
+          out[o.i] = out[o.i].replace(o.mark, o.k === 2 ? '<b>' : '<i>');
+          html += o.k === 2 ? '</b>' : '</i>';
+          n -= o.k;
+        }
+        if (n && opens(i)) {
+          // Three open both at once; whichever closes first is the inner one.
+          let j = i + 2;
+          while (j < parts.length && !closes(j)) j += 2;
+          const ks = n === 3 ? (stars(j) === 2 ? [1, 2] : [2, 1]) : [n];
+          for (const k of ks) {
+            const mark = `\u0001${open.length}\u0002${k}\u0003`;
+            open.push({ i, k, mark });
+            html += mark;
+          }
+          n = 0;
+        }
+        out[i] = html + '*'.repeat(n);
+      }
+      // One never closed is only an asterisk.
+      for (const o of open) out[o.i] = out[o.i].replace(o.mark, '*'.repeat(o.k));
+      return out.join('');
+    }
     function mdToHtml(md) {
-      return esc(md)
+      return starsToHtml(esc(md)
         .replace(/&lt;br\s*\/?&gt;/g, '<br>')
         // The same four the site reads. Leaving date out of this list left it sitting
         // in the editor as the words ":date[1888-06-09|age]".
@@ -592,9 +629,7 @@ const ADMIN = REPO.split('/')[0];
         .replace(/\[\[([^\]|]+?)\|([^\]]+?)\]\]/g, (_, s, d) => `<a href="#" data-slug="${s}">${d}</a>`)
         .replace(/\[\[([^\]|]+?)\]\]/g, (_, s) => `<a href="#" data-slug="${s}">${displayOf(s)}</a>`)
         .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2">$1</a>')
-        .replace(/&lt;(sup|sub|small)&gt;([\s\S]*?)&lt;\/\1&gt;/g, '<$1>$2</$1>')
-        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/\*([^*]+)\*/g, '<i>$1</i>');
+        .replace(/&lt;(sup|sub|small)&gt;([\s\S]*?)&lt;\/\1&gt;/g, '<$1>$2</$1>'));
     }
 
     /**
@@ -726,6 +761,14 @@ const ADMIN = REPO.split('/')[0];
       sync();
     }
 
+    /** Whether pasted HTML holds anything: words, or a flag, a date or an arrow. */
+    const hasText = (html) => !!html.replace(/<[^>]*>/g, '').trim() || /data-tok/.test(html);
+    /** Pasted HTML without the line breaks around it. */
+    const trimBreaks = (html) => html.replace(/^(\s*<br>)+\s*|\s*(<br>\s*)+$/g, '');
+    /** Pasted text on one line: a line break in it, or only at its end, which is how a
+        spreadsheet and a double-clicked word copy, would split the box it goes into. */
+    const oneLine = (text) => text.replace(/^[\r\n]+|[\r\n]+$/g, '').replace(/\s*[\r\n]+\s*/g, ' ');
+
     /** Every editable surface: plain text in, plain text out, no pasted styling. */
     function editable(html, ph, onEnter) {
       const d = el('div', 'ce');
@@ -741,14 +784,14 @@ const ADMIN = REPO.split('/')[0];
         // Bold, italics, superscript and links come across from wherever the text
         // was copied. Everything else is dropped, because the stylesheet is the
         // Manual of Style and there is nothing else to paste into.
-        const clean = plainPaste || !html ? '' : keepTokens(html);
+        const clean = plainPaste || !html ? '' : trimBreaks(keepTokens(html));
         plainPaste = false;
-        if (clean.replace(/<[^>]*>/g, '').trim()) {
+        if (hasText(clean)) {
           insertHtml(clean);
           unglue(d);
           return;
         }
-        document.execCommand('insertText', false, text);
+        document.execCommand('insertText', false, d.classList.contains('outline') ? text.trim() : oneLine(text));
       });
       d.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); onEnter?.(d, e); }
@@ -1084,7 +1127,7 @@ const ADMIN = REPO.split('/')[0];
     /** Enter: a new line at the same level, or on an empty nested line, a level up. */
     function nlEnter(box, depth) {
       const sel = getSelection();
-      if (!sel.isCollapsed) document.execCommand('delete');
+      if (!sel.isCollapsed) cutSelected();
       const d = nlCaret(box);
       if (!d) return;
       if (!d.textContent.trim() && !d.querySelector('img') && nlLevel(d) > 0) {
@@ -1365,7 +1408,14 @@ const ADMIN = REPO.split('/')[0];
         // A cell's lines, a nested one led by two spaces a level, which is how the page reads them.
         const cellLines = (box) => {
           nlSettle(box, +tr.dataset.depth);
-          return [...box.children].flatMap((d) => asLines(d).map((x) => '  '.repeat(nlLevel(d)) + x));
+          // An empty line is not saved, so one nested under it comes up as far as it has to.
+          let above = -1;
+          return [...box.children].flatMap((d) => {
+            const lines = asLines(d);
+            if (!lines.length) return [];
+            above = Math.min(nlLevel(d), above + 1);
+            return lines.map((x) => '  '.repeat(above) + x);
+          });
         };
         // A row that nests keeps its depth and its lines with it; one that does not says nothing of either.
         const nestOf = (all) => (all.some((l) => l.startsWith('  '))
@@ -1458,10 +1508,17 @@ const ADMIN = REPO.split('/')[0];
     const hasContent = (n) => !!(n.textContent.trim() || n.querySelector?.('img, [data-tok]'));
     const lockTokens = () => document.querySelectorAll('[data-tok]:not([contenteditable])')
       .forEach((t) => { t.contentEditable = 'false'; });
+    /** The selected text out, as the first half of an edit that goes on from there, so
+        undo gives back both halves at once. */
+    function cutSelected() {
+      const was = quiet;
+      quiet = true;
+      try { document.execCommand('delete'); } finally { quiet = was; }
+    }
     /** Everything in the box after the caret, taken out of it. */
     function cutTail(box) {
       const s = getSelection();
-      if (s.rangeCount && !s.isCollapsed && box.contains(s.anchorNode)) document.execCommand('delete');
+      if (s.rangeCount && !s.isCollapsed && box.contains(s.anchorNode)) cutSelected();
       const r = document.createRange();
       r.selectNodeContents(box);
       if (s.rangeCount && box.contains(s.focusNode)) r.setStart(s.focusNode, s.focusOffset);
@@ -1733,17 +1790,24 @@ const ADMIN = REPO.split('/')[0];
           made = mergeLists(made);
         }
         if (made) landIn(made.list.boxOf(made.list.ul.lastElementChild), true);
+        // Nothing in them makes a list, a table or a blank line say: the caret goes back in.
+        else enterBlock(list[0], false);
         sync();
         return;
       }
       const box = activeText();
       const b = box?.closest('.blk');
+      if (box?.closest('#ib')) { flash('Article Only', true); return; }
       if (!b || b.parentElement !== body) { insert('list', { ordered }); return; }
       if (b.dataset.kind === 'list') {
         if (!fits(b)) {
           b.list.setOrdered(ordered);
           if (ordered && style) b.list.setNumbering(style);
+          // Joining the list beside it moves the item out from under the caret.
+          const s = getSelection();
+          const at = s.rangeCount && [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset];
           mergeLists(b);
+          if (at) { focusHost(box).focus({ preventScroll: true }); s.setBaseAndExtent(...at); }
           sync();
           return;
         }
@@ -1758,6 +1822,52 @@ const ADMIN = REPO.split('/')[0];
       const li = n.list.ul.firstElementChild;
       const kept = mergeLists(n);
       const into = kept.list.boxOf(li);
+      if (at == null) landIn(into, true); else caretInto(into, at);
+      sync();
+    }
+    /**
+     * The Text menu: what the caret is in, or the blocks chosen, become a paragraph or a
+     * heading, as in a word processor. List items come out of their list first. From a
+     * table or the sidebar, which hold neither, a new one goes in under it.
+     */
+    function setText(kind) {
+      const turn = (x) => {
+        if (x.dataset.kind === kind) return x;
+        const n = block(kind);
+        n.querySelector('.ce').append(...x.querySelector(':scope > .ce').childNodes);
+        x.replaceWith(n);
+        return n;
+      };
+      if (pick) {
+        const list = chosen();
+        unchoose();
+        let last = null;
+        for (const x of list) {
+          if (TEXT_KINDS.has(x.dataset.kind)) last = turn(x);
+          else if (x.dataset.kind === 'list') {
+            const paras = x.list.items().map((li) => paraOf(x.list.boxOf(li).innerHTML));
+            x.replaceWith(...paras);
+            last = paras.map(turn).pop();
+          }
+        }
+        enterBlock(last || list[0], true);
+        sync();
+        return;
+      }
+      const box = activeText(), b = box?.closest('.blk');
+      const kept = b?.parentElement === body && getSelection().rangeCount && box.contains(getSelection().focusNode);
+      const at = kept ? caretOffset(box) : null;
+      let to = null;
+      if (b?.parentElement === body && TEXT_KINDS.has(b.dataset.kind)) to = turn(b);
+      else if (b?.parentElement === body && b.dataset.kind === 'list') {
+        const lis = b.list.touched().length ? b.list.touched() : [b.list.here()].filter(Boolean);
+        // One edit, though it takes two: undo gives the list back whole.
+        const was = quiet;
+        quiet = true;
+        try { to = lis.length ? b.list.outOf(lis, true).map(turn).pop() : null; } finally { quiet = was; }
+      }
+      if (!to) { insert(kind); return; }
+      const into = to.querySelector('.ce');
       if (at == null) landIn(into, true); else caretInto(into, at);
       sync();
     }
@@ -1911,6 +2021,7 @@ const ADMIN = REPO.split('/')[0];
             if (!ul.children.length) b.remove(); else tidy();
             landIn(paras[paras.length - 1].querySelector('.ce'), caretAtEnd);
             sync();
+            return paras;
           };
           /** Two items made one: the second's text on the end of the first, caret at the join. */
           const join = (a, c) => { joinInto(boxOf(a), boxOf(c)); c.remove(); tidy(); sync(); };
@@ -1988,7 +2099,7 @@ const ADMIN = REPO.split('/')[0];
             if (e.key === 'Enter') {
               e.preventDefault();
               const s = getSelection();
-              if (!cutAcross() && !s.isCollapsed) document.execCommand('delete');
+              if (!cutAcross() && !s.isCollapsed) cutSelected();
               if (e.shiftKey) { lineBreak(); return; }
               const cur = here(), cbox = boxOf(cur);
               if (!hasContent(cbox)) {
@@ -2043,14 +2154,14 @@ const ADMIN = REPO.split('/')[0];
           ul.addEventListener('paste', (e) => {
             const dt = e.clipboardData;
             e.preventDefault();
-            if (!cutAcross() && !getSelection().isCollapsed) document.execCommand('delete');
+            if (!cutAcross() && !getSelection().isCollapsed) cutSelected();
             const entries = pastedItems(dt);
             if (!entries) {
               const html = dt.getData('text/html'), text = dt.getData('text/plain');
-              const clean = plainPaste || !html ? '' : keepTokens(html);
+              const clean = plainPaste || !html ? '' : trimBreaks(keepTokens(html));
               plainPaste = false;
-              if (clean.replace(/<[^>]*>/g, '').trim()) { insertHtml(clean); unglue(boxOf(here())); }
-              else document.execCommand('insertText', false, text);
+              if (hasText(clean)) { insertHtml(clean); unglue(boxOf(here())); }
+              else document.execCommand('insertText', false, oneLine(text));
               return;
             }
             plainPaste = false;
@@ -2076,11 +2187,24 @@ const ADMIN = REPO.split('/')[0];
           const ph = kind === 'section' ? 'Heading'
             : kind === 'subsection' ? 'Subheading'
             : kind === 'subsubsection' ? 'Sub-Subheading' : 'Paragraph';
-          // Enter never splits a block: it starts a new paragraph under it.
+          // Enter splits the block at the caret, as a word processor does. At either end of a
+          // heading the new line is a paragraph; inside one, both halves are headings.
           const box = editable(mdToHtml(data.text || ''), ph, () => {
-            const n = block('para');
+            const s = getSelection();
+            if (!s.isCollapsed) cutSelected();
+            const edge = caretEdges(box);
+            if (edge.atStart && !edge.atEnd) {
+              b.before(block('para'));
+              landIn(box, false);
+              sync();
+              return;
+            }
+            const n = block(edge.atEnd ? 'para' : kind);
+            const into = n.querySelector('.ce');
+            const rest = cutTail(box);
+            if (hasContent(rest)) into.append(rest);
             b.after(n);
-            n.querySelector('.ce').focus();
+            landIn(into, false);
             sync();
           });
           box.addEventListener('keydown', (e) => {
@@ -2196,6 +2320,7 @@ const ADMIN = REPO.split('/')[0];
       const held = [...blk.querySelectorAll('figure')].map((x) => ({
         src: x.querySelector('input.path')?.value.trim() || '',
         caption: htmlToMd(x.querySelector('.cap')).trim(),
+        ratio: ([...x.classList].find((c) => /^r-/.test(c)) || '').slice(2),
       }));
       // A grid holds several pictures; leaving it gives each one a block of its own
       // rather than quietly dropping all but the first.
@@ -2216,6 +2341,7 @@ const ADMIN = REPO.split('/')[0];
     function figure(d = {}, removable = false) {
       const f = el('figure');
       if (d.ratio) f.classList.add(`r-${d.ratio}`);
+      if (d.flex) f.style.flex = d.flex;
       const img = el('img'); img.alt = '';
       // Nobody types a path any more; the Media panel fills it. The field stays
       // because it is what the panel aims at, and stays out of sight otherwise.
@@ -2414,6 +2540,17 @@ const ADMIN = REPO.split('/')[0];
       r.collapse(!end);
       putRange(r);
     }
+    // A flag, a picture or a date cannot hold the caret, and at the start of a box a click on
+    // one left it in the box before. It goes to whichever side of it was clicked.
+    $('.ed-canvas').addEventListener('click', (e) => {
+      const tok = e.target.closest?.('[data-tok]'), box = tok?.closest('.ce');
+      const s = getSelection();
+      if (!box || e.shiftKey || (s.rangeCount && !s.isCollapsed)) return;
+      const b = tok.getBoundingClientRect(), r = document.createRange();
+      if (e.clientX < b.left + b.width / 2) r.setStartBefore(tok); else r.setStartAfter(tok);
+      focusHost(box).focus({ preventScroll: true });
+      putRange(r);
+    });
     body.addEventListener('keydown', (e) => {
       const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (!step || e.defaultPrevented || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
@@ -2656,7 +2793,7 @@ const ADMIN = REPO.split('/')[0];
       const table = el('table', 'ed-tbl');
       table.contentEditable = 'true';
       table.spellcheck = false;
-      table.addEventListener('input', sync);
+      table.addEventListener('input', (e) => { shape(); sync(e); });
       const tbody = el('tbody');
       table.append(tbody);
 
@@ -2956,6 +3093,24 @@ const ADMIN = REPO.split('/')[0];
         const move = MOVE[e.key];
         const bare = !e.ctrlKey && !e.metaKey && !e.altKey;
 
+        // ⌘A takes the cell's text, again every cell, and again the whole page. Left to the
+        // browser it ran across every cell at once, and the next key took the table apart.
+        if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          const cells = order(), blk = wrap.closest('.blk');
+          if (span && picked().length === cells.length || (!span && cells.length === 1 && !s.isCollapsed)) {
+            drop();
+            if (blk?.parentElement === body) { const all = bodyBlocks(); choose(all[0], all[all.length - 1]); }
+            return;
+          }
+          const norm = (t) => t.replace(/\s+/g, ' ').trim();
+          if (!span && hasContent(box) && norm(s.toString()) !== norm(box.innerText)) {
+            const r = document.createRange();
+            r.selectNodeContents(box);
+            putRange(r);
+          } else spanTo(cells[0], cells[cells.length - 1]);
+          return;
+        }
         if (span && e.key === 'Tab') drop();          // Tab moves on from whole cells too
         if (span) {
           if (move && e.shiftKey && bare) {            // grow the selection a cell at a time
@@ -2978,7 +3133,7 @@ const ADMIN = REPO.split('/')[0];
             else sync();
             return;
           }
-          if (move || e.key === 'Escape') {
+          if (move || e.key === 'Escape' || e.key === 'Enter') {
             e.preventDefault();
             const to = span.b;
             drop();
@@ -3043,40 +3198,57 @@ const ADMIN = REPO.split('/')[0];
         if (next) enter(next, back); else leave(!back);
       });
 
+      // Whatever way an edit comes, the browser is never let across two cells: it would join
+      // or split the cells themselves. The cells are taken whole instead.
+      table.addEventListener('beforeinput', (e) => {
+        if (/^history/.test(e.inputType)) return;
+        const s = getSelection();
+        const a = cellOf(s.anchorNode), z = cellOf(s.focusNode);
+        if (!span && a && a === z) return;
+        e.preventDefault();
+        if (!span && a && z) spanTo(a, z);
+      });
+
       table.addEventListener('paste', (e) => {
         const dt = e.clipboardData;
         const text = dt.getData('text/plain');
         const html = dt.getData('text/html');
         const cellEl = span ? picked()[0] : cellOf(getSelection().anchorNode);
         e.preventDefault();
-        if (cellEl && /[\t\n]/.test(text.trim())) { drop(); pasteGrid(cellEl, text); return; }
-        if (html && /data-tok=|data-slug=/.test(html)) {
-          insertHtml(keepTokens(html));
+        // Cells spread over cells; prose of several lines stays in the one, a line each.
+        if (cellEl && (/\t/.test(text) || (/\n/.test(text.trim()) && /<table[\s>]/i.test(html)))) { drop(); pasteGrid(cellEl, text); return; }
+        // As in any other box, bold, italics and links come across and nothing else does.
+        const clean = plainPaste || !html ? '' : trimBreaks(keepTokens(html));
+        plainPaste = false;
+        if (hasText(clean)) {
+          insertHtml(clean);
           unglue(ceOf(getSelection().anchorNode));
           return;
         }
-        document.execCommand('insertText', false, text);
+        if (/\n/.test(text.trim())) insertHtml(text.trim().split(/\s*\n\s*/).map(esc).join('<br>'));
+        else document.execCommand('insertText', false, oneLine(text));
       });
-      // Put stray text back inside the cell's box once the caret has gone, when
-      // moving a node can no longer drag the caret along with it.
-      table.addEventListener('focusout', () => {
+      /** Every cell with its one box and everything in it, whatever the browser did: with a
+          cell's whole text selected, an edit takes the box out along with the text. */
+      const shape = () => {
+        const s = getSelection();
+        const at = s.rangeCount && [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset];
         let moved = false;
         for (const c of table.querySelectorAll('th, td')) {
-          const box = boxOf(c);
-          if (!box) continue;
-          const before = [], after = [];
-          let seen = false;
-          for (const n of c.childNodes) {
-            if (n === box) { seen = true; continue; }
-            (seen ? after : before).push(n);
-          }
-          if (!before.length && !after.length) continue;
-          before.reverse().forEach((n) => box.prepend(n));
-          after.forEach((n) => box.append(n));
+          let box = c.querySelector(':scope > .ce');
+          if (box && c.childNodes.length === 1) continue;
+          if (!box) { box = el('div', 'ce'); c.append(box); }
+          const all = [...c.childNodes], mid = all.indexOf(box);
+          box.prepend(...all.slice(0, mid));
+          box.append(...all.slice(mid + 1).flatMap((n) => (n.classList?.contains('ce') ? [...n.childNodes] : [n])));
+          for (const n of [...c.childNodes]) if (n !== box) n.remove();
+          for (const k of at ? [0, 2] : []) if (at[k] === c || !at[k].isConnected) { at[k] = box; at[k + 1] = at[k + 1] ? box.childNodes.length : 0; }
           moved = true;
         }
-        if (moved) sync();
-      });
+        if (moved && at && table.contains(at[0]) && table.contains(at[2])) s.setBaseAndExtent(...at);
+        return moved;
+      };
+      table.addEventListener('focusout', () => { if (shape()) sync(); });
 
       const addRow = (cells, headRow = false) => {
         const tr = el('tr');
@@ -3224,7 +3396,9 @@ const ADMIN = REPO.split('/')[0];
         : lastBodyBlk?.isConnected && lastBodyBlk.parentElement === body ? lastBodyBlk : null;
       if (at) at.after(n);
       else body.append(n);
-      (n.querySelector('.ce') || n.querySelector('input'))?.focus();
+      // A list and a table take the focus whole, so their boxes are landed in, not focused.
+      const box = n.querySelector('.ce');
+      if (box) landIn(box, false); else n.querySelector('input')?.focus();
       sync();
     }
 
@@ -3377,6 +3551,19 @@ const ADMIN = REPO.split('/')[0];
       return out.length ? out : [{ kind: 'section', text: '' }];
     }
 
+    /**
+     * A list's written items as [text, level]. An empty item is not saved, so what was
+     * nested under one comes up to where it still has an item above it; left as it was, it
+     * opened the list two spaces in, which is a different list when it is read again.
+     */
+    function listLines(b) {
+      let prev = -1;
+      return b.items.map((t, i) => [t, b.levels?.[i] || 0]).filter(([t]) => t).map(([t, lv]) => {
+        prev = Math.min(lv, prev + 1);
+        return [t, prev];
+      });
+    }
+
     /** Those blocks, back as the YAML file. */
     function navboxYaml() {
       const v = (id) => $(id).value.trim();
@@ -3409,13 +3596,14 @@ const ADMIN = REPO.split('/')[0];
           open = false;
         } else if (b.kind === 'list') {
           need();
+          const kept = listLines(b);
+          if (!kept.length) continue;
           // A list with no subheading over it is a row with items and no label.
           if (!open) lines.push('      - items:');
           else lines.push('        items:');
-          b.items.forEach((it, n) => {
-            if (!it) return;
+          kept.forEach(([it, level]) => {
             const m = it.match(/^\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]$/);
-            const pad = '  '.repeat(b.levels?.[n] || 0);
+            const pad = '  '.repeat(level);
             lines.push(`          - ${q(pad + (m ? (m[2] ? `${m[1]}|${m[2]}` : m[1]) : it))}`);
           });
           open = false;
@@ -3446,10 +3634,10 @@ const ADMIN = REPO.split('/')[0];
         return `<figure${cls}${style}><img src="${i.src}" alt="${alt}"><figcaption>${i.caption}</figcaption></figure>`;
       };
       return written(readBody(blocks)).map((b) => {
-        if (b.kind === 'section') return '## ' + b.text;
-        if (b.kind === 'subsection') return '### ' + b.text;
-        if (b.kind === 'subsubsection') return '#### ' + b.text;
-        if (b.kind === 'para') return b.text;
+        // A heading with nothing in it is not one yet; saved, it came back as the text "##".
+        if (b.kind in RANK) return b.text && '#'.repeat(RANK[b.kind] + 1) + ' ' + b.text;
+        // Prose that begins as a list or a heading would, "1934. The year", is kept prose.
+        if (b.kind === 'para') return b.text.replace(/^(\d+)([.)] )/, '$1\\$2').replace(/^([-+*>|] |#{1,6} |\|)/, '\\$1');
         if (b.kind === 'list') {
           // Two spaces deeper for each level, which markdown reads as the list below. A
           // numbered item is four deeper, past "10. ", and each level counts afresh.
@@ -3457,7 +3645,7 @@ const ADMIN = REPO.split('/')[0];
           // Numbering by outline is said in a note above the list, which markdown has no
           // way to say itself; the site's remark plugin reads it. 1, a, i needs none.
           const note = b.ordered && b.numbering === 'outline' ? NUMBERING_NOTE + '\n' : '';
-          return note + b.items.map((t, i) => [t, b.levels?.[i] || 0]).filter(([t]) => t)
+          return note + listLines(b)
             .map(([t, lv]) => {
               if (!b.ordered) return '  '.repeat(lv) + '- ' + t;
               counts.length = lv + 1;
@@ -3526,7 +3714,9 @@ const ADMIN = REPO.split('/')[0];
           blocks.push({
             kind: 'grid',
             items: [...t.matchAll(/<figure([^>]*)><img src="([^"]*)"[^>]*>\s*<figcaption>([\s\S]*?)<\/figcaption>/g)]
-              .map((m) => ({ src: m[2], caption: m[3],
+              // The widths too: they are read off the pictures as they load, and a page saved
+              // before they had all come lost them.
+              .map((m) => ({ src: m[2], caption: m[3], flex: (m[1].match(/flex:\s*([\d.]+)/) || [])[1] || '',
                 ratio: (m[1].match(/\br-(\S+?)(?=["\s])/) || [])[1] || '' })),
           });
         } else if (t.startsWith('<figure')) {
@@ -3563,7 +3753,8 @@ const ADMIN = REPO.split('/')[0];
         } else if (/^\|/.test(t)) {
           blocks.push({
             kind: 'table',
-            rows: t.split('\n').filter((l) => !/^\|[\s|:-]+\|$/.test(l)).map((l) =>
+            // The rule under the header only: an empty row is a row, and was dropped with it.
+            rows: t.split('\n').filter((l, n) => n !== 1 || !/^\|[\s|:-]*-[\s|:-]*\|$/.test(l)).map((l) =>
               l.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((s) => s.trim().replace(/\\\|/g, '|'))),
           });
         } else if (t.split('\n').every((l) => /^ *(- |\d+\. )/.test(l))) {
@@ -3578,7 +3769,7 @@ const ADMIN = REPO.split('/')[0];
           }
           blocks.push({ kind: 'list', ...(/^ *\d+\. /.test(t) && { ordered: true }),
             ...(numbering && { numbering }), items, levels });
-        } else blocks.push({ kind: 'para', text: t.replace(/\n/g, ' ') });
+        } else blocks.push({ kind: 'para', text: t.replace(/\n/g, ' ').replace(/^(\d*)\\([.)\-+*>|#])/, '$1$2') });
       }
       return blocks;
     }
@@ -3682,7 +3873,7 @@ const ADMIN = REPO.split('/')[0];
     });
 
     function restore(d) {
-      for (const [f, v] of Object.entries(d.meta || {})) if ($(f)) $(f).value = v;
+      for (const [f, v] of Object.entries(d.meta || {})) { if (f === '#f-nation') setNation(v); else if ($(f)) $(f).value = v; }
       $('#f-ooc').checked = !!d.ooc;
       $('#f-navbox-on').checked = d.navbox !== false;
       $('#f-sidebar-on').checked = d.sidebar !== false;
@@ -3924,14 +4115,17 @@ const ADMIN = REPO.split('/')[0];
       return 'other';
     }
 
+    /** What the caret is counted in: a line of a list or a cell of a table, never the list
+        or the table around it, which hold nothing but those. */
+    const CARET_BOX = '.ce, [contenteditable="true"]:not(.ed-list, .ed-tbl)';
     /** Where the caret is, in terms that survive the page being rebuilt: which
         editable box, counted in page order, and how many characters into it. */
     function caretMark() {
       const sel = getSelection();
       if (!sel.rangeCount) return null;
       const n = sel.focusNode;
-      const box = (n?.nodeType === 1 ? n : n?.parentElement)?.closest('[contenteditable="true"]');
-      const i = box ? [...document.querySelectorAll('.ed-canvas [contenteditable="true"]')].indexOf(box) : -1;
+      const box = (n?.nodeType === 1 ? n : n?.parentElement)?.closest(CARET_BOX);
+      const i = box ? [...$('.ed-canvas').querySelectorAll(CARET_BOX)].indexOf(box) : -1;
       if (i < 0) return null;
       const r = document.createRange();
       r.selectNodeContents(box);
@@ -3941,7 +4135,7 @@ const ADMIN = REPO.split('/')[0];
     }
     function placeCaret(mark) {
       if (!mark) return null;
-      const box = document.querySelectorAll('.ed-canvas [contenteditable="true"]')[mark.i];
+      const box = $('.ed-canvas').querySelectorAll(CARET_BOX)[mark.i];
       if (!box) return null;
       const r = document.createRange();
       const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
@@ -3966,7 +4160,7 @@ const ADMIN = REPO.split('/')[0];
         r.collapse(false);
       }
       r.collapse(true);
-      box.focus({ preventScroll: true });
+      focusHost(box).focus({ preventScroll: true });
       const sel = getSelection();
       sel.removeAllRanges();
       sel.addRange(r);
@@ -4077,7 +4271,81 @@ const ADMIN = REPO.split('/')[0];
       $(e.inputType === 'historyUndo' ? '#undo' : '#redo').click();
     }, true);
 
+    /**
+     * Every box left fit to be clicked into, whatever the last edit did to it. Splitting
+     * text inside a link or a bold word leaves an empty copy of the element on the side
+     * with no text: nothing shows for it, the box around it has no height, and a click on
+     * it lands in the box below. So no element with nothing in it stays, and a box with
+     * nothing in it says so, which is what brings back its placeholder.
+     */
+    const MARKS = 'a, b, i, strong, em, sup, sub, small';
+    const SHELLS = `.ed-canvas .ce :is(${MARKS}):empty`;
+    function mend() {
+      for (let x; (x = document.querySelector(SHELLS));) {
+        const s = getSelection();
+        if (s.rangeCount && x.contains(s.focusNode)) {
+          const r = document.createRange();
+          r.setStartBefore(x);
+          putRange(r);
+        }
+        x.remove();
+      }
+      // The rest moves text from one element to another, which drops the caret, so where it
+      // stands is held across it.
+      const s = getSelection();
+      const at = s.rangeCount && [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset];
+      let moved = false;
+      const free = (x) => {
+        for (const k of at ? [0, 2] : []) if (at[k] === x) { at[k] = x.parentNode; at[k + 1] = [...x.parentNode.childNodes].indexOf(x); }
+        x.replaceWith(...x.childNodes);
+        moved = true;
+      };
+      const all = (sel) => document.querySelectorAll(`.ed-canvas .ce :is(${sel})`);
+      // The browser writes the look of joined text into it as styles, which the page does
+      // not keep, so the editor would show what readers never see.
+      for (const x of all(MARKS)) if (x.hasAttribute('style')) x.removeAttribute('style');
+      for (const x of all('span, font')) if (!x.closest('[data-tok]')) free(x);
+      // Bold inside bold, and a link pasted inside a link, have no markdown of their own.
+      for (const x of all('b b, b strong, strong b, i i, i em, em i')) free(x);
+      for (let x; (x = document.querySelector('.ed-canvas .ce a a'));) {
+        const outer = x.parentElement.closest('a');
+        const r = document.createRange();
+        r.setStartAfter(x);
+        r.setEndAfter(outer);
+        outer.after(x, r.extractContents());
+        moved = true;
+      }
+      // A word split and put back together is two bold halves side by side, or two links to
+      // the same page: **ho****me** on the page. They are one again.
+      for (const x of all(MARKS)) {
+        const beside = () => {
+          for (let n = x.nextSibling; n; n = x.nextSibling) {
+            if (n.nodeType !== 3 || n.nodeValue) return n;
+            for (const k of at ? [0, 2] : []) if (at[k] === n) { at[k] = x; at[k + 1] = x.childNodes.length; }
+            n.remove();
+          }
+          return null;
+        };
+        for (let n; (n = beside())?.nodeType === 1 && n.tagName === x.tagName
+          && n.dataset.slug === x.dataset.slug && n.getAttribute('href') === x.getAttribute('href');) {
+          for (const k of at ? [0, 2] : []) if (at[k] === n) { at[k] = x; at[k + 1] += x.childNodes.length; }
+          x.append(...n.childNodes);
+          n.remove();
+          moved = true;
+        }
+      }
+      if (moved && at && at[0].isConnected && at[2].isConnected) {
+        const cap = (n, o) => Math.min(o, n.nodeType === 3 ? n.nodeValue.length : n.childNodes.length);
+        s.setBaseAndExtent(at[0], cap(at[0], at[1]), at[2], cap(at[2], at[3]));
+      }
+      for (let x; (x = document.querySelector(SHELLS));) x.remove();
+      for (const box of document.querySelectorAll('.ed-canvas .ce:not(.outline)')) {
+        box.classList.toggle('blank', !box.textContent && !box.querySelector('img, br + br, br:not(:last-child)'));
+      }
+    }
+
     function sync(e) {
+      if (!quiet) mend();
       paintSettings();
       paintCanvas();
       paintToc();
@@ -4086,6 +4354,13 @@ const ADMIN = REPO.split('/')[0];
       stash();
     }
 
+    /** The nation chosen, one no longer on the list included: a select set to a value it has
+        no option for goes to None, and the page was saved with no nation. */
+    function setNation(id) {
+      const pick = $('#f-nation');
+      if (id && ![...pick.options].some((o) => o.value === id)) pick.append(new Option(NATION_NAMES[id] || id, id));
+      pick.value = id || '';
+    }
     /* ---------- open an existing article ---------- */
     async function load(slug) {
       keep();                            // the page being left keeps its last keystrokes
@@ -4120,10 +4395,11 @@ const ADMIN = REPO.split('/')[0];
       $('#f-romaji').value = [].concat(data.romaji ?? []).join('\n');
       $('#f-template').value = '';
       $('#f-type').value = data.type || 'overview';
-      $('#f-nation').value = data.nation || '';
+      setNation(data.nation);
       $('#f-icon').value = data.icon || '';
       $('#f-authors').value = (data.authors || []).join(', ');
-      $('#f-navbox-on').checked = data.navbox !== 'none';
+      // A page of no nation that asks for no navbox is shown without one.
+      $('#f-navbox-on').checked = data.navbox ? data.navbox !== 'none' : pageKind !== 'article' || !!data.nation;
       $('#f-sidebar-on').checked = !!(data.infobox || []).length;
       $('#f-coords').value = data.coords || '';
       $('#f-ooc').checked = !!data.ooc;
@@ -4244,7 +4520,10 @@ const ADMIN = REPO.split('/')[0];
     $('#source').onclick = () => { $('#source-panel').hidden = false; };
     $('#source-close').onclick = () => { $('#source-panel').hidden = true; };
 
-    document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => insert(b.dataset.add));
+    document.querySelectorAll('[data-add]').forEach((b) => {
+      b.onmousedown = (e) => e.preventDefault();
+      b.onclick = () => setText(b.dataset.add);
+    });
     // The list buttons work on what is there, as in a word processor: the paragraph
     // becomes a list, rather than an empty list going in under it.
     document.querySelectorAll('[data-list], [data-num]').forEach((b) => {
@@ -4368,8 +4647,9 @@ const ADMIN = REPO.split('/')[0];
       pop.style.left = `${Math.max(12, Math.min(anchorRect.left, innerWidth - w - 12))}px`;
       pop.style.top = `${Math.min(anchorRect.bottom + 8, innerHeight - pop.offsetHeight - 12)}px`;
       paintLinkResults();
-      (lpText.value ? lpTarget : lpText).focus();
-      lpTarget.select?.();
+      // The page is asked for first: with no text given, its own title is used.
+      lpTarget.focus();
+      lpTarget.select();
     }
 
     function paintLinkResults() {
@@ -4820,6 +5100,10 @@ const ADMIN = REPO.split('/')[0];
           row.dates = unquote(m[1]);
         } else if (t === '- items:') {
           row = { items: [] }; group?.rows.push(row);
+        } else if ((m = t.match(/^(- )?items:\s*\[(.*)\]$/))) {
+          // Written on one line, as the site's own navbox is.
+          if (m[1]) { row = { items: [] }; group?.rows.push(row); }
+          if (row) row.items = m[2].split(',').map((x) => unquote(x.trim())).filter(Boolean);
         } else if (t === 'items:') {
           if (row) row.items = [];
         } else if ((m = t.match(/^- (.*)$/)) && row) {
@@ -4860,13 +5144,14 @@ const ADMIN = REPO.split('/')[0];
       $('#f-romaji').value = [].concat(data.romaji ?? []).join('\n');
       $('#f-template').value = '';
       $('#f-type').value = data.type || 'overview';
-      $('#f-nation').value = data.nation || '';
+      setNation(data.nation);
       $('#f-icon').value = data.icon || '';
       $('#f-banner').value = data.banner || '';
       $('#f-welcome').value = data.welcome || '';
       $('#f-crumb').value = '';
       $('#f-authors').value = [].concat(data.authors ?? []).join(', ');
-      $('#f-navbox-on').checked = data.navbox !== 'none';
+      movedFrom = [].concat(data.movedFrom ?? []);
+      $('#f-navbox-on').checked = data.navbox ? data.navbox !== 'none' : pageKind !== 'article' || !!data.nation;
       $('#f-sidebar-on').checked = !!rows.length;
       $('#f-coords').value = data.coords || '';
       $('#f-ooc').checked = data.ooc === true || data.ooc === 'true';
@@ -7081,7 +7366,8 @@ const ADMIN = REPO.split('/')[0];
 
     /* ---- editable surfaces ---- */
     .ce { outline: none; border-radius: 2px; }
-    .ce:empty::before { content: attr(data-ph); color: #6b7177; pointer-events: none; }
+    .ce { min-height: 1lh; }
+    .ce:empty::before, .ce.blank::before { content: attr(data-ph); color: #6b7177; pointer-events: none; }
     .ce:focus { box-shadow: 0 0 0 2px rgb(100 133 209 / .35); }
     .ce a { color: var(--link); }
     .ce a[data-slug] { border-bottom: 1px dotted currentColor; }

@@ -8,7 +8,7 @@ groups:
     rows:
       - note: "**Bold** denotes nations with nation portals."
       - label: Evria
-        items: [alemannia, arverne, askurias, cortesia, demaruz, east-astriya, elvester, karjania, kemet,
+        items: [alemannia, arverne, askurias, cortesia, east-astriya, elvester, karjania, kemet,
                 marskapia, rudania, selmira, shivon, skjarnland, slytlia, sylesyjo, vicily, varahmehr]
       - label: Valtheria
         items: [axerfreditenshin, cahaya, furan, giathka, great-ai, guandong, jiang, mekha,

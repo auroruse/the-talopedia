@@ -4,7 +4,6 @@ city	Abazan	Rudania		3145	1321	23.0100	73.5155	23.01°NW 73.52°NE
 city	Acatlazohuacan	Auritania		1298	3990	10.6800	-91.6339	10.68°NW 91.63°SW
 city	Achikulak	Perovska		3755	1591	9.8100	72.8620	9.81°NW 72.86°NE
 city	Acra	Southeast Aphirica		3263	4130	-20.8950	-33.8745	20.89°SE 33.87°SW
-city	Adbâr	Demâruz		3462	2262	4.1400	37.7358	4.14°NW 37.74°NE
 city	Adrianopolis	East Astriya		3316	3183	-7.4850	4.3519	7.48°SE 4.35°NE
 city	Agila-Talois	Seignid		3925	584	22.3650	133.3733	22.36°NW 133.37°NE
 city	Agioanina	Vicily		3165	3230	-5.9250	-2.0874	5.92°SE 2.09°SW
@@ -109,7 +108,6 @@ city	Askalawa	Seignid		4043	675	19.2300	128.4951	19.23°NW 128.50°NE
 city	Aspadana	East Astriya		3351	3203	-8.3100	4.8917	8.31°SE 4.89°NE
 city	Assansole	West Bangala		4059	5010	-46.0350	-58.4033	46.04°SE 58.40°SW
 city	Assen	Alemannia		3042	2581	5.6550	14.7572	5.65°NW 14.76°NE
-city	Astrakhân	Demâruz		3445	2118	6.5550	42.9373	6.55°NW 42.94°NE
 city	Astralis	Dias		3106	5300	-36.0900	-109.8831	36.09°SE 109.88°SW
 city	Atanao	Seignid		3899	520	23.7150	137.6375	23.71°NW 137.64°NE
 city	Atanina	Seignid		3916	561	22.8450	134.8894	22.84°NW 134.89°NE
@@ -137,7 +135,6 @@ city	Ayonix	Noradia		4047	4962	-45.1350	-55.0652	45.13°SE 55.07°SW
 city	Āzādport	Varahmehr		4122	4017	-32.0850	4.8951	32.09°SE 4.90°NE
 city	Aziziye	Divia		3953	3431	-20.7600	20.3553	20.76°SE 20.36°NE
 city	Azmashir	Selmira		3370	3198	-8.5200	5.6996	8.52°SE 5.70°NE
-city	Azov	Demâruz		3392	2239	5.5350	36.8567	5.53°NW 36.86°NE
 city	Azuréa	Arverne		3063	2861	1.1400	6.1377	1.14°NW 6.14°NE
 city	Āþscyld	Eivorie		2324	3753	-1.1550	-43.4273	1.16°SE 43.43°SW
 city	B'Lao	Great Ai		4399	892	10.6350	119.3083	10.63°NW 119.31°NE
@@ -177,7 +174,6 @@ city	Bariccia	Vicily		3104	3117	-3.3150	-0.4049	3.31°SE 0.40°SW
 city	Barram	E.S.U.		1776	3038	17.7900	-47.1874	17.79°NW 47.19°SW
 city	Barranco	Auritania		1493	3844	9.9450	-79.2917	9.95°NW 79.29°SW
 city	Baru Makmur	Cahaya		4443	954	9.0450	116.3646	9.04°NW 116.36°NE
-city	Baruk-Khizdîn	Demâruz		3622	2341	0.5550	38.6685	0.55°NW 38.67°NE
 city	Bǎsavo	Slytlia		3312	2485	3.0450	25.6788	3.04°NW 25.68°NE
 city	Bashōura	Kinshū		3077	5580	-39.8550	-134.7712	39.85°SE 134.77°SW
 city	Bastsova	Rudania		3289	1604	16.6050	61.9865	16.61°NW 61.99°NE
@@ -197,7 +193,6 @@ city	Bebbel	Santee		1604	2843	23.2950	-50.1507	23.29°NW 50.15°SW
 city	Becedo	Askurias		2767	2875	5.3700	-3.4456	5.37°NW 3.45°SW
 city	Beining	Guandong		3083	691	33.3900	114.0859	33.39°NW 114.09°NE
 city	Beizhou	Furan		3530	802	25.0200	113.3518	25.02°NW 113.35°NE
-city	Belegost	Demâruz		3557	2239	3.0600	40.9317	3.06°NW 40.93°NE
 city	Belkamen	Rudania		3273	1487	18.6000	67.5378	18.60°NW 67.54°NE
 city	Bella Utis	Hollosend		1940	3499	8.4150	-51.5940	8.41°NW 51.59°SW
 city	Belograd	Giathka		3898	1786	4.7400	66.8825	4.74°NW 66.88°NE
@@ -226,7 +221,6 @@ city	Bingang	Furan		3347	468	32.7750	135.8375	32.77°NW 135.84°NE
 city	Bingi	Cahaya		4440	1008	8.2800	113.3921	8.28°NW 113.39°NE
 city	Bình Khang	Great Ai		4382	841	11.6550	122.0333	11.65°NW 122.03°NE
 city	Bình Lỗ	Great Ai		4190	835	14.6250	120.1791	14.62°NW 120.18°NE
-city	Bintuhf	Demâruz		3389	2234	5.6550	36.9731	5.65°NW 36.97°NE
 city	Bioly	Sylesyjo		3339	2230	6.4650	35.8449	6.46°NW 35.84°NE
 city	Bir Miftuħ	Sehreno		3960	4317	-34.1550	-17.2603	34.15°SE 17.26°SW
 city	Biram	Côte de Saumon		2732	3810	-8.1300	-35.5515	8.13°SE 35.55°SW
@@ -282,8 +276,6 @@ city	Buktoon	Hollosend		2373	3583	0.6600	-36.5682	0.66°NW 36.57°SW
 city	Bungaloo	Southeast Aphirica		3307	4207	-22.7100	-36.1123	22.71°SE 36.11°SW
 city	Buranachesk	Rudania		3120	2356	7.8600	25.1132	7.86°NW 25.11°NE
 city	Burghersville	E.S.U.		2035	3267	10.4700	-41.8257	10.47°NW 41.83°SW
-city	Buzrâbekhaz	Demâruz		3565	2239	2.9400	41.1234	2.94°NW 41.12°NE
-city	Buzrâgethlar	Demâruz		3551	2173	4.1400	43.3333	4.14°NW 43.33°NE
 city	Cadounie	Côte de Saumon		2599	3844	-6.6450	-40.3275	6.64°SE 40.33°SW
 city	Caertaff	Elvester		2797	2753	6.7500	1.4270	6.75°NW 1.43°NE
 city	Cairenza	Vicily		2975	3120	-1.4250	-4.4200	1.42°SE 4.42°SW
@@ -398,10 +390,7 @@ city	Dakhelia	Kemet		3564	3415	-14.6850	5.3416	14.68°SE 5.34°NE
 city	Dalis	Dias		3014	5287	-34.5150	-110.6083	34.51°SE 110.61°SW
 city	Damaibaru	Cahaya		4446	967	8.8050	115.6882	8.80°NW 115.69°NE
 city	Dämglühen-Altenwald	Ponurvia		1047	3065	28.3200	-88.3366	28.32°NW 88.34°SW
-city	Danakh-Khizdîn	Demâruz		3548	2189	3.9450	42.6390	3.95°NW 42.64°NE
-city	Danakhdubân	Demâruz		3513	2236	3.7650	39.9826	3.76°NW 39.98°NE
 city	Danfeng	Furan		3516	694	26.8500	120.6556	26.85°NW 120.66°NE
-city	Dankhul	Demâruz		3596	2162	3.6300	44.8281	3.63°NW 44.83°NE
 city	Darband	Varahmehr		4089	3600	-25.3350	20.4175	25.33°SE 20.42°NE
 city	Darülmülk	Selmira		3561	3263	-12.3600	10.3632	12.36°SE 10.36°NE
 city	Dashtvār	Varahmehr		4020	3543	-23.4450	19.3509	23.45°SE 19.35°NE
@@ -412,8 +401,6 @@ city	Dedeagach	East Astriya		3294	3205	-7.4850	2.9122	7.48°SE 2.91°NE
 city	Delano	Hollosend		1786	3451	11.4450	-57.2274	11.44°NW 57.23°SW
 city	Délivár	Cortesia		3237	2554	3.1350	21.2295	3.13°NW 21.23°NE
 city	Delvin	Hollosend		1553	3556	13.3650	-70.5696	13.37°NW 70.57°SW
-city	Demâr-dûm	Demâruz		3635	2338	0.4050	39.0859	0.40°NW 39.09°NE
-city	Demâriddîn	Demâruz		3507	2237	3.8400	39.7981	3.84°NW 39.80°NE
 city	Demirtas	East Astriya		3277	3119	-5.9400	5.0749	5.94°SE 5.07°NE
 city	Dengjiakou	Seignid		3811	749	21.6000	120.8684	21.60°NW 120.87°NE
 city	Deqiang	Guandong		3172	657	32.5650	118.2293	32.56°NW 118.23°NE
@@ -495,9 +482,6 @@ city	Edessa	Divia		3727	3243	-14.5500	17.3201	14.55°SE 17.32°NE
 city	Edlawada	Arunya		3806	4756	-38.4300	-49.7382	38.43°SE 49.74°SW
 city	Efricia	Vicily		2985	3077	-0.9300	-2.7888	0.93°SE 2.79°SW
 city	Ehecatépetl	Auritania		1231	3856	13.6950	-92.8838	13.70°NW 92.88°SW
-city	Ehomdubân	Demâruz		3532	2168	4.5000	43.0737	4.50°NW 43.07°NE
-city	Ehomdubân	Demâruz		3532	2168	4.5000	43.0737	4.50°NW 43.07°NE
-city	Ehomgethlar	Demâruz		3622	2315	0.9450	39.6261	0.94°NW 39.63°NE
 city	Eichenau	Neuhollmar		3186	5636	-42.3300	-138.7665	42.33°SE 138.77°SW
 city	Eilat	Shivon		3679	3485	-17.4600	7.2208	17.46°SE 7.22°NE
 city	Eirosen	Seignid		3930	537	22.9950	136.7226	22.99°NW 136.72°NE
@@ -537,7 +521,6 @@ city	Fawwara	Sehreno		4164	4373	-38.0550	-10.8634	38.05°SE 10.86°SW
 city	Fayetteville	Hollosend		1962	3351	10.3050	-47.0582	10.30°NW 47.06°SW
 city	Federico	Tierra Arcadia		2336	3014	9.7500	-22.8112	9.75°NW 22.81°SW
 city	Fehérváros	Alemannia		3170	2590	3.6000	18.1250	3.60°NW 18.13°NE
-city	Felbâr	Demâruz		3477	2294	3.4350	36.8983	3.43°NW 36.90°NE
 city	Fengzhou	Guandong		3280	550	32.5500	128.3029	32.55°NW 128.30°NE
 city	Fennmearsc	Eivorie		2387	3923	-4.6500	-48.5905	4.65°SE 48.59°SW
 city	Feorrgesæt	Eivorie		2212	3813	-0.3750	-48.2310	0.38°SE 48.23°SW
@@ -592,7 +575,6 @@ city	Ganyun	Furan		3680	581	26.0850	130.9129	26.08°NW 130.91°NE
 city	Gaoxiang	Furan		3512	417	31.0650	141.7918	31.07°NW 141.79°NE
 city	Garovia	Vicilian North Aphirica		2793	3931	-10.8600	-38.8249	10.86°SE 38.82°SW
 city	Gawaka	Seignid		3878	789	19.9950	119.1386	20.00°NW 119.14°NE
-city	Gêmdubân	Demâruz		3561	2163	4.1400	43.9623	4.14°NW 43.96°NE
 city	Genéveau	Arverne		3026	2796	2.6700	7.1110	2.67°NW 7.11°NE
 city	Genkai	Nichirin		2753	625	39.3300	113.3925	39.33°NW 113.39°NE
 city	Geoluæppeltun	Eivorie		2290	3875	-2.4750	-48.8946	2.47°SE 48.89°SW
@@ -707,8 +689,6 @@ city	Hohenbergen	Alemannia		3060	2652	4.3200	12.8571	4.32°NW 12.86°NE
 city	Holguín	Auritania		1143	3662	17.9250	-94.3642	17.92°NW 94.36°SW
 city	Hongzhou	Furan		3525	576	28.4850	129.4367	28.48°NW 129.44°NE
 city	Horinukida	Nichirin		2372	714	43.7100	96.7077	43.71°NW 96.71°NE
-city	Hrabukh-dûm	Demâruz		3500	2313	2.8050	36.7555	2.80°NW 36.76°NE
-city	Hrakhamâr	Demâruz		3586	2324	1.3500	38.4365	1.35°NW 38.44°NE
 city	Huaikou	Guandong		3244	575	32.7150	125.7973	32.71°NW 125.80°NE
 city	Huakai	Guandong		3261	635	31.5600	121.3244	31.56°NW 121.32°NE
 city	Huangdun	Furan		3597	602	27.0150	128.3877	27.01°NW 128.39°NE
@@ -718,7 +698,6 @@ city	Hudson	Salishia		1361	2539	31.5000	-54.3692	31.50°NW 54.37°SW
 city	Hueban	Hollosend		1684	3652	9.9600	-66.3868	9.96°NW 66.39°SW
 city	Hügelfels	Neuhollmar		3255	5619	-43.1100	-136.1228	43.11°SE 136.12°SW
 city	Hullámos	Cortesia		3192	2625	2.7450	17.5451	2.75°NW 17.55°NE
-city	Hundkhebbâr	Demâruz		3485	2364	2.2650	34.4982	2.26°NW 34.50°NE
 city	Hưng Hóa	Great Ai		4126	912	14.4300	114.8313	14.43°NW 114.83°NE
 city	Hürth	E.S.U.		2213	3158	9.4350	-31.6701	9.43°NW 31.67°SW
 city	Hyakutawara	Nichirin		2384	728	43.3200	95.7841	43.32°NW 95.78°NE
@@ -836,7 +815,6 @@ city	Kanegahara	Iriria		1501	4442	0.8550	-89.0762	0.85°NW 89.08°SW
 city	Kaplan	Perovska		3606	1614	11.7000	68.6897	11.70°NW 68.69°NE
 city	Kappara	Sehreno		3822	4140	-29.4300	-14.1753	29.43°SE 14.18°SW
 city	Karashar	Selmira		3391	3264	-9.8250	4.2769	9.82°SE 4.28°NE
-city	Karâz-id-Karâk	Demâruz		3639	2295	0.9900	40.7685	0.99°NW 40.77°NE
 city	Karhatak	Arunya		3671	4625	-34.4400	-46.3607	34.44°SE 46.36°SW
 city	Karihira	Nichirin		2833	621	38.1900	115.2750	38.19°NW 115.28°NE
 city	Kariston	Hollosend		1470	3592	14.0700	-75.4563	14.07°NW 75.46°SW
@@ -877,13 +855,9 @@ city	Khandesh	Arunya		3787	4631	-36.2700	-42.4121	36.27°SE 42.41°SW
 city	Khandkyapur	Arunya		3838	4796	-39.5100	-51.2299	39.51°SE 51.23°SW
 city	Kharigrav	Giathka		3703	1748	8.2350	64.5570	8.23°NW 64.56°NE
 city	Khe Sanh	Great Ai		4269	817	13.7100	122.1707	13.71°NW 122.17°NE
-city	Khebbâr	Demâruz		3449	2283	4.0200	36.6155	4.02°NW 36.62°NE
 city	Khờ-leng	Great Ai		4422	1068	7.6500	109.9672	7.65°NW 109.97°NE
 city	Khod	Perovska		3548	1470	14.7300	74.5397	14.73°NW 74.54°NE
-city	Khudshel-dûm	Demâruz		3494	2249	3.8550	39.0214	3.85°NW 39.02°NE
-city	Khudshelgethlar	Demâruz		3540	2350	1.6500	36.3667	1.65°NW 36.37°NE
 city	Khuramawa	Divia		4001	3411	-21.1800	23.1473	21.18°SE 23.15°NE
-city	Khvoy	Demâruz		3601	2343	0.8400	38.0956	0.84°NW 38.10°NE
 city	Kichwabai	Aztekische Islands		1114	4052	12.5100	-102.3693	12.51°NW 102.37°SW
 city	Kidachi	Nichirin		2652	795	38.2950	96.9713	38.29°NW 96.97°NE
 city	Kijinaki	Nichirin		2836	555	39.1350	121.0793	39.14°NW 121.08°NE
@@ -986,7 +960,6 @@ city	Lainval	Arverne		2949	2700	5.2650	7.9341	5.26°NW 7.93°NE
 city	Lampam	Cahaya		4627	1295	1.1700	101.2766	1.17°NW 101.28°NE
 city	Lạng Thương	Great Ai		4117	868	15.2250	117.3159	15.22°NW 117.32°NE
 city	Långdalshamn	Spetsbergen		2533	1905	23.4300	25.4709	23.43°NW 25.47°NE
-city	Lankharân	Demâruz		3617	2276	1.6050	40.9605	1.60°NW 40.96°NE
 city	Lannahechee	E.S.U.		1749	3000	18.7650	-47.4163	18.77°NW 47.42°SW
 city	Laodicea	Selmira		3660	3296	-14.3400	12.9897	14.34°SE 12.99°NE
 city	Lapsikan	Seignid		3950	868	17.7300	115.1432	17.73°NW 115.14°NE
@@ -1053,7 +1026,6 @@ city	Machline	Arverne		2913	2702	5.7750	6.7640	5.78°NW 6.76°NE
 city	Madinat Al-Dosser	Divia		4057	3689	-26.1900	15.5712	26.19°SE 15.57°NE
 city	Magdelstein	Alemannia		2979	2580	6.6150	12.9196	6.61°NW 12.92°NE
 city	Magnitsk	Rudania		3255	1895	12.7500	47.5340	12.75°NW 47.53°NE
-city	Maguzmgethlar	Demâruz		3547	2292	2.4150	38.6881	2.41°NW 38.69°NE
 city	Mahakam	Cahaya		4618	1123	3.8850	109.5802	3.88°NW 109.58°NE
 city	Mahapattana	Arunya		3375	4889	-33.9600	-72.9443	33.96°SE 72.94°SW
 city	Maia-Kalais	Seignid		3969	576	21.8250	134.3762	21.82°NW 134.38°NE
@@ -1085,7 +1057,6 @@ city	Maravento	Vicilian North Aphirica		2833	3895	-10.9200	-36.2595	10.92°SE 36
 city	Marienhafen	Kogelland		2107	5187	-19.4100	-117.8071	19.41°SE 117.81°SW
 city	Mariensburg	Alemannia		2999	2398	9.0450	20.0445	9.04°NW 20.04°NE
 city	Marjava	Cortesia		3138	2556	4.5900	18.3983	4.59°NW 18.40°NE
-city	Markarth	Demâruz		3429	2043	7.9200	45.5921	7.92°NW 45.59°NE
 city	Marnelui	Dämmerung Islands		885	2642	37.0950	-89.6683	37.09°NW 89.67°SW
 city	Marrowby	Hollosend		1974	3707	4.7850	-54.9093	4.78°NW 54.91°SW
 city	Marsa l-Għatran	Sehreno		3780	4133	-28.6950	-15.5469	28.69°SE 15.55°SW
@@ -1137,8 +1108,6 @@ city	Middelrād	Eivorie		2196	3744	0.9000	-46.9091	0.90°NW 46.91°SW
 city	Midorimori	Kinshū		2978	5451	-36.4350	-124.6542	36.43°SE 124.65°SW
 city	Mikariba	Nichirin		2798	710	37.3800	107.1380	37.38°NW 107.14°NE
 city	Mikawahara	Nichirin		2562	820	39.2700	92.7144	39.27°NW 92.71°NE
-city	Mikil-id-Karâk	Demâruz		3481	2247	4.0800	38.7779	4.08°NW 38.78°NE
-city	Mikilgethlar	Demâruz		3544	2280	2.6400	39.0659	2.64°NW 39.07°NE
 city	Miklós	Cortesia		3191	2537	4.0800	20.5517	4.08°NW 20.55°NE
 city	Millesani	E.S.U.		1931	2957	16.6800	-37.7823	16.68°NW 37.78°SW
 city	Milovsk	Giathka		3628	1751	9.3150	62.8109	9.31°NW 62.81°NE
@@ -1146,7 +1115,6 @@ city	Mimasaka	Nichirin		2665	655	40.2000	108.9759	40.20°NW 108.98°NE
 city	Ming'an	Guandong		3345	634	30.3150	122.6389	30.31°NW 122.64°NE
 city	Minggan	Guandong		3313	630	30.8550	122.4803	30.85°NW 122.48°NE
 city	Mirantibus	Ponurvia		1269	3080	24.7650	-74.9552	24.76°NW 74.96°SW
-city	Mirovuz	Demâruz		3467	2337	2.9400	35.0448	2.94°NW 35.04°NE
 city	Misono	Dar Hadid		3474	3873	-20.2050	-15.4352	20.21°SE 15.44°SW
 city	Misurata	Vicily		3067	3248	-4.7250	-5.7309	4.72°SE 5.73°SW
 city	Mitajiri	Nichirin		2737	622	39.6150	113.3373	39.62°NW 113.34°NE
@@ -1228,7 +1196,6 @@ city	Nauhcampa	Auritania		1297	3907	11.9400	-90.2767	11.94°NW 90.28°SW
 city	Nawasqa	Antiqa		1762	4609	-5.5650	-91.0393	5.56°SE 91.04°SW
 city	Nawi	Cahaya		4392	1178	6.4500	103.8636	6.45°NW 103.86°NE
 city	Naxxar	Sehreno		3875	4351	-33.3900	-22.7027	33.39°SE 22.70°SW
-city	Nazran	Demâruz		3543	2203	3.8100	41.9770	3.81°NW 41.98°NE
 city	Ndorena	Vicilian North Aphirica		2864	3975	-12.5850	-38.7483	12.58°SE 38.75°SW
 city	Neapolis	Vicily		3042	3106	-2.2200	-1.9686	2.22°SE 1.97°SW
 city	Neaveville	Hollosend		1597	3467	14.0400	-66.4692	14.04°NW 66.47°SW
@@ -1263,7 +1230,6 @@ city	Nīewescēafford	Eivorie		2282	3786	-1.0200	-45.6372	1.02°SE 45.64°SW
 city	Niitsu	Nichirin		2526	711	41.4450	100.9268	41.45°NW 100.93°NE
 city	Nikolaevsk	Rudania		3263	1813	13.8600	51.4184	13.86°NW 51.42°NE
 city	Nikonya	Selmira		3618	3130	-11.2200	16.7251	11.22°SE 16.73°NE
-city	Nilakhîn	Demâruz		3527	2349	1.8600	36.0858	1.86°NW 36.09°NE
 city	Nimdallr	Skjarnland		2779	2491	10.9500	9.8368	10.95°NW 9.84°NE
 city	Ninh Thuận	Great Ai		4399	876	10.8750	120.2161	10.87°NW 120.22°NE
 city	Ninhai	Great Ai		4117	842	15.6150	118.8748	15.62°NW 118.87°NE
@@ -1274,7 +1240,6 @@ city	Nizamnagar	Arunya		3735	4623	-35.3700	-43.8880	35.37°SE 43.89°SW
 city	Nizhegorod	Rudania		3108	2070	12.3300	36.0834	12.33°NW 36.08°NE
 city	Nizuc	Auritania		1425	4006	8.5350	-85.5423	8.53°NW 85.54°SW
 city	Nobata	Nichirin		2716	812	37.0800	97.1429	37.08°NW 97.14°NE
-city	Nogrod	Demâruz		3510	2231	3.8850	40.1010	3.88°NW 40.10°NE
 city	Nōkōki	Woxza		3537	5121	-39.8700	-85.3142	39.87°SE 85.31°SW
 city	Nongcheng	Furan		3437	421	32.1300	140.7154	32.13°NW 140.72°NE
 city	Noradia City	Noradia		3957	5019	-44.6400	-63.2143	44.64°SE 63.21°SW
@@ -1290,7 +1255,6 @@ city	Nouvelle-Havre	Barbary		2624	3225	2.2650	-18.4955	2.26°NW 18.50°SW
 city	Novokamen	Giathka		3796	1949	3.8250	57.8695	3.82°NW 57.87°NE
 city	Novokrepost	Giathka		3868	1947	2.7750	59.4635	2.77°NW 59.46°NE
 city	Novomurmursk	Axerfreditenshin		3169	1114	25.7550	86.3647	25.75°NW 86.36°NE
-city	Novorodubân	Demâruz		3452	2305	3.6450	35.8624	3.65°NW 35.86°NE
 city	Novoselsk	Giathka		3790	2013	2.9550	55.1198	2.96°NW 55.12°NE
 city	Novospatrya	Rudania		3142	1467	20.8650	65.4155	20.86°NW 65.42°NE
 city	Novotessa	Giathka		3623	1949	6.4200	54.0775	6.42°NW 54.08°NE
@@ -1303,8 +1267,6 @@ city	Nuevo Cartago	Askurias		2684	3029	4.3050	-10.8699	4.30°NW 10.87°SW
 city	Nuevo Cartago	Auritania		1469	4109	6.3300	-85.1918	6.33°NW 85.19°SW
 city	Nuevo Hammerford	Auritania		1096	3859	15.6750	-100.3713	15.67°NW 100.37°SW
 city	Nugolefa	New Celyddon		4149	376	22.1250	150.0862	22.13°NW 150.09°NE
-city	Nuldubân	Demâruz		3463	2278	3.8850	37.1538	3.88°NW 37.15°NE
-city	Nuldubân	Demâruz		3463	2278	3.8850	37.1538	3.88°NW 37.15°NE
 city	Nuna	E.S.U.		2010	3038	14.2800	-36.6561	14.28°NW 36.66°SW
 city	Nuova Fiorentina	Vicily		3130	3189	-4.7850	-1.8694	4.78°SE 1.87°SW
 city	Nupkes	Nichirin		2154	884	44.4300	75.2469	44.43°NW 75.25°NE
@@ -1521,7 +1483,6 @@ city	Roudanjärvi	Karjania		2914	2255	12.4650	22.9483	12.46°NW 22.95°NE
 city	Rubezhgrad	Giathka		3875	1972	2.2950	58.5839	2.29°NW 58.58°NE
 city	Rüchenberg	Alemannia		3051	2564	5.7750	15.6118	5.78°NW 15.61°NE
 city	Rudnogorsk	Rudania		3275	1831	13.4100	50.9048	13.41°NW 50.90°NE
-city	Rustavi	Demâruz		3506	2310	2.7600	37.0151	2.76°NW 37.02°NE
 city	Ruzhev	Perovska		3729	1631	9.6000	70.4552	9.60°NW 70.46°NE
 city	Ryba	Sylesyjo		3203	2373	6.3600	26.7934	6.36°NW 26.79°NE
 city	Ryōgaku	Nichirin		2880	747	35.5950	105.8561	35.59°NW 105.86°NE
@@ -1614,7 +1575,6 @@ city	Seori	Kinshū		3103	5640	-41.1450	-140.2088	41.14°SE 140.21°SW
 city	Serapat	Cahaya		4653	1226	1.8150	104.9260	1.81°NW 104.93°NE
 city	Serra Nova	Hollosend		1962	3556	7.2300	-51.9971	7.23°NW 52.00°SW
 city	Setoi	Cahaya		4687	1174	2.0850	107.8894	2.08°NW 107.89°NE
-city	Sevastobûl	Demâruz		3417	2373	3.1500	32.4560	3.15°NW 32.46°NE
 city	Severomilsk	Giathka		3669	1714	9.2550	65.3725	9.26°NW 65.37°NE
 city	Sëwas	Selmira		3640	3162	-12.0300	16.5525	12.03°SE 16.55°NE
 city	Shalem	Shivon		3723	3703	-21.3900	0.7871	21.39°SE 0.79°NE
@@ -1661,7 +1621,6 @@ city	Silvastria	Hollosend		1978	3384	9.5700	-47.1988	9.57°NW 47.20°SW
 city	Simbirsk	Rudania		3194	2031	11.6250	40.0651	11.62°NW 40.07°NE
 city	Simhapuri	Arunya		3680	4887	-38.5050	-63.2858	38.51°SE 63.29°SW
 city	Simpanssilahti	Kullanmaan		2151	3891	-0.6300	-52.5680	0.63°SE 52.57°SW
-city	Simtherbûl	Demâruz		3415	2360	3.3750	32.8831	3.37°NW 32.88°NE
 city	Sineşehir	Selmira		3597	3082	-10.1850	17.4215	10.18°SE 17.42°NE
 city	Singal	Divia		3897	3329	-18.3900	21.4160	18.39°SE 21.42°NE
 city	Singhnagar	Noradia		3890	4860	-41.2500	-53.7231	41.25°SE 53.72°SW
@@ -1697,7 +1656,6 @@ city	Starfell	E.S.U.		2070	3278	9.7800	-40.6582	9.78°NW 40.66°SW
 city	Stjärnvik	Skjarnland		2848	2519	9.4950	11.0341	9.49°NW 11.03°NE
 city	Stonebridge	Hollosend		1867	3639	7.4100	-57.9295	7.41°NW 57.93°SW
 city	Strålholm	Skjarnland		2892	2321	11.8050	19.7161	11.80°NW 19.72°NE
-city	Stravrobûl	Demâruz		3466	2242	4.3800	38.5985	4.38°NW 38.60°NE
 city	Strawberry	Hollosend		1451	3263	19.2900	-69.1896	19.29°NW 69.19°SW
 city	Strømmå	Zephran		3975	2129	-1.5600	56.3569	1.56°SE 56.36°NE
 city	Sturnheim	Alemannia		3032	2707	3.9150	10.1934	3.91°NW 10.19°NE
@@ -1711,7 +1669,6 @@ city	Sultanönü	Selmira		3479	3206	-10.2750	9.2455	10.27°SE 9.25°NE
 city	Sumerajima	Nichirin		3036	657	34.6050	115.9545	34.60°NW 115.95°NE
 city	Summi	E.S.U.		1989	3072	14.0850	-38.5181	14.08°NW 38.52°SW
 city	Sunagasumi	Nichirin		2843	598	38.3850	117.4368	38.38°NW 117.44°NE
-city	Sundabâr	Demâruz		3640	2354	0.0900	38.6186	0.09°NW 38.62°NE
 city	Sundberg	Skjarnland		2843	2454	10.5450	13.2188	10.54°NW 13.22°NE
 city	Surame	E.S.U.		2090	3103	12.1050	-35.1127	12.10°NW 35.11°SW
 city	Suraveda	Arunya		3758	4540	-34.4700	-38.0227	34.47°SE 38.02°SW
@@ -1884,7 +1841,6 @@ city	Valentine	Hollosend		1546	3307	17.2050	-65.3163	17.20°NW 65.32°SW
 city	Välivlahti	Karjania		3010	2127	12.9450	30.9402	12.94°NW 30.94°NE
 city	Vân Đồn	Great Ai		4093	826	16.2150	119.5487	16.21°NW 119.55°NE
 city	Van Horn	E.S.U.		2019	3105	13.1400	-38.1499	13.14°NW 38.15°SW
-city	Vanadzor	Demâruz		3533	2332	2.0250	36.8593	2.02°NW 36.86°NE
 city	Vandara	Noradia		4027	4953	-44.7000	-55.1921	44.70°SE 55.19°SW
 city	Vandralis	E.S.U.		1824	3171	15.0750	-48.5405	15.07°NW 48.54°SW
 city	Vangaprolu	Arunya		3711	4871	-38.7300	-61.0884	38.73°SE 61.09°SW
@@ -1926,10 +1882,8 @@ city	Vistara Puram	Noradia		3884	4930	-42.2100	-59.0960	42.21°SE 59.10°SW
 city	Vistgarde	Alemannia		2989	2431	8.7000	18.5314	8.70°NW 18.53°NE
 city	Vivanta	Noradia		3831	4947	-41.6700	-62.3464	41.67°SE 62.35°SW
 city	Vivantapur	Noradia		3801	4926	-40.9050	-61.8698	40.91°SE 61.87°SW
-city	Vladikavkaz	Demâruz		3551	2208	3.6150	41.9760	3.61°NW 41.98°NE
 city	Vohenholz	Ponurvia		1076	3027	28.4550	-85.5910	28.45°NW 85.59°SW
 city	Volchansk	Giathka		3789	2096	1.7250	51.7825	1.72°NW 51.78°NE
-city	Volgodonsk	Demâruz		3389	2200	6.1650	38.2931	6.16°NW 38.29°NE
 city	Volkstrom	Ponurvia		1238	2702	30.9000	-66.8832	30.90°NW 66.88°SW
 city	Volnograd	Giathka		3702	1838	6.9000	60.5632	6.90°NW 60.56°NE
 city	Vongkac	Great Ai		4399	1092	7.6350	108.4065	7.63°NW 108.41°NE
@@ -2034,7 +1988,6 @@ city	Zalesie Nad Księżycem	Zephran		3890	2233	-1.8450	50.7504	1.84°SE 50.75°
 city	Zamorsk	Rudania		3210	1350	21.6000	73.4211	21.60°NW 73.42°NE
 city	Zarentia	Vicily		3078	3137	-3.2250	-1.8358	3.22°SE 1.84°SW
 city	Zarienne	Côte de Saumon		2628	3831	-6.8850	-39.0796	6.88°SE 39.08°SW
-city	Zarinbad	Demâruz		3652	2337	0.1650	39.5225	0.17°NW 39.52°NE
 city	Zasratov	Rudania		3145	1692	17.4450	54.0707	17.44°NW 54.07°NE
 city	Zaton	Perovska		3652	1616	10.9800	69.5672	10.98°NW 69.57°NE
 city	Zavkhan	Perovska		3522	1549	13.9350	70.0335	13.93°NW 70.03°NE
@@ -2055,10 +2008,7 @@ city	Zharatov	Rudania		3291	2099	9.1500	39.8071	9.15°NW 39.81°NE
 city	Zhaur	Rudania		3345	1632	15.3450	61.9530	15.34°NW 61.95°NE
 city	Zheleznogorod	Giathka		3673	1786	8.1150	62.2202	8.12°NW 62.22°NE
 city	Zhenlang	Furan		3324	394	34.2300	141.8505	34.23°NW 141.85°NE
-city	Zhikgethlar	Demâruz		3462	2298	3.6000	36.3750	3.60°NW 36.38°NE
 city	Zhugezhen	Furan		3653	643	25.5600	126.1173	25.56°NW 126.12°NE
-city	Ziringethlar	Demâruz		3506	2226	4.0200	40.1954	4.02°NW 40.20°NE
-city	Zirinkhebbâr	Demâruz		3662	2352	-0.2100	39.3919	0.21°SE 39.39°NE
 city	Zitkahan	Santee		1680	2861	21.8850	-46.8135	21.88°NW 46.81°SW
 city	Zixza	Woxza		3492	5310	-42.0300	-102.3265	42.03°SE 102.33°SW
 city	Ziyāratgah	Varahmehr		4075	3543	-24.2700	21.8530	24.27°SE 21.85°NE
