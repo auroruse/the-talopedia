@@ -4,9 +4,10 @@ import { ledeOf, asset } from '../lib/inline.mjs';
 import { firstImage } from '../lib/featured.mjs';
 import { categoryOf } from '../lib/categories.mjs';
 import { nation } from '../lib/registry.mjs';
+import { factsOf, summaryOf } from '../lib/card.mjs';
 
 /** What a Discord card says of a page beyond its name (scripts/announce.mjs, and Avium's Discord bot): its
-    category, its picture, and the nations on its byline. Left out when there is nothing to say. */
+    category, its picture, the nations on its byline, its native name, its opening and its facts. Left out when there is nothing to say. */
 const card = (e: any) => {
   const picture = firstImage(e.data, e.body);
   const by = (e.data.authors?.length ? e.data.authors : [e.data.nation]).map((id: string) => nation(id)).filter(Boolean);
@@ -15,6 +16,9 @@ const card = (e: any) => {
     ...(picture ? { picture: asset(picture) } : {}),
     ...(by.length ? { nations: by.map((n: any) => n.name) } : {}),
     ...(by[0]?.flag ? { flag: asset(by[0].flag) } : {}),
+    ...(e.data.nativeTitle ? { native: [].concat(e.data.nativeTitle) } : {}),
+    summary: summaryOf(e.body),
+    facts: factsOf(e.data),
   };
 };
 
