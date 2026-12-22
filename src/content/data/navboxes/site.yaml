@@ -4,33 +4,92 @@
 # A new nation is listed here by hand. `navbox: site` on an article says which navbox
 # that article carries at the foot of the page; it does not put the nation in one.
 groups:
-  - label: Nations
+  - label: "Nations"
     rows:
       - note: "**Bold** denotes nations with nation portals."
-      - label: Evria
-        items: [alemannia, arverne, askurias, cortesia, east-astriya, elvester, karjania, kemet,
-                marskapia, rudania, selmira, shivon, skjarnland, slytlia, sylesyjo, vicily, varahmehr]
-      - label: Valtheria
-        items: [axerfreditenshin, cahaya, furan, giathka, great-ai, guandong, jiang, mekha,
-                nichirin, perovska, seignid, zephran]
-      - label: Elysia
-        items: [antiqa, auritania, esu, hollosend, ponurvia, salishia, santee]
-      - label: Pelagonia
-        items: [arunya, dias, eivorie, noradia, orodia, sehreno, woxza]
-  - label: World History
+      - label: "Evria"
+        items:
+          - "alemannia"
+          - "arverne"
+          - "askurias"
+          - "cortesia"
+          - "east-astriya"
+          - "elvester"
+          - "karjania"
+          - "kemet"
+          - "marskapia"
+          - "rudania"
+          - "selmira"
+          - "shivon"
+          - "skjarnland"
+          - "slytlia"
+          - "sylesyjo"
+          - "vicily"
+          - "varahmehr"
+      - label: "Valtheria"
+        items:
+          - "axerfreditenshin"
+          - "cahaya"
+          - "furan"
+          - "giathka"
+          - "great-ai"
+          - "guandong"
+          - "mekha"
+          - "nichirin"
+          - "perovska"
+          - "seignid"
+          - "zephran"
+      - label: "Elysia"
+        items:
+          - "antiqa"
+          - "auritania"
+          - "esu"
+          - "hollosend"
+          - "ponurvia"
+          - "salishia"
+      - label: "Pelagonia"
+        items:
+          - "arunya"
+          - "dias"
+          - "eivorie"
+          - "noradia"
+          - "sehreno"
+  - label: "World History"
     rows:
-      - items: ["[[napolyonic-wars|The Napolyonic Wars]]", "[[great-war|The Great War]]"]
-  - label: Geography
+      - items:
+          - "napolyonic-wars|The Napolyonic Wars"
+          - "great-war"
+  - label: "Geography"
     rows:
-      - items: [list-of-named-geographical-features]
-      - label: Continents
-        items: [evria, valtheria, elysia, pelagonia, hyperborea, tartarus]
-      - label: Bodies of Water
-        items: [eastern-panthalassan-ocean, western-panthalassan-ocean, hyperborean-ocean]
-  - label: Beyond Avium
+      - items:
+          - "list-of-named-geographical-features"
+      - label: "Continents"
+        items:
+          - "evria"
+          - "valtheria"
+          - "elysia"
+          - "pelagonia"
+          - "hyperborea"
+          - "tartarus"
+      - label: "Bodies of Water"
+        items:
+          - "eastern-panthalassan-ocean"
+          - "western-panthalassan-ocean"
+          - "hyperborean-ocean"
+  - label: "Beyond Avium"
     rows:
-      - items: [aquila-galaxy]
-      - label: Ignis System
-        items: [ignis-system, hephae, surtara, avium, baunerth, argentis, celithea]
-      - label: The Greater Universe
-        items: [list-of-known-external-celestial-bodies]
+      - items:
+          - "aquila-galaxy"
+      - label: "Ignis System"
+        items:
+          - "ignis-prime"
+          - "umbra-magna"
+          - "hephae"
+          - "surtara"
+          - "avium"
+          - "baunerth"
+          - "kifune"
+          - "celithea"
+      - label: "The Greater Universe"
+        items:
+          - "list-of-known-external-celestial-bodies"
