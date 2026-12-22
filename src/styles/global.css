@@ -171,6 +171,10 @@ a.ext::after {
   --ext: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M4 1h7v7H9.5V3.56L2.6 10.46 1.54 9.4 8.44 2.5H4z"/></svg>');
 }
 
+/* Raised and lowered text is small and takes no room of its own, so the line it is on
+   stays as tall as the lines around it. */
+sup, sub { font-size: .68em; line-height: 0; }
+
 /* ---- headings ---- */
 .article h2 {
   font: 400 24px/1.3 var(--display);

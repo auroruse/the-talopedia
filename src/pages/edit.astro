@@ -80,8 +80,8 @@ const ADMIN = REPO.split('/')[0];
         <div class="drop-menu list" id="marks-menu" hidden>
           <button type="button" data-cmd="bold"><b>Bold</b><kbd>⌘B</kbd></button>
           <button type="button" data-cmd="italic"><i>Italic</i><kbd>⌘I</kbd></button>
-          <button type="button" data-cmd="superscript">Superscript</button>
-          <button type="button" data-cmd="subscript">Subscript</button>
+          <button type="button" data-cmd="superscript">Superscript<kbd>⌘.</kbd></button>
+          <button type="button" data-cmd="subscript">Subscript<kbd>⌘,</kbd></button>
         </div>
       </div>
       <button data-cmd="link" class="txt" title="Link (⌘K)" aria-label="Link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 1 0-4.24-4.25l-1 1M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 1 0 4.24 4.25l1-1"/></svg></button>
@@ -4787,6 +4787,11 @@ const ADMIN = REPO.split('/')[0];
       if (e.shiftKey && (e.code === 'Digit8' || e.code === 'Digit7')) { e.preventDefault(); toggleList(e.code === 'Digit7'); return; }
       const k = e.key.toLowerCase();
       if (k === 'b' || k === 'i' || k === 'k') { e.preventDefault(); runCmd(k === 'k' ? 'link' : k === 'b' ? 'bold' : 'italic'); }
+      // As Google Docs and Wikipedia's editor have them. Outside the text the browser keeps its own.
+      if ((k === '.' || k === ',') && !e.shiftKey && !e.altKey && document.activeElement?.matches?.('.ce, .ed-tbl, .ed-list')) {
+        e.preventDefault();
+        runCmd(k === '.' ? 'superscript' : 'subscript');
+      }
       if (k === 'z') { e.preventDefault(); (e.shiftKey ? $('#redo') : $('#undo')).click(); }
       if (k === 'y') { e.preventDefault(); $('#redo').click(); }
       if (k === 's' && DEV) { e.preventDefault(); $('#save').click(); }

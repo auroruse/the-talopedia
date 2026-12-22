@@ -331,6 +331,16 @@ async function set({ p, openText, md, whole, reopened, faults, caret }) {
   await steps('a block removed', 'one\n\ntwo', async () => { await hit('.blk-para .ce', 0); await here('Remove'); }, 'two');
   await steps('the only block removed leaves one to write in', 'one', async () => { await hit('.blk-para .ce', 0); await here('Remove'); await p.type('new'); }, 'new');
   await steps('bold from the menu', 'one two', async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await hit('#marks'); await hit('#marks-menu [data-cmd="bold"]'); }, '**one** two');
+  const tall = () => p.eval(() => document.querySelector('#body .ce').getBoundingClientRect().height);
+  for (const [key, tag] of [['.', 'sup'], [',', 'sub']]) {
+    await steps(`${tag} from the keys, with the line no taller`, 'one two', async () => {
+      await p.click(...await at('.blk-para .ce', 0), { count: 2 });
+      const was = await tall(); await p.key(key, { meta: true }); const now = await tall();
+      if (now !== was) throw new Error(`the line went from ${was} to ${now}`);
+    }, `<${tag}>one</${tag}> two`);
+    await steps(`${tag} taken off by the same keys`, `<${tag}>one</${tag}> two`, async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await p.key(key, { meta: true }); }, 'one two');
+  }
+  await steps('sup turned to sub', '<sup>one</sup> two', async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await p.key(',', { meta: true }); }, '<sub>one</sub> two');
   await steps('a list numbered, then a paragraph again', '- one\n- two', async () => { await hit('.ed-list .ce', 0); await named('List'); await here('Numbered'); }, '1. one\n2. two');
   await steps('a table row from the toolbar', T, async () => { await hit('.ed-tbl .ce', 2); await named('Table'); await here('Insert Row Below'); await p.type('n'); }, '| A | B |\n| --- | --- |\n| c | d |\n| n |  |');
   await steps('two cells merged without a drag', T, async () => { await hit('.ed-tbl .ce', 2); await here('Merge Right'); }, '<table>\n<tr><th>A</th><th>B</th></tr>\n<tr><td colspan="2">c<br>d</td></tr>\n</table>');
