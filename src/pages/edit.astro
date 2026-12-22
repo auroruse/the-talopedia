@@ -664,6 +664,18 @@ const ADMIN = REPO.split('/')[0];
       return q || raw;
     }
 
+    /** Superscript, subscript and small print pasted as written-out tags, <sup>2</sup>,
+        made what they say: they are saved as those same tags, so the page shows them so. */
+    const tagsIn = (html) => html.replace(/&lt;(sup|sub|small)&gt;([^<]*?)&lt;\/\1&gt;/gi, (_, t, x) => `<${t.toLowerCase()}>${x}</${t.toLowerCase()}>`);
+    /** Pasted plain text as HTML. */
+    const textHtml = (text) => tagsIn(esc(text));
+    /** Pasted plain text, on one line, in at the caret. */
+    function pastePlain(text) {
+      const line = oneLine(text), html = textHtml(line);
+      if (html === esc(line)) document.execCommand('insertText', false, line);
+      else insertHtml(html);
+    }
+
     /** Strip a pasted fragment down to what this editor can represent. */
     function keepTokens(html) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -699,7 +711,7 @@ const ADMIN = REPO.split('/')[0];
         }
         return out;
       };
-      return walk(doc.body);
+      return tagsIn(walk(doc.body));
     }
 
     /** Fill a table from tab-separated text, growing it to fit. */
@@ -752,7 +764,8 @@ const ADMIN = REPO.split('/')[0];
           unglue(d);
           return;
         }
-        document.execCommand('insertText', false, d.classList.contains('outline') ? text.trim() : oneLine(text));
+        if (d.classList.contains('outline')) document.execCommand('insertText', false, text.trim());
+        else { pastePlain(text); unglue(d); }
       });
       d.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); onEnter?.(d, e); }
@@ -1373,7 +1386,7 @@ const ADMIN = REPO.split('/')[0];
       const clean = !plainPaste && html ? keepTokens(html) : '';
       const lines = clean.replace(/<[^>]*>/g, '').trim()
         ? clean.split(/(?:\s*<br>\s*)+/)
-        : text.replace(/\r/g, '').split(/\n+/).map(esc);
+        : text.replace(/\r/g, '').split(/\n+/).map(textHtml);
       const kept = lines.map((l) => l.trim()).filter((l) => l.replace(/<[^>]*>/g, '').trim() || /data-tok/.test(l));
       return kept.length > 1 ? kept : null;
     }
@@ -1465,10 +1478,10 @@ const ADMIN = REPO.split('/')[0];
       let stack = [];
       for (const l of lines) {
         const m = l.match(BUL);
-        if (!m) { out.push({ kind: 'para', html: esc(l.trim()) }); stack = []; continue; }
+        if (!m) { out.push({ kind: 'para', html: textHtml(l.trim()) }); stack = []; continue; }
         const ind = m[1].replace(/\t/g, '    ').length;
         while (stack.length && stack[stack.length - 1] >= ind) stack.pop();
-        const entry = { html: esc(l.slice(m[0].length).trim()), level: stack.length };
+        const entry = { html: textHtml(l.slice(m[0].length).trim()), level: stack.length };
         stack.push(ind);
         const ordered = /\d/.test(m[2]);
         const last = out[out.length - 1];
@@ -1930,7 +1943,7 @@ const ADMIN = REPO.split('/')[0];
               const clean = plainPaste || !html ? '' : trimBreaks(keepTokens(html));
               plainPaste = false;
               if (hasText(clean)) { insertHtml(clean); unglue(boxOf(here())); }
-              else document.execCommand('insertText', false, oneLine(text));
+              else { pastePlain(text); unglue(boxOf(here())); }
               return;
             }
             plainPaste = false;
@@ -2373,7 +2386,7 @@ const ADMIN = REPO.split('/')[0];
       if (md != null) { replaceChosen(parseBody(md).map((d) => block(d.kind, d))); return; }
       const listed = pastedBlocks(dt);
       if (listed) { plainPaste = false; replaceChosen(madeOf(listed)); return; }
-      const lines = pastedLines(dt) || [esc(dt.getData('text/plain').trim())].filter(Boolean);
+      const lines = pastedLines(dt) || [textHtml(dt.getData('text/plain').trim())].filter(Boolean);
       plainPaste = false;
       replaceChosen(lines.map(paraOf));
     });
@@ -2946,8 +2959,8 @@ const ADMIN = REPO.split('/')[0];
           unglue(ceOf(getSelection().anchorNode));
           return;
         }
-        if (/\n/.test(text.trim())) insertHtml(text.trim().split(/\s*\n\s*/).map(esc).join('<br>'));
-        else document.execCommand('insertText', false, oneLine(text));
+        if (/\n/.test(text.trim())) insertHtml(text.trim().split(/\s*\n\s*/).map(textHtml).join('<br>'));
+        else { pastePlain(text); unglue(ceOf(getSelection().anchorNode)); }
       });
       /** Every cell with its one box and everything in it, whatever the browser did: with a
           cell's whole text selected, an edit takes the box out along with the text. */

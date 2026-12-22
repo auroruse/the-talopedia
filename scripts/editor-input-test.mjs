@@ -340,6 +340,17 @@ async function set({ p, openText, md, whole, reopened, faults, caret }) {
     }, `<${tag}>one</${tag}> two`);
     await steps(`${tag} taken off by the same keys`, `<${tag}>one</${tag}> two`, async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await p.key(key, { meta: true }); }, 'one two');
   }
+  const paste = (text, html) => p.eval(([t, h]) => {
+    const dt = new DataTransfer(); dt.setData('text/plain', t); if (h) dt.setData('text/html', h);
+    document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+  }, [text, html]);
+  const raised = async (n) => { const got = await p.eval(() => [...document.querySelectorAll('#body sup, #body sub')].map((x) => x.textContent).join()); if (got !== n) throw new Error(`raised or lowered: ${got}`); };
+  const W = 'x 10<sup>23</sup> kg, H<sub>2</sub>O, a < b';
+  await steps('written-out sup and sub tags pasted as text', 'one', async () => { await hit('.blk-para .ce', 0, 'right'); await paste(W); await raised('23,2'); await p.type('z'); }, `one${W}z`);
+  await steps('and as HTML', 'one', async () => { await hit('.blk-para .ce', 0, 'right'); await paste(W, '<p>x 10&lt;sup&gt;23&lt;/sup&gt; kg, H&lt;sub&gt;2&lt;/sub&gt;O, a &lt; b</p>'); await raised('23,2'); }, `one${W}`);
+  await steps('and over two paragraphs', 'one', async () => { await hit('.blk-para .ce', 0, 'right'); await paste(`${W}\n\n${W}`); await raised('23,2,23,2'); }, `one${W}\n\n${W}`);
+  await steps('and in a list item', '- one', async () => { await hit('.ed-list .ce', 0, 'right'); await paste(W); await raised('23,2'); }, `- one${W}`);
+  await steps('and in a table cell', '| A | B |\n| --- | --- |\n| c | d |', async () => { await hit('.ed-tbl .ce', 2, 'right'); await paste('m/s<sup>2</sup>'); await raised('2'); }, '| A | B |\n| --- | --- |\n| cm/s<sup>2</sup> | d |');
   await steps('sup turned to sub', '<sup>one</sup> two', async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await p.key(',', { meta: true }); }, '<sub>one</sub> two');
   await steps('a list numbered, then a paragraph again', '- one\n- two', async () => { await hit('.ed-list .ce', 0); await named('List'); await here('Numbered'); }, '1. one\n2. two');
   await steps('a table row from the toolbar', T, async () => { await hit('.ed-tbl .ce', 2); await named('Table'); await here('Insert Row Below'); await p.type('n'); }, '| A | B |\n| --- | --- |\n| c | d |\n| n |  |');
