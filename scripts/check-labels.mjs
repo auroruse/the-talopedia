@@ -13,7 +13,7 @@ import path from 'node:path';
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const FILES = [...walk('src/pages'), ...walk('src/layouts'), ...walk('src/components')]
   .filter((f) => f.endsWith('.astro') && !/manual-of-style|pickem/.test(f))
-  .concat(['src/lib/saving.mjs', 'server/worker.js', 'astro.config.mjs']);
+  .concat(['src/lib/saving.mjs', 'src/lib/review-view.js', 'server/worker.js', 'astro.config.mjs']);
 const allow = new Set(fs.readFileSync('scripts/labels-allow.txt', 'utf8').split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#')));
 const SMALL = /^(of|and|or|to|in|on|at|by|for|a|an|the|with|from|as|vs)$/;
 

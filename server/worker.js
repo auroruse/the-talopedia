@@ -10,16 +10,21 @@
 //                              409 { conflicts }: main changed the same lines; sent again with `choices`
 //                              422 { errors }
 //   GET  /review             what is waiting: the admin's is everybody's, a writer's their own
+//   GET  /review/count       how many of those there are                                  -> { waiting }
+//   GET  /review/done        the last ones settled, with what became of each and why
+//   GET  /review/change?id=  one of them: each of its pages as it is and as it would be
 //   POST /review/accept      { id, choices }  admin                                       -> { sha } or 409, 422
-//   POST /review/decline     { id }           admin, or the writer taking their own back
+//   POST /review/decline     { id, reason }   admin, or the writer taking their own back
 //   POST /sent               { items: [{ id, path }] }                                    -> { id: state }
 //
 // What waits for review is a branch of the repository, review/<login>/<page>-<time>: one commit on main as it was then,
 // which is the change itself, readable on GitHub. Accepting merges it into main as it is now; either way the branch goes.
+// One declined is kept as declined/<login>/<page>-<time>, the same commit with the reason under its message, so its writer
+// can read both; the last ten of each writer's are.
 import { parse as parseYaml } from 'yaml';
-import { faultOf, keyOf, merge, messageFor, parseKey, pathFor, plan, rawOf, readSave, scopeOf } from '../src/lib/saving.mjs';
+import { creditOf, faultOf, keyOf, merge, messageFor, parseKey, pathFor, plan, rawOf, readSave, scopeOf } from '../src/lib/saving.mjs';
 
-const UA = 'avium-talopedia', MAX_SAVE = 12_000_000, MAX_PICTURE = 30_000_000, MAX_WAITING = 20, MAX_WAITING_READER = 3;
+const UA = 'avium-talopedia', MAX_SAVE = 12_000_000, MAX_PICTURE = 30_000_000, MAX_WAITING = 20, MAX_WAITING_READER = 3, MAX_DECLINED = 10;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
@@ -141,10 +146,28 @@ async function onMain(env, work) {
 }
 
 /* ---------- what waits for review ---------- */
-const REVIEW = /^review\/([A-Za-z0-9-]+)\/([a-z0-9][a-z0-9-]*)$/;
-async function waiting(env, login) {
-  const refs = await gh(env, `/repos/${env.REPO}/git/matching-refs/heads/review/${login ? `${login}/` : ''}?per_page=100`);
-  return refs.map((r) => ({ id: r.ref.replace('refs/heads/', ''), sha: r.object.sha })).filter((r) => REVIEW.test(r.id));
+const REVIEW = /^review\/([A-Za-z0-9-]+)\/([a-z0-9][a-z0-9-]*)$/, DECLINED = /^declined\/([A-Za-z0-9-]+)\/([a-z0-9][a-z0-9-]*)$/;
+async function branches(env, kind, shape, login) {
+  const refs = await gh(env, `/repos/${env.REPO}/git/matching-refs/heads/${kind}/${login ? `${login}/` : ''}?per_page=100`);
+  return refs.map((r) => ({ id: r.ref.replace('refs/heads/', ''), sha: r.object.sha })).filter((r) => shape.test(r.id));
+}
+const waiting = (env, login) => branches(env, 'review', REVIEW, login);
+/** The declined ones, newest first: the time each was sent ends its name. */
+const declined = async (env, login) => (await branches(env, 'declined', DECLINED, login))
+  .sort((a, b) => parseInt(b.id.split('-').pop(), 36) - parseInt(a.id.split('-').pop(), 36));
+/** What a commit's message says of the change: the writer's summary, the reason it was declined, the review it came through. */
+function told(message) {
+  const first = message.split('\n')[0], own = first.match(/^[a-z0-9-]+: (.*)$/)?.[1] ?? '';
+  return { summary: own === 'edit from the wiki editor' ? '' : own, reason: message.match(/\n\nDeclined: ?(.*)$/)?.[1] ?? '', review: message.match(/\n\nReview: (review\/\S+)$/)?.[1] ?? null };
+}
+/** One of them as a list shows it. */
+async function entry(env, { id, sha }) {
+  const c = await gh(env, `/repos/${env.REPO}/commits/${sha}`), t = told(c.commit.message);
+  return { id, sha, login: c.commit.author.name, at: c.commit.author.date, title: c.commit.message.split('\n')[0], summary: t.summary,
+    pages: c.files.filter((f) => f.status !== 'removed').map((f) => keyOf(f.filename)).filter(Boolean),
+    // A page the site does not have yet is named by its own title, which is in what it adds.
+    name: c.files.map((f) => f.status === 'added' && keyOf(f.filename) && f.patch?.match(/^\+title:[ \t]*"?(.*?)"?[ \t]*$/m)?.[1]).find(Boolean) || '',
+    ...(DECLINED.test(id) ? { state: 'declined', reason: t.reason, done: c.commit.committer.date } : { state: 'review' }) };
 }
 async function takeReview(env, id) {
   if (!REVIEW.test(id || '')) throw fail(422, 'Review Not Found');
@@ -154,10 +177,48 @@ async function takeReview(env, id) {
 }
 const drop = (env, id) => gh(env, `/repos/${env.REPO}/git/refs/heads/${id}`, { method: 'DELETE', missing: true });
 
+const changedIn = (c) => c.files.flatMap((f) => [{ path: f.filename, sha: f.sha, gone: f.status === 'removed', was: f.status === 'renamed' ? f.previous_filename : null },
+  ...(f.status === 'renamed' ? [{ path: f.previous_filename, gone: true, moved: true }] : [])]);
+
+/** A change page by page, as it is and as it would be: against main now while it waits, against what it was sent from once declined. */
+async function change(env, id, login, admin) {
+  const own = (String(id).match(REVIEW) || String(id).match(DECLINED))?.[1];
+  if (!own) throw fail(404, 'Review Not Found');
+  if (!admin && own !== login) throw fail(403, 'No Permission');
+  // The link a writer kept from sending it still finds it once it is declined.
+  let ref = null, at = id;
+  for (at of [id, id.replace(/^review\//, 'declined/')]) if ((ref = await gh(env, `/repos/${env.REPO}/git/ref/heads/${at}`, { missing: true }))) break;
+  if (!ref) throw fail(404, 'Already Reviewed');
+  const sha = ref.object.sha, open = REVIEW.test(at);
+  const [c, m] = await Promise.all([gh(env, `/repos/${env.REPO}/commits/${sha}`), headOf(env).then((h) => mainAt(env, h))]);
+  const from = c.parents[0].sha, all = changedIn(c), list = all.filter((f) => keyOf(f.path) && !f.moved), t = told(c.commit.message);
+  const read = await m.read(list.flatMap((f) => { const was = f.was || f.path; return [{ ref: from, path: was }, { ref: '', path: was }, { ref: sha, path: f.path }]; }));
+  const pages = list.map((f, i) => {
+    const [base, ours, theirs] = read.slice(i * 3, i * 3 + 3), k = parseKey(keyOf(f.path)), before = open ? ours : base;
+    const got = !open || f.gone || before == null ? { text: f.gone ? null : theirs, conflicts: [] } : merge(f.path, base, ours, theirs);
+    const credit = creditOf(k.kind, f.was ? parseKey(keyOf(f.was)).slug : k.slug, before) ?? creditOf(k.kind, k.slug, theirs) ?? [];
+    return { key: keyOf(f.path), was: f.was ? keyOf(f.was) : null, state: f.gone ? 'removed' : f.was ? 'moved' : base == null ? 'new' : before == null ? 'missing' : 'edited',
+      before, after: got.text, credit, conflicts: got.conflicts };
+  });
+  return { id: at, sha, state: open ? 'review' : 'declined', login: c.commit.author.name, at: c.commit.author.date, summary: t.summary, reason: t.reason,
+    nations: scopeOf(own, m.accounts, env.ADMIN).nations, pages, pictures: all.filter((f) => !f.gone && /^public\//.test(f.path)).map((f) => f.path.slice(6)) };
+}
+
+/** Turned down: kept under its writer's name with the reason, where they can read it, and off the list. */
+async function decline(env, id, reason) {
+  const sha = await takeReview(env, id), c = await gh(env, `/repos/${env.REPO}/commits/${sha}`), kept = id.replace(/^review\//, 'declined/');
+  const why = String(reason ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const made = await post(env, `/repos/${env.REPO}/git/commits`, { message: `${c.commit.message}\n\nDeclined: ${why}`, tree: c.commit.tree.sha, parents: [c.parents[0].sha],
+    author: c.commit.author, committer: { name: 'The Talopedia', email: 'noreply@github.com' } });
+  await post(env, `/repos/${env.REPO}/git/refs`, { ref: `refs/heads/${kept}`, sha: made.sha });
+  await drop(env, id);
+  for (const old of (await declined(env, id.match(REVIEW)[1])).slice(MAX_DECLINED)) await drop(env, old.id);
+}
+
 async function accept(env, id, choices) {
   const sha = await takeReview(env, id);
   const c = await gh(env, `/repos/${env.REPO}/commits/${sha}`), from = c.parents[0].sha;
-  const changed = c.files.flatMap((f) => [{ path: f.filename, sha: f.sha, gone: f.status === 'removed' }, ...(f.status === 'renamed' ? [{ path: f.previous_filename, gone: true }] : [])]);
+  const changed = changedIn(c);
   const out = await onMain(env, async (m) => {
     const texts = changed.filter((f) => keyOf(f.path));
     const read = await m.read(texts.flatMap((f) => [{ ref: from, path: f.path }, { ref: '', path: f.path }, { ref: sha, path: f.path }]));
@@ -265,21 +326,31 @@ async function handle(req, env) {
 
   if (at === 'GET /review') {
     const list = (await waiting(env, admin ? '' : login)).slice(0, 30);
-    return json(await Promise.all(list.map(async ({ id, sha }) => {
-      const c = await gh(env, `/repos/${env.REPO}/git/commits/${sha}`);
-      return { id, sha, login: c.author.name, at: c.author.date, title: c.message.split('\n')[0] };
-    })));
+    return json(await Promise.all(list.map((r) => entry(env, r))));
   }
+  if (at === 'GET /review/count') return json({ waiting: (await waiting(env, admin ? '' : login)).length });
+  if (at === 'GET /review/done') {
+    const who = admin ? '' : `&author=${encodeURIComponent(login)}`;
+    const [gone, log] = await Promise.all([
+      declined(env, admin ? '' : login).then((l) => Promise.all(l.slice(0, 15).map((r) => entry(env, r)))),
+      gh(env, `/repos/${env.REPO}/commits?sha=main&per_page=100${who}`),
+    ]);
+    const live = log.map((c) => ({ c, t: told(c.commit.message) })).filter(({ t }) => t.review).map(({ c, t }) => ({
+      id: t.review, sha: c.sha, login: c.commit.author.name, at: c.commit.author.date, done: c.commit.committer.date, title: c.commit.message.split('\n')[0],
+      summary: t.summary, pages: [t.review.match(REVIEW)?.[2].replace(/-[a-z0-9]+$/, '')].filter(Boolean), state: 'live', reason: '' }));
+    return json([...gone, ...live].sort((a, b) => Date.parse(b.done) - Date.parse(a.done)).slice(0, 20));
+  }
+  if (at === 'GET /review/change') return json(await change(env, url.searchParams.get('id') || '', login, admin));
   if (at === 'POST /review/accept') {
     if (!admin) throw fail(403, 'No Permission');
     const { id, choices } = await body(req, 1_000_000);
     return answer(await accept(env, id, choices && typeof choices === 'object' ? choices : {}));
   }
   if (at === 'POST /review/decline') {
-    const { id } = await body(req, 10_000);
-    if (!admin && String(id).match(REVIEW)?.[1] !== login) throw fail(403, 'No Permission');
-    await takeReview(env, id);
-    await drop(env, id);
+    const { id, reason } = await body(req, 10_000), own = String(id).match(REVIEW)?.[1] === login;
+    if (!admin && !own) throw fail(403, 'No Permission');
+    // A writer taking their own back leaves nothing behind to explain.
+    if (own) { await takeReview(env, id); await drop(env, id); } else await decline(env, id, reason);
     return json({});
   }
   if (at === 'POST /sent') {

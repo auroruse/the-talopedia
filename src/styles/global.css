@@ -63,6 +63,10 @@ body {
 .mast-icons a { display: grid; place-items: center; width: 34px; height: 34px; color: var(--muted); border-radius: 2px; }
 .mast-icons a:hover, .mast-icons a:focus-visible { color: var(--ink); background: var(--hair); }
 .mast-icons svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.mast-icons a[hidden] { display: none; }
+.mast-icons .rv-link { position: relative; }
+.mast-icons .rv-link b { position: absolute; top: 2px; right: 0; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; font: 700 10px/15px var(--body); text-align: center;
+  font-variant-numeric: tabular-nums; color: var(--paper); background: var(--accent); }
 .mast-icons svg .fill { fill: currentColor; stroke: none; }
 .acct { position: relative; flex: none; display: flex; }
 .menu .narrow { display: none; }
@@ -79,9 +83,11 @@ body {
 .acct-menu[hidden] { display: none; }
 .acct .who { display: grid; gap: 3px; margin: 0; padding: 8px 10px 12px; border-bottom: 1px solid var(--hair); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .acct .who b { font-size: 14px; font-weight: 600; color: var(--ink); }
-.acct-menu button { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; text-align: left; font: 13.5px var(--body); color: var(--muted);
+.acct-menu button, .acct-menu a { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 10px; text-align: left; font: 13.5px var(--body); color: var(--muted);
   background: none; border: 0; cursor: pointer; }
-.acct-menu button:hover, .acct-menu button:focus-visible { background: var(--band); color: var(--ink); }
+.acct-menu a { margin-top: 6px; text-decoration: none; }
+.acct-menu a + button { margin-top: 0; }
+.acct-menu :is(button, a):hover, .acct-menu :is(button, a):focus-visible { background: var(--band); color: var(--ink); }
 
 .shell { display: flex; align-items: flex-start; gap: 0; }
 .rail {
@@ -435,6 +441,15 @@ figcaption:empty { display: none; }
   border: 1px solid var(--rule); border-left: 4px solid #c8952a; background: #2a2418;
   padding: 9px 13px; font-size: 13px; margin: 0 0 18px;
 }
+
+/* Notices, in the corner where the other Avium apps have theirs. */
+.notices { position: fixed; right: 20px; bottom: 20px; z-index: 95; display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+.notices .notice {
+  margin: 0; max-width: min(380px, calc(100vw - 40px)); padding: 10px 14px; cursor: pointer; pointer-events: auto;
+  font: 13px/1.45 var(--body); color: var(--ink); overflow-wrap: anywhere;
+  background: var(--lift); border: 1px solid var(--rule); border-left: 3px solid #7fae8a; box-shadow: 0 10px 28px rgb(0 0 0 / .5);
+}
+.notices .notice.bad { border-left-color: #e0655c; }
 
 /* ---- numbered lists ----
    Each level down counts 1, a, i and round again, as Google Docs numbers them. A list

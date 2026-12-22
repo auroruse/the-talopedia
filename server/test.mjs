@@ -173,6 +173,44 @@ await test('only writers add pictures, and a reader may only have a few pages wa
   for (let i = 0; i < 3; i++) assert.ok((await save('nobody-else', [{ key: 'server-test', text: `${on(A('server-again'))}\n${i}`, from: main() }])).review);
   assert.deepEqual((await save('nobody-else', [{ key: 'server-test', text: `${on(A('server-again'))}\n9`, from: main() }])).errors, ['Review Limit: 3']);
 });
+await test('a change is read page by page, by its writer and the admin alone', async () => {
+  await save(SKJ, [{ key: 'server-seen', text: page('Seen', 'skjarnland', ...P), from: main(), fresh: true }]);
+  const from = main(), was = on(A('server-seen')), r = await save(ESU, [{ key: 'server-seen', text: was.replace('The navy', 'The fleet'), summary: 'fleet', from }]);
+  await save(SKJ, [{ key: 'server-seen', text: was.replace('in autumn', 'in winter'), from }]);
+  const at = `/review/change?id=${r.review.id}`, c = await call(ADMIN, at), [p] = c.pages;
+  assert.equal(c.summary, 'fleet'); assert.deepEqual([p.key, p.state, p.credit, c.nations, p.conflicts], ['server-seen', 'edited', ['skjarnland'], ['esu'], []]);
+  // As it would be on main now, with what landed since kept.
+  assert.match(p.before, /The navy[^]*in winter/); assert.match(p.after, /The fleet[^]*in winter/);
+  assert.equal((await call(ESU, at)).status, 200); assert.equal((await call(SKJ, at)).status, 403);
+  assert.ok((await call(ADMIN, '/review/count')).waiting > (await call(SKJ, '/review/count')).waiting);
+  await call(ADMIN, '/review/decline', { id: r.review.id, reason: '  Keep\n"navy"  ' });
+  const d = await call(ESU, at);
+  assert.deepEqual([d.state, d.reason, d.summary], ['declined', 'Keep "navy"', 'fleet']); assert.match(d.pages[0].after, /The fleet/);
+  const done = async (who) => { const x = await call(who, '/review/done'); return Object.keys(x).filter((k) => /^\d+$/.test(k)).map((k) => x[k]); };
+  assert.deepEqual((await done(ESU)).filter((x) => x.pages[0] === 'server-seen').map((x) => [x.state, x.reason]), [['declined', 'Keep "navy"']]);
+  assert.ok((await done(ESU)).some((x) => x.state === 'live')); assert.ok(!(await done(SKJ)).some((x) => x.login !== SKJ));
+});
+await test('a clash is shown before it is accepted, and one taken back leaves nothing', async () => {
+  const from = main(), was = on(A('server-seen')), r = await save(ESU, [{ key: 'server-seen', text: was.replace('The army', 'The host'), from }]);
+  await save(SKJ, [{ key: 'server-seen', text: was.replace('The army', 'The levy'), from }]);
+  assert.equal((await call(ADMIN, `/review/change?id=${r.review.id}`)).pages[0].conflicts.length, 1);
+  assert.equal((await call(ESU, '/review/decline', { id: r.review.id })).status, 200);
+  assert.equal((await call(ESU, `/review/change?id=${r.review.id}`)).status, 404);
+});
+await test('a move is read as one page', async () => {
+  const r = await save(ESU, [{ key: 'server-seen-again', moved: 'server-seen', text: on(A('server-seen')), from: main() }]);
+  const c = await call(ADMIN, `/review/change?id=${r.review.id}`);
+  assert.deepEqual(c.pages.map((p) => [p.key, p.was, p.state]), [['server-seen-again', 'server-seen', 'moved']]); assert.ok(c.pages[0].before);
+  await call(ADMIN, '/review/decline', { id: r.review.id });
+});
+await test('a new page is listed by its title', async () => {
+  const r = await save(ESU, [{ key: 'server-named', text: page('Battle of the Gate', 'skjarnland', 'x'), from: main(), fresh: true }]);
+  assert.equal((await list(ESU)).find((x) => x.id === r.review.id).name, 'Battle of the Gate'); await call(ESU, '/review/decline', { id: r.review.id });
+});
+await test('ten declined are kept for each writer', async () => {
+  for (let i = 0; i < 12; i++) { const r = await save(ESU, [{ key: 'server-seen', text: `${on(A('server-seen'))}\n${i}`, from: main() }]); await call(ADMIN, '/review/decline', { id: r.review.id }); }
+  assert.equal(s.git('for-each-ref', `refs/heads/declined/${ESU}`).split('\n').length, 10);
+});
 await test('two saves at once both land', async () => {
   const from = main(), r = await Promise.all([save(SKJ, [{ key: 'server-one', text: page('1', 'skjarnland', 'x'), from, fresh: true }]), save(ESU, [{ key: 'server-two', text: page('2', 'esu', 'x'), from, fresh: true }])]);
   assert.deepEqual(r.map((x) => x.status), [200, 200]); assert.ok(on(A('server-one')) && on(A('server-two')));

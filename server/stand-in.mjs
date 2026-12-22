@@ -30,8 +30,8 @@ export async function standIn(dir) {
   }
   const asked = [];                              // every request made of GitHub, for the tests to count
   const commitOf = (sha) => {
-    const [tree, parent, name, email, date, message] = git('log', '-1', '--format=%T%x00%P%x00%an%x00%ae%x00%aI%x00%B', sha).split('\0');
-    return { sha, tree: { sha: tree }, parents: parent.split(' ').filter(Boolean).map((p) => ({ sha: p })), author: { name, email, date }, message: message.trimEnd() };
+    const [tree, parent, name, email, date, done, message] = git('log', '-1', '--format=%T%x00%P%x00%an%x00%ae%x00%aI%x00%cI%x00%B', sha).split('\0');
+    return { sha, tree: { sha: tree }, parents: parent.split(' ').filter(Boolean).map((p) => ({ sha: p })), author: { name, email, date }, committer: { date: done }, message: message.trimEnd() };
   };
 
   function answer(method, path, q, b) {
@@ -76,18 +76,18 @@ export async function standIn(dir) {
       return [201, { sha: run(['write-tree'], null, env).toString().trim() }];
     }
     if (at === '/git/commits') {
-      const env = { GIT_AUTHOR_NAME: b.author.name, GIT_AUTHOR_EMAIL: b.author.email, GIT_COMMITTER_NAME: b.committer.name, GIT_COMMITTER_EMAIL: b.committer.email };
+      const env = { GIT_AUTHOR_NAME: b.author.name, GIT_AUTHOR_EMAIL: b.author.email, ...(b.author.date ? { GIT_AUTHOR_DATE: b.author.date } : null), GIT_COMMITTER_NAME: b.committer.name, GIT_COMMITTER_EMAIL: b.committer.email };
       return [201, { sha: run(['commit-tree', b.tree, ...b.parents.flatMap((p) => ['-p', p])], b.message, env).toString().trim() }];
     }
     if ((m = at.match(/^\/commits\/(\w+)$/))) {
       const c = commitOf(m[1]), KIND = { A: 'added', M: 'modified', D: 'removed', R: 'renamed' };
       const files = git('diff-tree', '-r', '-M', '--no-commit-id', '--name-status', m[1]).split('\n').filter(Boolean).map((l) => {
         const [s, a, to] = l.split('\t'), filename = to || a;
-        return { status: KIND[s[0]], filename, ...(to ? { previous_filename: a } : null), sha: has(`${s[0] === 'D' ? `${m[1]}^` : m[1]}:${filename}`) };
+        return { status: KIND[s[0]], filename, patch: git('diff-tree', '-p', '--no-commit-id', m[1], '--', filename), ...(to ? { previous_filename: a } : null), sha: has(`${s[0] === 'D' ? `${m[1]}^` : m[1]}:${filename}`) };
       });
       return [200, { sha: m[1], commit: c, parents: c.parents, files }];
     }
-    if (at === '/commits') return [200, git('log', `-${q.get('per_page')}`, '--format=%H', q.get('sha'), '--', q.get('path')).split('\n').filter(Boolean).map((sha) => ({ sha, commit: commitOf(sha) }))];
+    if (at === '/commits') return [200, git('log', `-${q.get('per_page')}`, '--format=%H', ...(q.get('author') ? [`--author=${q.get('author')}`] : []), q.get('sha'), '--', ...(q.get('path') ? [q.get('path')] : [])).split('\n').filter(Boolean).map((sha) => ({ sha, commit: commitOf(sha) }))];
     return [404, { message: `The stand-in has no ${method} ${path}` }];
   }
 

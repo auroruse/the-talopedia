@@ -1,0 +1,391 @@
+---
+/**
+ * Reviews: the saves that wait for the admin, each read against the page as it is and accepted or declined, and what
+ * became of the last ones. A writer sees their own here. Everything it shows is asked of server/worker.js as the page
+ * opens, so nothing of it is built in but the names of pages and nations.
+ */
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { nations, url, iconFor } from '../lib/registry.mjs';
+import { asset } from '../lib/inline.mjs';
+import { SERVER, REGISTRY } from '../lib/server.mjs';
+
+const pages = await getCollection('articles');
+const portals = await getCollection('portals');
+const REPO = process.env.GITHUB_REPO || 'auroruse/the-talopedia';
+const DATA = {
+  SERVER, REGISTRY, REPO, ADMIN: REPO.split('/')[0].toLowerCase(), BASE: url('/'),
+  TITLES: Object.fromEntries([...pages.map((e) => [e.id, e.data.title]), ...portals.map((e) => [`portal:${e.id}`, e.data.title])]),
+  ICONS: Object.fromEntries(pages.map((e) => [e.id, iconFor(e.id)]).filter(([, i]) => i)),
+  NATIONS: Object.fromEntries(nations().map((n) => [n.id, { name: n.name, flag: n.flag ? asset(n.flag) : '' }])),
+};
+const json = JSON.stringify(DATA).replace(/</g, '\\u003c');
+---
+<Base title="Reviews" chrome={false} wide>
+  <div class="rv">
+    <div class="title-block"><h1>Reviews</h1></div>
+    <div class="rv-body">
+      <nav class="rv-list" id="rv-list" aria-label="Reviews"></nav>
+      <section class="rv-main" id="rv-main" aria-live="polite"></section>
+    </div>
+  </div>
+  <div class="notices" id="notices"></div>
+  <script type="application/json" id="rv-data" set:html={json} />
+</Base>
+
+<script>
+  import { atoms, changes, counts, draw, el, result, weave } from '../lib/review-view.js';
+  import { slugTitle } from '../lib/slug-title.mjs';
+
+  const D = JSON.parse(document.getElementById('rv-data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const base = D.BASE.replace(/\/$/, '');
+  const list = $('rv-list'), main = $('rv-main');
+
+  /* ---------- who, and the server ---------- */
+  function session() {
+    try {
+      const t = localStorage.getItem('avium-session'), b = (t || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      const o = b && JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b + '==='.slice((b.length + 3) % 4)), (c) => c.charCodeAt(0))));
+      return o && o.login && o.exp > Date.now() / 1000 ? { token: t, login: String(o.login) } : null;
+    } catch { return null; }
+  }
+  const admin = () => session()?.login.toLowerCase() === D.ADMIN;
+  async function api(path, body) {
+    const r = await fetch(D.SERVER + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
+      headers: { Authorization: `Bearer ${session()?.token || ''}`, ...(body ? { 'Content-Type': 'application/json' } : {}) } });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error('Server Error'), { status: r.status, errors: data.errors || ['Server Error'], conflicts: data.conflicts });
+    return data;
+  }
+  function flash(msg, bad = false) {
+    const box = $('notices');
+    for (const n of [...box.children]) if (n.textContent === msg) n.remove();
+    const n = el('div', `notice${bad ? ' bad' : ''}`, msg);
+    n.setAttribute('role', bad ? 'alert' : 'status');
+    n.onclick = () => n.remove();
+    box.append(n);
+    while (box.children.length > 3) box.firstChild.remove();
+    setTimeout(() => n.remove(), bad ? 8000 : 4000);
+  }
+  const failed = (e) => { for (const m of e.errors || [e instanceof TypeError ? 'Server Unreachable' : 'Page Error']) flash(m, true); if (!e.errors) console.error(e); };
+
+  /* ---------- names and places ---------- */
+  const bare = (key) => key.replace(/^(portal|navbox):/, '');
+  const titleOf = (key) => (key.startsWith('navbox:') ? `Navbox: ${D.NATIONS[bare(key)]?.name || 'Site'}` : D.TITLES[key] || slugTitle(bare(key)));
+  const hrefOf = (key) => `${base}/${key.startsWith('portal:') ? `portal/${bare(key)}` : key.startsWith('navbox:') ? bare(key) : key}`;
+  /** What the viewer asks of the site. A picture sent with a change is not on the site yet, so it is shown from the change. */
+  const siteFor = (c) => ({
+    titleOf, hrefOf, has: (key) => key in D.TITLES || key.startsWith('category:'),
+    codeOf: (kind, x) => (kind === 'type' ? x.charAt(0).toUpperCase() + x.slice(1).replace(/-/g, ' ') : D.NATIONS[x] ? `:flag[${x}] ${D.NATIONS[x].name}` : x),
+    iconOf: (id) => D.NATIONS[id]?.flag || D.ICONS[id] || '',
+    assetOf: (src) => {
+      const s = String(src || '').replace(/&amp;/g, '&').trim();
+      if (c.pictures?.includes(s)) return `https://raw.githubusercontent.com/${D.REPO}/${c.sha}/public${s}`;
+      if (/^https?:\/\//i.test(s)) return s;
+      return /^\/(?!\/)/.test(s) ? (s.startsWith(`${base}/`) ? s : base + s) : '';
+    },
+  });
+  const flag = (id) => { const n = D.NATIONS[id]; if (!n?.flag) return null; const i = el('img', 'rv-flag'); i.src = n.flag; i.alt = ''; return i; };
+  const nationsOf = (ids, none) => (ids.length ? ids.map((id) => el('span', 'rv-nation', flag(id), D.NATIONS[id]?.name || slugTitle(id))) : [none]);
+  const day = (t, whole) => new Date(t).toLocaleString('en-US', whole ? { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric' });
+  const arrow = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('class', 'rv-arrow'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'to'); p.setAttribute('d', 'M2 8h11M9 4l4 4-4 4'); s.append(p); return s; };
+  const STATE = { review: 'For Review', live: 'Live', declined: 'Declined' };
+  const tag = (state, text) => el('span', `rv-tag ${state}`, text || STATE[state]);
+
+  /* ---------- the list ---------- */
+  let waiting = [], done = [], here = '', view = 'changes', asked = 0;
+  const nameOf = (r) => (r.pages.length === 1 ? D.TITLES[r.pages[0]] || r.name || titleOf(r.pages[0]) : r.pages.length ? `${r.pages.length} Pages` : r.title);
+  function paintList() {
+    const row = (r) => {
+      const n = el('button', 'rv-row', el('b', null, nameOf(r)), el('time', null, day(r.done || r.at)), el('span', 'rv-by', r.login), r.state === 'review' ? null : tag(r.state));
+      n.type = 'button';
+      n.setAttribute('aria-current', String(r.id === here));
+      n.onclick = () => open(r.id);
+      return n;
+    };
+    const group = (name, rows) => [el('h2', null, name, el('span', null, String(rows.length))), ...(rows.length ? rows.map(row) : [el('p', 'rv-none', 'None')])];
+    list.replaceChildren(...group('For Review', waiting), ...group('Reviewed', done));
+  }
+  async function refresh() {
+    // The server from before this page gives no pages for a save, only its title.
+    const whole = (r) => ({ pages: [], state: 'review', ...r });
+    [waiting, done] = await Promise.all([api('/review'), api('/review/done')]).then((x) => x.map((l) => l.map(whole)));
+    // Oldest first, by the time that ends each one's name: a commit's own date is only to the second.
+    const sent = (r) => parseInt(r.id.split('-').pop(), 36);
+    waiting.sort((a, b) => sent(a) - sent(b));
+    paintList();
+  }
+
+  /* ---------- one of them ---------- */
+  function confirmed(button, run) {
+    const name = button.textContent;
+    let armed = 0;
+    button.onclick = async () => {
+      if (!armed) { button.textContent = `Confirm ${name}`; armed = setTimeout(() => { armed = 0; button.textContent = name; }, 4000); return; }
+      clearTimeout(armed); armed = 0;
+      const all = button.parentElement.querySelectorAll('button, input');
+      all.forEach((b) => { b.disabled = true; });
+      try { await run(); } catch (e) { failed(e); }
+      if (button.isConnected) { button.textContent = name; all.forEach((b) => { b.disabled = false; }); }
+    };
+  }
+  /** The next one waiting once this is settled, or nothing left. */
+  async function settled(id, said) {
+    flash(said);
+    dispatchEvent(new Event('avium-reviewed'));
+    const at = waiting.findIndex((r) => r.id === id), next = waiting[at + 1] || waiting[at - 1];
+    await refresh();
+    if (next) await open(next.id); else blank();
+  }
+  function blank() {
+    here = ''; asked++;
+    history.replaceState(null, '', location.pathname);
+    main.replaceChildren(el('p', 'rv-empty', 'None'));
+    paintList();
+  }
+
+  function pageHead(p, first) {
+    const { add, del } = counts(p.before, p.after), title = el('a', null, titleOf(p.key));
+    title.href = hrefOf(p.state === 'new' ? p.was || p.key : p.was || p.key); title.target = '_blank'; title.rel = 'noopener';
+    const name = p.state === 'new' ? document.createTextNode(titleIn(p.after) || titleOf(p.key)) : title;
+    return el(first ? 'h2' : 'h3', 'rv-title', name, tag(p.state, { new: 'New', edited: 'Edited', moved: 'Moved', removed: 'Removed', missing: 'Page Deleted' }[p.state]),
+      el('span', 'rv-delta', el('span', 'add', `+${add}`), el('span', 'del', `−${del}`)));
+  }
+  const titleIn = (text) => (String(text || '').match(/^title:[ \t]*"?(.*?)"?[ \t]*$/m) || [])[1];
+  const fact = (name, ...value) => [el('dt', null, name), el('dd', null, ...value)];
+
+  function conflicts(c, picks) {
+    const parts = c.pages.flatMap((p) => p.conflicts);
+    if (!parts.length) return null;
+    return el('div', 'rv-clash', el('h3', null, 'Conflicts'), ...parts.map((p) => {
+      const both = weave(atoms(p.main, siteFor(c)), atoms(p.yours, siteFor(c)));
+      const sides = [['main', 'Site', p.main, 'del'], ['yours', 'Edit', p.yours, 'ins']].map(([side, name, text, mark]) => {
+        const words = both.filter(([, s]) => !s || s === mark).map(([a, s]) => [a, s && 'mark']);
+        const b = el('button', 'rv-side', el('b', null, name), el('span', null, text.trim() ? draw(words, siteFor(c)) : 'None'));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.onclick = () => { picks[p.key] = side; for (const s of sides) s.setAttribute('aria-pressed', String(s === b)); };
+        return b;
+      });
+      return el('div', 'rv-pair', ...sides);
+    }));
+  }
+
+  function paint(c) {
+    const site = siteFor(c), picks = {}, mine = session()?.login === c.login, open = c.state === 'review';
+    const credits = [...new Set(c.pages.flatMap((p) => p.credit))];
+    const moved = c.pages.find((p) => p.was);
+    const facts = el('dl', 'rv-facts',
+      ...fact('Writer', el('b', null, c.login), ...nationsOf(c.nations, 'Reader')),
+      ...fact('Credited To', ...nationsOf(credits, 'None')),
+      ...fact('Sent', day(c.at, true)),
+      ...(moved ? fact('Address', `/${bare(moved.was)}`, arrow(), `/${bare(moved.key)}`) : []),
+      ...(c.summary ? fact('Summary', c.summary) : []),
+      ...(open ? [] : fact('Status', tag('declined'))),
+      ...(!open && c.reason ? fact('Reason', c.reason) : []));
+
+    const doc = el('div', 'rv-pages');
+    const fill = () => {
+      doc.replaceChildren(...c.pages.flatMap((p) => {
+        const kind = p.key.startsWith('navbox:') ? 'navbox' : 'article';
+        return [c.pages.length > 1 && pageHead(p, false), view === 'changes' || p.state === 'removed' ? changes(kind, p.before, p.after, site) : result(kind, p.after, site)].filter(Boolean);
+      }));
+    };
+    const tabs = [['changes', 'Changes'], ['result', 'Result']].map(([id, name]) => {
+      const b = el('button', 'tab', name);
+      b.type = 'button';
+      b.onclick = () => { view = id; mark(); fill(); };
+      b.dataset.view = id;
+      return b;
+    });
+    const mark = () => tabs.forEach((b) => { b.classList.toggle('on', b.dataset.view === view); b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+    mark(); fill();
+
+    const bar = el('div', 'rv-bar');
+    if (open && admin()) {
+      const why = el('input'), no = el('button', null, 'Decline'), yes = el('button', 'go', 'Accept');
+      why.type = 'text'; why.placeholder = 'Reason'; why.maxLength = 300; why.setAttribute('aria-label', 'Reason');
+      no.type = yes.type = 'button';
+      confirmed(no, async () => { await api('/review/decline', { id: c.id, reason: why.value }); await settled(c.id, 'Declined'); });
+      confirmed(yes, async () => {
+        const left = c.pages.flatMap((p) => p.conflicts).some((p) => !picks[p.key]);
+        if (left) { flash('Version Required', true); main.querySelector('.rv-clash').scrollIntoView({ block: 'center' }); return; }
+        try { await api('/review/accept', { id: c.id, choices: picks }); }
+        catch (e) {
+          // The page changed again while this was being read: show it as it is now.
+          if (e.conflicts) { flash('Page Changed', true); await show(c.id); return; }
+          throw e;
+        }
+        await settled(c.id, 'Live');
+      });
+      bar.append(why, no, yes);
+    } else if (open && mine) {
+      const back = el('button', null, 'Withdraw');
+      back.type = 'button';
+      confirmed(back, async () => { await api('/review/decline', { id: c.id }); await settled(c.id, 'Withdrawn'); });
+      bar.append(el('span'), back);
+    }
+    main.replaceChildren(...[
+      c.pages.length === 1 ? pageHead(c.pages[0], true) : el('h2', 'rv-title', `${c.pages.length} Pages`),
+      facts, conflicts(c, picks), el('div', 'tabs rv-tabs', el('div', 'tabs-l', ...tabs)), doc, bar.childElementCount && bar].filter(Boolean));
+  }
+  async function show(id) {
+    const mine = ++asked;
+    main.setAttribute('aria-busy', 'true');
+    try {
+      const live = done.find((r) => r.id === id && r.state === 'live');
+      // One accepted is a commit on the site like any other, and is read where those are.
+      if (live) { location.href = `https://github.com/${D.REPO}/commit/${live.sha}`; return; }
+      const c = await api(`/review/change?id=${encodeURIComponent(id)}`);
+      if (mine === asked) { here = c.id; paint(c); paintList(); }
+    } finally { if (mine === asked) main.removeAttribute('aria-busy'); }
+  }
+  async function open(id) {
+    try {
+      await show(id);
+      history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(here || id)}`);
+      scrollTo(0, 0);
+    } catch (e) { failed(e); if (!main.childElementCount) blank(); }
+  }
+
+  async function begin() {
+    if (!D.SERVER) { main.replaceChildren(el('p', 'rv-empty', 'Server Unavailable')); return; }
+    // Whoever was signed in before, none of what they saw stays.
+    asked++; here = ''; list.replaceChildren(); main.replaceChildren();
+    if (!session()) {
+      main.replaceChildren(el('p', 'rv-empty', 'Sign In Required'));
+      return;
+    }
+    try {
+      await refresh();
+      const want = new URLSearchParams(location.search).get('id') || waiting[0]?.id;
+      if (want) await open(want); else blank();
+    } catch (e) { failed(e); }
+  }
+  addEventListener('avium-session', begin);
+  begin();
+</script>
+
+<style is:global>
+  .rv { max-width: 1354px; margin: 0 auto; padding: 20px 40px 0; }
+  .rv .title-block { margin-bottom: 0; }
+  .rv .title-block h1 { margin: 0; }
+  .rv-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
+
+  /* The list: one grid for every row, so names, writers, dates and states each keep a column. */
+  .rv-list { position: sticky; top: var(--mast); max-height: calc(100vh - var(--mast)); overflow-y: auto; padding: 8px 20px 40px 0; }
+  .rv-list h2 { display: flex; justify-content: space-between; margin: 0; padding: 16px 12px 8px; font: 700 13px/1.4 var(--body); color: var(--ink); }
+  .rv-list h2 span { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; height: 54px; padding: 0 12px 0 9px; text-align: left; cursor: pointer;
+    font: 13px/1.4 var(--body); color: var(--muted); background: none; border: 0; border-left: 3px solid transparent; border-top: 1px solid var(--hair); align-content: center; }
+  .rv-row:hover { background: var(--lift); }
+  .rv-row:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+  .rv-row[aria-current='true'] { background: var(--band); border-left-color: var(--accent); }
+  .rv-row b { font: 700 14px/1.4 var(--body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-row time { text-align: right; font-variant-numeric: tabular-nums; }
+  .rv-by { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rv-row .rv-tag { justify-self: end; }
+  .rv-none { margin: 0; padding: 10px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--hair); }
+
+  .rv-tag { flex: none; padding: 1px 7px; font: 700 11px/1.5 var(--body); color: var(--muted); background: var(--band); border-radius: 2px; white-space: nowrap; }
+  .rv-row[aria-current='true'] .rv-tag { background: var(--hair); }
+  .rv-tag.live, .rv-tag.new { color: #8fc49b; }
+  .rv-tag.declined, .rv-tag.removed, .rv-tag.missing { color: #e8a0a0; }
+
+  .rv-main { min-height: calc(100vh - var(--mast) - 60px); padding: 22px 0 0 32px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }
+  .rv-main[aria-busy='true'] { opacity: .55; }
+  .rv-empty { margin: 0; color: var(--muted); }
+  .rv-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0; font: 400 26px/1.25 var(--display); }
+  .rv-title a { color: var(--ink); }
+  .rv-delta { display: flex; gap: 8px; font: 13px/1 var(--body); font-variant-numeric: tabular-nums; }
+  .rv-delta .add { color: #8fc49b; }
+  .rv-delta .del { color: #e8a0a0; }
+  h3.rv-title { font-size: 21px; margin-top: 30px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .rv-pages > h3.rv-title:first-child { margin-top: 18px; }
+
+  .rv-facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 16px; margin: 16px 0 20px; font-size: 14px; line-height: 1.5; }
+  .rv-facts dt { color: var(--muted); }
+  .rv-facts dd { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 0; overflow-wrap: anywhere; }
+  .rv-facts b { font-weight: 700; }
+  .rv-nation { display: inline-flex; align-items: center; gap: 7px; }
+  .rv-flag { width: 21px; height: 14px; object-fit: contain; }
+  .rv-arrow { width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .rv-tabs { margin: 0; }
+  .rv-tabs .tab { padding: 7px 0 6px; margin: 0 0 -1px; font: 14px/1.5 var(--body); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .rv-tabs .tab.on { border-bottom-color: var(--ink); }
+  .rv-tabs .tab:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  /* What is read. Taken out and put in are told by the strike as well as the color. */
+  .rv-pages { flex: 1; padding-bottom: 32px; }
+  .rv-doc { padding-top: 4px; }
+  .rv-doc::after { content: ''; display: block; clear: both; }
+  .rv-doc ins, .rv-doc del { padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .rv-doc ins { color: #b9e3c2; background: rgb(103 171 120 / .2); text-decoration: none; }
+  .rv-doc del { color: #eeb1ac; background: rgb(204 92 84 / .2); text-decoration: line-through; text-decoration-color: rgb(238 177 172 / .65); }
+  .rv-doc :is(ins, del) a { color: inherit; text-decoration: underline; }
+  .rv-doc del a { text-decoration: underline line-through; }
+  .rv-doc figure.is-ins { outline: 2px solid #67ab78; outline-offset: 4px; }
+  .rv-doc figure.is-del { outline: 2px solid #cc5c54; outline-offset: 4px; }
+  .rv-doc figure.is-del img { opacity: .5; }
+  .rv-note { color: var(--muted); }
+  .rv-fold { display: flex; align-items: center; gap: 14px; width: 100%; margin: 14px 0; padding: 3px 0; font: 12.5px/1.6 var(--body); color: var(--muted); background: none; border: 0; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .rv-fold::before, .rv-fold::after { content: ''; flex: 1; border-top: 1px dashed var(--rule); }
+  .rv-fold:hover { color: var(--ink); }
+  .rv-fold:hover::before, .rv-fold:hover::after { border-top-color: var(--muted); }
+  .rv-fold:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  .rv-doc tr.rv-more > td { padding: 0 10px !important; }
+  .rv-more .rv-fold { margin: 4px 0; }
+  .article table.rv-fields:not(.ib):not(.nb) { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin: 16px 0 20px; font-size: 14px; line-height: 1.5; }
+  .rv-fields col.f { width: 230px; }
+  .article table.rv-fields:not(.ib):not(.nb) :is(th, td) { padding: 7px 12px; text-align: left; vertical-align: top; border: 1px solid var(--hair); overflow-wrap: anywhere; }
+  .article table.rv-fields:not(.ib):not(.nb) tbody th { font-weight: 700; background: none; }
+  .rv-fields tbody th span { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+  .rv-fields td img:not(.ico) { display: block; max-width: 160px; max-height: 120px; }
+  .rv-fields.one :is(thead, col:nth-child(2), td:nth-child(2)) { display: none; }
+
+  .rv-clash { margin: 0 0 20px; }
+  .rv-clash h3 { margin: 0 0 8px; font: 700 14px/1.4 var(--body); }
+  .rv-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  .rv-side { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; text-align: left; font: 13.5px/1.55 var(--body); color: var(--ink); background: var(--lift); border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
+  .rv-side > b { font-size: 12.5px; color: var(--muted); }
+  .rv-side mark { color: inherit; background: rgb(226 192 107 / .25); }
+  .rv-side a { pointer-events: none; }
+  .rv-side > span { overflow-wrap: anywhere; }
+  .rv-side:hover { border-color: var(--muted); }
+  .rv-side:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .rv-side[aria-pressed='true'] { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+  .rv-side[aria-pressed='true'] > b { color: var(--link); }
+
+  .rv-bar { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 0 0 0 -32px; padding: 12px 0 12px 32px; background: var(--paper); border-top: 1px solid var(--rule); }
+  .rv-bar span { flex: 1; }
+  .rv-bar input { flex: 1 1 0; width: 0; min-width: 0; height: 36px; padding: 0 12px; font: 14px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; }
+  .rv-bar input:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+  /* Wide enough for "Confirm" from the start, so asking for it moves nothing. */
+  .rv-bar button { flex: none; width: 138px; height: 36px; font: 700 13.5px var(--body); color: var(--ink); background: var(--band); border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
+  .rv-bar button:hover { background: var(--hair); }
+  .rv-bar button.go { background: #37538c; border-color: #47659f; }
+  .rv-bar button.go:hover { background: #40609e; }
+  .rv-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rv-bar :is(button, input):disabled { opacity: .45; cursor: default; }
+  /* The notices stand clear of the bar. */
+  .rv ~ .notices { bottom: 76px; }
+
+  @media (max-width: 900px) {
+    .rv { padding: 16px 20px 0; }
+    .rv-body { grid-template-columns: minmax(0, 1fr); }
+    .rv-list { position: static; max-height: 260px; padding: 0 0 8px; border-bottom: 1px solid var(--rule); }
+    .rv-main { padding: 20px 0 0; border-left: 0; }
+    .rv-bar { margin: 0 -20px; padding: 12px 20px; }
+    .rv-bar button { width: 124px; }
+    .rv-fields col.f { width: 34%; }
+    .rv-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .rv-bar { flex-wrap: wrap; }
+    .rv-bar input { flex: 1 0 100%; }
+    .rv-bar button { flex: 1; width: auto; }
+  }
+</style>

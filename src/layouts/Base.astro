@@ -27,6 +27,8 @@ const cite = (id) => {
 // Which nations each GitHub account writes for, as the account menu names them.
 const WRITES = {};
 for (const [id, login] of Object.entries(ACCOUNT_OF)) (WRITES[login.toLowerCase()] ||= []).push(nations().find((n) => n.id === id)?.name || id);
+// The repository's owner, who reviews: as the server has it (server/wrangler.toml).
+const ADMIN = (process.env.GITHUB_REPO || 'auroruse/the-talopedia').split('/')[0];
 const byline = credits.length ? renderInline(credits.map(cite).join(' and ')) : null;
 
 // Contents is three levels deep, the same as the article: section, subsection and sub-subsection.
@@ -108,6 +110,8 @@ for (const h of headings) {
       </form>
       {/* Actions rather than places: the places stay in the menu. */}
       <nav class="mast-icons" aria-label="Tools">
+        {/* Shown to the admin alone, and only while something waits. */}
+        {SERVER && <a class="rv-link" id="rv-link" href={url('/review')} hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3H3.2v11h9.6V3h-2.3"/><path d="M5.5 1.8h5v2.6h-5z"/><path d="m5.6 9.4 1.7 1.7 3.2-3.5"/></svg><b></b></a>}
         <a href={url('/random')} title="Random Article" aria-label="Random Article"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h2.6c1.6 0 2.4.6 3.3 2l1.8 3c.9 1.4 1.7 2 3.3 2h2"/><path d="M1.5 11.5h2.6c1.1 0 1.8-.3 2.5-1M9.1 5.5c.7-.7 1.4-1 2.5-1h2.9"/><path d="m12.6 2.6 1.9 1.9-1.9 1.9M12.6 9.6l1.9 1.9-1.9 1.9"/></svg></a>
         <a href={url('/edit')} title="Editor" aria-label="Editor"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.4a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L5.8 13.2 2.5 14l.8-3.3z"/><path d="m9.5 3.5 3 3"/></svg></a>
         <a href="https://github.com/auroruse/the-talopedia" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fill" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
@@ -247,7 +251,7 @@ for (const h of headings) {
     </script>
 
     {SERVER && (
-      <script is:inline define:vars={{ SERVER, REGISTRY, WRITES }}>
+      <script is:inline define:vars={{ SERVER, REGISTRY, WRITES, ADMIN: ADMIN.toLowerCase(), REVIEWS: url('/review') }}>
         // Signing in, as the Anthology and the Football Engine do it: with GitHub through the registry, one session for
         // every Avium site on this address. The editor reads the same session to publish.
         const box = document.getElementById('acct'), signin = box.querySelector('.signin');
@@ -277,9 +281,10 @@ for (const h of headings) {
           face.type = 'button'; face.append(pic);
           face.setAttribute('aria-haspopup', 'menu'); face.setAttribute('aria-expanded', 'false'); face.setAttribute('aria-label', s.login);
           const out = el('button', null, 'Sign Out'); out.type = 'button'; out.setAttribute('role', 'menuitem');
+          const reviews = el('a', null, 'Reviews'); reviews.href = REVIEWS; reviews.setAttribute('role', 'menuitem');
           const who = el('p', 'who'); who.append(el('b', null, s.login), el('span', null, nations.length ? nations.join(', ') : 'Reader'));
-          const menu = el('div', 'acct-menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); menu.append(who, out);
-          const open = (yes) => { menu.hidden = !yes; face.setAttribute('aria-expanded', String(yes)); if (yes) out.focus(); };
+          const menu = el('div', 'acct-menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); menu.append(who, reviews, out);
+          const open = (yes) => { menu.hidden = !yes; face.setAttribute('aria-expanded', String(yes)); if (yes) reviews.focus(); };
           face.onclick = (e) => { e.stopPropagation(); open(menu.hidden); };
           out.onclick = signOut;
           box.onkeydown = (e) => { if (e.key === 'Escape') { open(false); face.focus(); } };
@@ -290,6 +295,25 @@ for (const h of headings) {
           checked = s.token;
           fetch(`${REGISTRY}/me`, { headers: { Authorization: `Bearer ${s.token}` } }).then((r) => { if (r.status === 401) signOut(); }).catch(() => {});
         }
+        /** How many edits wait, for the admin: asked at most once a minute, and again when one is settled. */
+        const bell = document.getElementById('rv-link'), KEPT = 'talopedia-waiting';
+        async function count(fresh) {
+          const s = session();
+          if (!s || s.login.toLowerCase() !== ADMIN) { bell.hidden = true; return; }
+          let kept = null;
+          try { kept = JSON.parse(sessionStorage.getItem(KEPT)); } catch {}
+          if (fresh || !kept || Date.now() - kept.at > 60_000) {
+            const r = await fetch(`${SERVER}/review/count`, { headers: { Authorization: `Bearer ${s.token}` } }).catch(() => null);
+            if (r?.ok) { kept = { n: (await r.json()).waiting, at: Date.now() }; try { sessionStorage.setItem(KEPT, JSON.stringify(kept)); } catch {} }
+          }
+          const n = kept?.n || 0;
+          bell.hidden = !n;
+          bell.lastElementChild.textContent = n;
+          bell.title = `Reviews: ${n}`; bell.setAttribute('aria-label', bell.title);
+        }
+        addEventListener('avium-reviewed', () => count(true));
+        addEventListener('avium-session', () => count(true));
+        count();
         addEventListener('avium-session', draw);
         addEventListener('storage', (e) => { if (e.key === 'avium-session') draw(); });
         draw();

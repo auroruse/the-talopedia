@@ -1,5 +1,5 @@
 // Drives the built editor headless against the local server: edits a page, publishes it, settles a conflict, sends
-// another nation's page for review and accepts it. Run through scripts/editor-publish-test.sh.
+// another nation's page for review and sees it accepted. Run through scripts/editor-publish-test.sh.
 (async () => {
   const out = [], AT = 'http://localhost:8790', $ = (s) => document.querySelector(s);
   const ok = (name, cond, got) => out.push(`${cond ? 'ok  ' : 'FAIL'} ${name}${cond ? '' : `  got ${JSON.stringify(got)}`}`);
@@ -64,16 +64,11 @@
     $('#pub-go').click();
     await until(() => /1 For Review/.test(status()));
     ok('it waits for review', /1 For Review/.test(status()), status());
-    ok('the writer is not shown the list', $('#pub-review-box').hidden);
-    $('#pub-x').click();
-    localStorage.setItem('avium-session', session('auroruse'));
-    $('#publish').click();
-    await until(() => !$('#pub-review-box').hidden);
-    ok('the admin is', $('#pub-review').children.length === 1 && $('#pub-review').textContent.includes(me), $('#pub-review').textContent);
-    const accept = [...$('#pub-review').querySelectorAll('button')][0];
-    accept.click(); ok('accepting is confirmed first', accept.textContent === 'Confirm Accept', accept.textContent); accept.click();
-    await until(() => $('#pub-review-box').hidden);
-    ok('accepted, it is on main', (await ask(me, '/page?key=nichirin')).body.includes('From another nation.'), status());
+    await until(() => /\/review\?id=/.test($('#pub-sent a')?.href));
+    ok('what was sent leads to where it is reviewed', /\/review\?id=review%2FSwiftorArrow%2Fnichirin-/.test($('#pub-sent a').href), $('#pub-sent a').href);
+    const [waits] = await ask('auroruse', '/review');
+    await ask('auroruse', '/review/accept', { id: waits.id });
+    ok('accepted, it is on main', (await ask(me, '/page?key=nichirin')).body.includes('From another nation.'), waits);
     $('#pub-x').click(); localStorage.setItem('avium-session', session(me)); $('#publish').click();
     await until(() => /Live/.test($('#pub-sent').firstChild?.textContent));
     ok('and its writer sees it Live', /Live/.test($('#pub-sent').firstChild.textContent), $('#pub-sent').textContent);
