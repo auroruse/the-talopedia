@@ -98,7 +98,7 @@ Orihime and Hikoboshi formed as separate planets, and their mutual capture occur
 
 ## Nomenclature
 
-Kifune (貴船, "noble boat") was named in 1808 by Ritsushima after a boat in Nichirian mythology that crosses the river of heaven (天の川, *Amanogawa*), the visible band of the Aquila Galaxy. Orihime (織姫) and Hikoboshi (彦星) are named after two lovers separated by the river. Orohime was previously known in Evria as *Argentis*, from Rumaic *argentum* ("silver").
+Kifune (貴船, "noble boat") was named in 1808 by Ritsushima after a boat in Nichirian mythology that crosses the river of heaven (天の川, *Amanogawa*), the visible band of the Aquila Galaxy. Orihime (織姫) and Hikoboshi (彦星) are named after two lovers separated by the river. Orihime was previously known in Evria as *Argentis*, from Rumaic *argentum* ("silver").
 
 ## History
 
