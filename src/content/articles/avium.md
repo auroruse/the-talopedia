@@ -9,10 +9,7 @@ infobox:
   - { section: "Orbital Characteristics" }
   - { label: "Central Body", value: "Ignian Barycenter" }
   - { label: "Semi-Major Axis", value: "1 AU" }
-  - label: "Orbital Period"
-    value:
-      - "365.25 days (sidereal)"
-      - "52.5 days (synodic)"
+  - { label: "Orbital Period", value: "365.25 days (sidereal)" }
   - { label: "Average Orbital Speed", value: "61.2 km/s" }
   - { label: "Satellites", value: "1 (Selene)" }
   - { section: "Rotational Characteristics" }
@@ -29,9 +26,9 @@ infobox:
   - { label: "Mean Density", value: "5.513 g/cm³" }
   - { label: "Surface Gravity", value: "9.80665 m/s²" }
   - { label: "Albedo", value: "0.3" }
-  - { label: "Magnitude", value: "-3.6 (absolute)" }
+  - { label: "Magnitude", value: "-2.22 (absolute)" }
   - { section: "Surface Conditions" }
-  - { label: "Effective Temperature", value: "260.8 K (−12.4 °C)" }
+  - { label: "Effective Temperature", value: "265.6 K (−7.6 °C)" }
   - label: "Surface Temperature"
     value:
       - "Average: 288.15 K (15 °C)"

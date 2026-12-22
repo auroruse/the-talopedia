@@ -20,7 +20,7 @@ infobox:
   - label: "Rotational Period"
     value:
       - "20 hours (sidereal)"
-      - "20.5 hours (synodic)"
+      - "20.005 hours (synodic)"
   - { section: "Physical Characteristics" }
   - { label: "Mass", value: "2.860 × 10²⁴ kg" }
   - { label: "Surface Area", value: "4.227 × 10⁸ km²" }
@@ -31,8 +31,8 @@ infobox:
   - { label: "Albedo", value: "0.65" }
   - label: "Magnitude"
     value:
-      - "+1.41 (apparent)"
-      - "-4.24 (absolute)"
+      - "+2.79 (apparent)"
+      - "-2.86 (absolute)"
   - { section: "Surface Conditions" }
   - { label: "Effective Temperature", value: "108.97 K (-164.18 °C)" }
   - label: "Surface Temperature"
@@ -49,7 +49,7 @@ infobox:
       - "0.8% argon"
       - "0.1% trace gases"
 ---
-**Argentis** is the fifth planet in the [[ignis-system|Ignis system]], orbiting Ignis Prime and Umbra Magna at a distance of 4.2 astronomical units every 3.143 sidereal days. With a mean radius of 5,800 kilometres, Argentis is an icy, mid-sized world whose surface is dominated by a thick, reflective shell of water ice mixed with ammonia and methane. Its surface shows extensive fracture networks, ridges, and chaotic terrain, interpreted as indicators of a subsurface ocean and past or intermittent cryovolcanic activity.
+**Argentis** is the fifth planet in the [[ignis-system|Ignis system]], orbiting Ignis Prime and Umbra Magna at a distance of 4.2 astronomical units every 3,143.87 sidereal days. With a mean radius of 5,800 kilometres, Argentis is an icy, mid-sized world whose surface is dominated by a thick, reflective shell of water ice mixed with ammonia and methane. Its surface shows extensive fracture networks, ridges, and chaotic terrain, interpreted as indicators of a subsurface ocean and past or intermittent cryovolcanic activity.
 
 ## Nomenclature
 
@@ -85,8 +85,8 @@ Impact craters are common but unevenly preserved; for example, heavily cratered 
 
 ### Orbit and Rotation
 
-Argentis orbits the barycenter of Ignis Prime and Umbra Magna at a semi-major axis of 4.2 AU, completing one sidereal revolution in 3,143.87 days with an average orbital speed of 29.86 km/s; its synodic period relative to Avium is 413.43 days. The planet has a sidereal rotation period of 20 hours and a synodic day lasting 20.5 hours, rotating at a rate similar to Avium's. Its axial tilt of 23° produces measurable seasonal changes in solar insolation that affect the migration of polar frosts and insolation-driven variability in surface brightness.
+Argentis orbits the barycenter of Ignis Prime and Umbra Magna at a semi-major axis of 4.2 AU, completing one sidereal revolution in 3,143.87 days with an average orbital speed of 29.86 km/s; its synodic period relative to Avium is 413.43 days. The planet has a sidereal rotation period of 20 hours and a synodic day lasting 20.005 hours, rotating at a rate similar to Avium's. Its axial tilt of 23° produces measurable seasonal changes in solar insolation that affect the migration of polar frosts and insolation-driven variability in surface brightness.
 
 ### Observation
 
-Argentis has an apparent magnitude of +1.41, making it barely visible to the naked eye under clear skies and readily detectable with small telescopes. Its absolute magnitude at 10 pc is -4.24, due to its reflective, ice-dominated surface and moderate physical size. Photographic and spectroscopic observations from ground-based observatories have detected higher-albedo polar regions and volatile frosts, but detailed surface mapping would require larger apertures, precise occultation timing, or spaceborne instruments.
+Argentis has an apparent magnitude of +2.79, making it visible to the naked eye under clear skies as a star of middling brightness and readily detectable with small telescopes. Its absolute magnitude is -2.86, due to its reflective, ice-dominated surface and moderate physical size. Photographic and spectroscopic observations from ground-based observatories have detected higher-albedo polar regions and volatile frosts, but detailed surface mapping would require larger apertures, precise occultation timing, or spaceborne instruments.

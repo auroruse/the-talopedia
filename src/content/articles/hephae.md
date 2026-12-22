@@ -8,18 +8,18 @@ infobox:
   - { image: "/assets/old-media/media/hephae-1.jpg", caption: "" }
   - { section: "Orbital Characteristics" }
   - { label: "Central Body", value: "Ignian Barycenter" }
-  - { label: "Semi-Major Axis", value: "0.3978 AU" }
+  - { label: "Semi-Major Axis", value: "0.60 AU" }
   - label: "Orbital Period"
     value:
-      - "91.64 days (sidereal)"
-      - "84.30 days (synodic)"
-  - { label: "Average Orbital Speed", value: "97.04 km/s" }
+      - "169.75 days (sidereal)"
+      - "317.15 days (synodic)"
+  - { label: "Average Orbital Speed", value: "79.01 km/s" }
   - { section: "Rotational Characteristics" }
   - { label: "Axial Tilt", value: "0.03°" }
   - label: "Rotational Period"
     value:
       - "58.60 days (sidereal)"
-      - "162.53 days (synodic)"
+      - "89.49 days (synodic)"
   - { section: "Physical Characteristics" }
   - { label: "Mass", value: "5.5000 × 10²³ kg" }
   - { label: "Surface Area", value: "1.0344 × 10⁸ km²" }
@@ -30,15 +30,15 @@ infobox:
   - { label: "Albedo", value: "0.12" }
   - label: "Magnitude"
     value:
-      - "-4.63 (apparent)"
-      - "-0.88 (absolute)"
+      - "+0.15 (apparent)"
+      - "+0.51 (absolute)"
   - { section: "Surface Conditions" }
-  - { label: "Effective Temperature", value: "445 K (173 °C)" }
+  - { label: "Effective Temperature", value: "362 K (89 °C)" }
   - label: "Surface Temperature"
     value:
-      - "Average: 440 K (167 °C)"
+      - "Average: 358 K (85 °C)"
       - "Minimum: 100 K (-173 °C)"
-      - "Maximum: 631 K (358 °C)"
+      - "Maximum: 514 K (241 °C)"
   - { label: "Surface Pressure", value: "4.41 x 10-8 psi" }
   - label: "Atmospheric Composition"
     value:
@@ -52,7 +52,7 @@ infobox:
       - "1% magnesium"
 ---
 
-**Hephae** is the innermost and smallest planet in the [[ignis-system|Ignis system]], orbiting Ignis Prime and Umbra Magna at a distance of 0.3978 astronomical units every 91.64 sidereal days. Due to its proximity to its star, it experiences extreme temperatures and high orbital speeds, averaging about 97 kilometers per second. Despite its small size and lack of moons, Hephae has a barren and fascinating landscape, dominated by a huge, ancient impact basin that covers almost a tenth of the planet's surface. With a radius of only 2,869 kilometers, Hephae is about 45% the size of [[avium]] and exhibits many characteristics of a geologically dead terrestrial body. The planet has no significant atmosphere, leaving an exposed, crater-strewn surface subject to intense space weathering and extreme temperatures.
+**Hephae** is the innermost and smallest planet in the [[ignis-system|Ignis system]], orbiting Ignis Prime and Umbra Magna at a distance of 0.60 astronomical units every 169.75 sidereal days. Due to its proximity to its star, it experiences extreme temperatures and high orbital speeds, averaging about 79 kilometers per second. Despite its small size and lack of moons, Hephae has a barren and fascinating landscape, dominated by a huge, ancient impact basin that covers almost a tenth of the planet's surface. With a radius of only 2,869 kilometers, Hephae is about 45% the size of [[avium]] and exhibits many characteristics of a geologically dead terrestrial body. The planet has no significant atmosphere, leaving an exposed, crater-strewn surface subject to intense space weathering and extreme temperatures.
 
 ## Nomenclature
 
@@ -60,7 +60,7 @@ The planet's name, Hephae, is derived from the Astriyan god *Hephaistos*, the de
 
 ## History
 
-Hephae was among the first celestial bodies identified in the Ignis system during early telescopic observations conducted by orbiting observatories in the Avium system in the early 17th century. Its close orbit around Ignis Prime and distinctive reddish-orange coloration initially suggested a molten surface; however, subsequent spectroscopic analyses confirmed the presence of a solid crust and a negligible atmosphere. The planet's proximity to Ignis Prime complicated observations, as the star's intense glare frequently overwhelmed optical sensors.
+Hephae was among the first celestial bodies identified in the Ignis system during early telescopic observations conducted from Avium in the early 17th century. Its close orbit around Ignis Prime and distinctive reddish-orange coloration initially suggested a molten surface; however, subsequent spectroscopic analyses confirmed the presence of a solid crust and a negligible atmosphere. The planet's proximity to Ignis Prime complicated observations, as the star's intense glare frequently overwhelmed optical sensors.
 
 Interest in Hephae intensified following the discovery of a massive impact structure, estimated to be several billion years old, and later named the Hadean Basin. The basin revealed complex geological layering, providing critical insights into the violent history of the planet's formation. Although Hephae currently shows no signs of tectonic or volcanic activity, the diversity of its crustal composition suggests a dynamic and active early geological history prior to its present-day dormancy.
 
@@ -70,7 +70,7 @@ Interest in Hephae intensified following the discovery of a massive impact struc
 
 Despite its small size, Hephae is relatively dense, with an average density of 5.4 g/cm³, indicating a metal-rich composition likely dominated by iron and silicate materials. It has a radius of approximately 2,869 kilometers, corresponding to a surface area of about 1.035 × 10⁸ square kilometers and a volume of 9.9 × 10¹⁰ cubic kilometers. Hephae's mass is estimated at 5.5 × 10²³ kilograms, and with a surface gravity of 4.46 m/s², it exerts less than half the gravitational force experienced on Avium.
 
-The planet's low albedo of 0.12 is due to its dark surface, which absorbs most of the incoming Ignian radiation. Consequently, its average surface temperature reaches around 440 K (167 °C) due to its close proximity to Ignis Prime. Temperatures on the sunlit side can reach 631 K (358 °C), while the night side can drop to 100 K (-173 °C).
+The planet's low albedo of 0.12 is due to its dark surface, which absorbs most of the incoming Ignian radiation. Consequently, its average surface temperature reaches around 358 K (85 °C) due to its close proximity to Ignis Prime. Temperatures on the sunlit side can reach 514 K (241 °C), while the night side can drop to 100 K (-173 °C).
 
 ### Surface Conditions
 
@@ -90,10 +90,10 @@ Elsewhere, polygonal fracture networks, possibly caused by thermal contraction o
 
 ### Orbit and Rotation
 
-Hephae orbits Ignis Prime at a semi-major axis of 0.3978 AU, making it the system's innermost planet. Its sidereal orbital period is approximately 91.64 days, while the synodic period relative to an observer on Avium is about 84.3 days. The planet has a slow rotation, completing one sidereal day in 58.6 days, corresponding to a synodic day of 162.53 days. These extended day and night cycles contribute to the planet's extreme temperature variations.
+Hephae orbits Ignis Prime at a semi-major axis of 0.60 AU, making it the system's innermost planet. Its sidereal orbital period is approximately 169.75 days, while the synodic period relative to an observer on Avium is about 317.2 days. The planet has a slow rotation, completing one sidereal day in 58.6 days, corresponding to a synodic day of 89.49 days. These extended day and night cycles contribute to the planet's extreme temperature variations.
 
 Its axial tilt is a mere 0.03°, resulting in virtually no significant seasonal variations. This minimal tilt, combined with Hephae's slow rotation and slightly eccentric orbit, causes one hemisphere to endure prolonged, intense sunlight while the opposite hemisphere cools dramatically during extended night periods.
 
 ### Observation
 
-Due to its small size, low albedo, and considerable distance from Avium, Hephae has an apparent magnitude of -4.63 when observed under optimal conditions, though it is often obscured by the overwhelming glare of Ignis Prime and other nearby bodies. Its absolute magnitude, measured relative to the illumination from Ignis Prime, is -0.88, indicating that while it reflects some stellar light, it is not especially luminous. Observational efforts therefore rely heavily on infrared and ultraviolet instrumentation, which can detect Hephae's thermal radiation and surface composition signatures more effectively than visual wavelengths. Adaptive optics and glare-filtering algorithms are essential for isolating the planet from Ignis Prime's light, allowing astronomers to study its surface in greater detail.
+Due to its small size, low albedo, and considerable distance from Avium, Hephae has an apparent magnitude of +0.15 when observed under optimal conditions, though it is often obscured by the overwhelming glare of Ignis Prime and other nearby bodies. Its absolute magnitude, measured relative to the illumination from Ignis Prime, is +0.51, indicating that while it reflects some stellar light, it is not especially luminous. Observational efforts therefore rely heavily on infrared and ultraviolet instrumentation, which can detect Hephae's thermal radiation and surface composition signatures more effectively than visual wavelengths. Adaptive optics and glare-filtering algorithms are essential for isolating the planet from Ignis Prime's light, allowing astronomers to study its surface in greater detail.

@@ -30,7 +30,7 @@ infobox:
   - { section: "Planetary System" }
   - { label: "Stellar Configuration", value: "Close Binary" }
   - { label: "Stellar Mass", value: "~5.1 M☉" }
-  - { label: "Frost Line", value: "~5.25 AU" }
+  - { label: "Frost Line", value: "~2.56 AU" }
   - { label: "Outermost Semi-Major Axis", value: "9 AU (Celithea)" }
   - { label: "Ignipause", value: "~150 AU" }
   - { label: "Hill Sphere", value: "~2.37 pc (490,000 AU)" }
@@ -39,7 +39,7 @@ infobox:
   - { section: "Orbit About Galactic Center" }
   - { label: "Distance to Galactic Center", value: "~36,000 ly" }
   - { label: "Orbital Speed", value: "~828,000 km/h" }
-  - { label: "Orbital Period", value: "~210 million years" }
+  - { label: "Orbital Period", value: "~295 million years" }
   - { label: "Inclination to Galactic Plane", value: "~62°" }
 ---
 
@@ -53,7 +53,7 @@ Ignis Prime, the system's sole source of light and heat, is a late A-type [main-
 
 The Ignis system formed approximately 798 million years ago in the Kumoumi Arm of the Aquila Galaxy, beginning with the gravitational collapse of a dense [molecular cloud](https://en.wikipedia.org/wiki/Molecular_cloud). This collapse produced the progenitor of Umbra Magna, a massive star that eventually underwent a supernova, leaving behind a stellar-mass black hole. Within a few million years, residual gas and dust coalesced under the black hole's gravity, giving birth to Ignis Prime, a late A-type main-sequence star. The two objects eventually settled into a stable close binary orbit.
 
-Around 795-790 million years ago, a circumbinary [protoplanetary disk](https://en.wikipedia.org/wiki/Protoplanetary_disk) formed from the remaining gas and dust. The inner regions of this disk, warmer due to proximity to Ignis Prime, allowed rocky material to condense and form [terrestrial planets](https://en.wikipedia.org/wiki/Terrestrial_planet). The innermost planet, [[hephae]], formed first, followed by [[surtara]] and Avium, the latter occupying the habitable zone. Despite being within the [frost line](https://en.wikipedia.org/wiki/Frost_line) at ~5.256 AU, the [gas giant](https://en.wikipedia.org/wiki/Gas_giant) [[baunerth]] formed due to localized instabilities and rapid accretion of solid material, demonstrating that giant planets in this system could form closer to the star than expected. Farther out, [[argentis]] formed as the furthermost terrestrial planet from the system barycenter, while [[celithea]] formed as a large [ice giant](https://en.wikipedia.org/wiki/Ice_giant) beyond the frost line.
+Around 795-790 million years ago, a circumbinary [protoplanetary disk](https://en.wikipedia.org/wiki/Protoplanetary_disk) formed from the remaining gas and dust. The inner regions of this disk, warmer due to proximity to Ignis Prime, allowed rocky material to condense and form [terrestrial planets](https://en.wikipedia.org/wiki/Terrestrial_planet). The innermost planet, [[hephae]], formed first, followed by [[surtara]] and Avium, the latter occupying the habitable zone. Despite being within the [frost line](https://en.wikipedia.org/wiki/Frost_line) at ~2.558 AU, the [gas giant](https://en.wikipedia.org/wiki/Gas_giant) [[baunerth]] formed due to localized instabilities and rapid accretion of solid material, demonstrating that giant planets in this system could form closer to the star than expected. Farther out, [[argentis]] formed as the furthermost terrestrial planet from the system barycenter, while [[celithea]] formed as a large [ice giant](https://en.wikipedia.org/wiki/Ice_giant) beyond the frost line.
 
 Over tens of millions of years, planetary migration, resonant interactions, and scattering events stabilized the system into its current configuration. The outer regions were populated by a vast number of [minor planets](https://en.wikipedia.org/wiki/Minor_planet) and comets, many of which were trapped in resonances with the planets.
 
@@ -67,7 +67,7 @@ At the 740 million-year mark, Ignis Prime will ascend the [asymptotic giant bran
 
 ## Characteristics
 
-The Ignis system contains six major planets spanning a range of compositions and sizes. The inner terrestrial planets, Hephae, Surtara, and Avium, are rocky worlds, with Avium occupying the habitable zone. Baunerth is a massive gas giant located inside the frost line, while Argentis is an icy mid-sized world with a reflective ice shell and evidence of cryovolcanic activity. The outermost planet, Celithea, is a large ice giant with a methane- and ammonia-rich atmosphere, giving it a distinctive blue-green hue. Planetary orbits range from 0.3978 AU (Hephae) to 9 AU (Celithea), with the frost line located at approximately 5.256 AU. The system's dynamics are further influenced by numerous minor bodies, including over 250,000 minor planets and more than 1 million [comets](https://en.wikipedia.org/wiki/Comet). The system also hosts roughly 32 [natural satellites](https://en.wikipedia.org/wiki/Natural_satellite), orbiting the planets all in diverse configurations.
+The Ignis system contains six major planets spanning a range of compositions and sizes. The inner terrestrial planets, Hephae, Surtara, and Avium, are rocky worlds, with Avium occupying the habitable zone. Baunerth is a massive gas giant located inside the frost line, while Argentis is an icy mid-sized world with a reflective ice shell and evidence of cryovolcanic activity. The outermost planet, Celithea, is a large ice giant with a methane- and ammonia-rich atmosphere, giving it a distinctive blue-green hue. Planetary orbits range from 0.60 AU (Hephae) to 9 AU (Celithea), with the frost line located at approximately 2.558 AU. The system's dynamics are further influenced by numerous minor bodies, including over 250,000 minor planets and more than 1 million [comets](https://en.wikipedia.org/wiki/Comet). The system also hosts roughly 32 [natural satellites](https://en.wikipedia.org/wiki/Natural_satellite), orbiting the planets all in diverse configurations.
 
 The outer boundary of the system, known as the [Ignipause](https://en.wikipedia.org/wiki/Heliosphere), extends to approximately 150 AU, while the gravitational domain of the binary, or [Hill sphere](https://en.wikipedia.org/wiki/Hill_sphere), reaches roughly 2.37 parsecs. These vast regions contain a reservoir of small bodies and potential cometary material, contributing to a dynamically complex environment even beyond the planetary orbits.
 

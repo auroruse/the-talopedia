@@ -20,7 +20,7 @@ infobox:
   - label: "Rotational Period"
     value:
       - "18.25 hours (sidereal)"
-      - "18.90 hours (synodic)"
+      - "18.2514 hours (synodic)"
   - { section: "Physical Characteristics" }
   - { label: "Mass", value: "3.0720 × 10²⁶ kg" }
   - { label: "Surface Area", value: "2.0106 × 10¹⁰ km²" }
@@ -31,8 +31,8 @@ infobox:
   - { label: "Albedo", value: "0.7" }
   - label: "Magnitude"
     value:
-      - "+0.78 (apparent)"
-      - "-8.51 (absolute)"
+      - "+2.16 (apparent)"
+      - "-7.13 (absolute)"
   - { section: "Surface Conditions" }
   - { label: "Effective Temperature", value: "71.63 K (-201.52 °C)" }
   - label: "Surface Temperature"
@@ -79,10 +79,10 @@ Celithea's cloud-top gravity is approximately 12.81 m/s². The planet possesses 
 
 ### Orbit and Rotation
 
-Celithea orbits the barycenter of Ignis Prime and Umbra Magna at a mean distance of 9 AU, completing one sidereal revolution in 9,861.75 days (27 years) at an average orbital velocity of 20.4 km/s. Its synodic period relative to the inner planets of the Ignis system is 379.3 days. The planet rotates once every 18.25 hours (sidereal), with a synodic rotation of 18.9 hours due to its orbital motion. Celithea's axial tilt of 30° produces pronounced seasonal variations in its upper atmosphere.
+Celithea orbits the barycenter of Ignis Prime and Umbra Magna at a mean distance of 9 AU, completing one sidereal revolution in 9,861.75 days (27 years) at an average orbital velocity of 20.4 km/s. Its synodic period relative to the inner planets of the Ignis system is 379.3 days. The planet rotates once every 18.25 hours (sidereal), with a synodic rotation of 18.2514 hours due to its orbital motion. Celithea's axial tilt of 30° produces pronounced seasonal variations in its upper atmosphere.
 
 Celithea's 12 natural satellites range from small, irregular bodies to larger, icy moons. Gravitational interactions among these moons, combined with the planet's ring material and magnetosphere, produce a range of dynamic effects. These include tidal flexing within the larger moons that can drive cryovolcanism, perturbations in the ring system that create waves and gaps, and the generation of intense auroral currents in the upper atmosphere, which feed the crown-like aurora encircling the planet's north pole. Additionally, collisions and micrometeoroid impacts on the smaller moons continually supply dust and ice to the ring complex around Celithea, maintaining its faint but observable structure.
 
 ### Observation
 
-Celithea reaches an apparent magnitude of +0.78 and is therefore visible with small telescopes under optimal conditions. Its absolute magnitude is −8.51. Due to its high albedo and striking blue-green coloration, it is often distinguished from the other outer planets of the Ignis system in astrophotographic studies.
+Celithea reaches an apparent magnitude of +2.16 and is therefore visible to the naked eye, though its disk can only be made out with a telescope. Its absolute magnitude is −7.13. Due to its high albedo and striking blue-green coloration, it is often distinguished from the other outer planets of the Ignis system in astrophotographic studies.

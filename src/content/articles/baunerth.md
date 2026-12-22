@@ -20,7 +20,7 @@ infobox:
   - label: "Rotational Period"
     value:
       - "26.84 hours (sidereal)"
-      - "26.8427 hours (synodic)"
+      - "26.8602 hours (synodic)"
   - { section: "Physical Characteristics" }
   - { label: "Mass", value: "2.0890 × 10²⁷ kg" }
   - { label: "Surface Area", value: "6.9279 × 10¹⁰ km²" }
@@ -31,8 +31,8 @@ infobox:
   - { label: "Albedo", value: "0.52" }
   - label: "Magnitude"
     value:
-      - "-6.55 (apparent)"
-      - "-9.53 (absolute)"
+      - "-5.17 (apparent)"
+      - "-8.15 (absolute)"
   - { section: "Surface Conditions" }
   - { label: "Effective Temperature", value: "151.34 K (-122.81 °C)" }
   - label: "Surface Temperature"
@@ -62,7 +62,7 @@ The name *Baunerth* was adopted in 1843 in honor of [[arlbernian]] astronomer An
 
 Baunerth has been known since antiquity as one of the brightest objects in the night sky, visible to the naked eye under most conditions. Ancient astronomers from many cultures recorded its wandering motion against the background stars, distinguishing it from the fixed celestial bodies. The earliest surviving records come from the astronomers of the old Divian civilizations around 600 CE, who incorporated Baunerth into their celestial calendars and navigation charts.
 
-In 1628, Vicilian astronomer Vittore Avellino discovered Baunerth's three largest moons using a telescope, making it the first recorded telescopic observation of moons other than Selene.
+In 1628, Vicilian astronomer Vittore Avellino discovered Baunerth's four largest moons using a telescope, making it the first recorded telescopic observation of moons other than Selene.
 
 ## Characteristics
 
@@ -86,4 +86,4 @@ Baunerth's 17 natural satellites exert complex tidal interactions within the pla
 
 ### Observation
 
-Baunerth has an apparent magnitude of -6.55, making it prominently visible from Avium. Its brightness is enhanced by the combination of its extensive cloud cover, reflective ammonia ice, and high-altitude methane haze. The planet's absolute magnitude of −9.53 is the brightest in the Ignis system, caused by its intrinsic reflectivity and large size. Detailed study of its atmospheric patterns, storm systems, and moons requires telescopic imaging and spectroscopic techniques to mitigate interference from the binary star system's glare.
+Baunerth has an apparent magnitude of -5.17 at opposition, making it the brightest planet as seen from Avium. Its brightness is enhanced by the combination of its extensive cloud cover, reflective ammonia ice, and high-altitude methane haze. The planet's absolute magnitude of −8.15 is the brightest in the Ignis system, caused by its intrinsic reflectivity and large size. Detailed study of its atmospheric patterns, storm systems, and moons requires telescopic imaging and spectroscopic techniques to mitigate interference from the binary star system's glare.
