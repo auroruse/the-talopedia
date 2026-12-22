@@ -11,7 +11,7 @@ infobox:
   - { label: "Central Body", value: "Ignian Barycenter" }
   - { label: "Semi-Major Axis", value: "0.3978 AU" }
   - { label: "Eccentricity", value: "0.02" }
-  - { label: "Inclination", value: "1.9" }
+  - { label: "Inclination", value: "1.9°" }
   - label: "Orbital Period"
     value:
       - "91.64 days (sidereal)"
@@ -42,7 +42,7 @@ infobox:
   - label: "Surface Temperature"
     value:
       - "Average: 302 K (29 °C)"
-      - "Minimum: 100 K (-173 °C)"
+      - "Minimum: 50 K (-223 °C)"
       - "Maximum: 656 K (383 °C)"
   - { label: "Surface Pressure", value: "4.41 × 10<sup>-12</sup> psi" }
   - label: "Atmospheric Composition"
