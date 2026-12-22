@@ -12,6 +12,19 @@ infobox:
   - { label: "Nationality", value: ":flag[esu] Elysian" }
   - { label: "Parents", value: "Francis Henderson, Veronica Henderson (neé Martin)" }
   - { label: "Spouse", value: "[[amber-gripen]]" }
+  - { label: "Relatives", value: "Emilie Henderson (sister)" }
+  - { section: "Career" }
+  - label: "Occupation"
+    value:
+      - "Singer"
+      - "Songwriter"
+      - "Actor"
+  - { label: "Known for", value: "[[blue-moon]]" }
+  - label: "Notable Works"
+    value:
+      - "*The Ranger's Wife* (1924)"
+      - "*Murder on Ferros Boulevard* (1927)"
+  - { label: "Awards", value: "Union Award for Best Actor" }
 ---
 
 **Sebastian Henderson** (born December 12, 1901) is an Elysian singer, songwriter and actor. Nicknamed "**Blue Eyes**", he is regarded as one of the most influential entertainers in the E.S.U. He makes up one half of the globally-renowned singer and entertainment duo of [[blue-moon]].

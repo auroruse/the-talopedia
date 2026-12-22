@@ -11,13 +11,13 @@ infobox:
     value:
       - ":date[1910-04-04|age]"
       - "Dorudgar, Varahmehr"
+  - { label: "Nationality", value: ":flag[varahmehr] Varahmehri" }
   - { label: "Height", value: "1.82 m" }
-  - { label: "Position", value: "Forward; later attacking midfielder / left midfielder" }
-  - { label: "National Team", value: "Varahmehr" }
   - { section: "Team Information" }
   - { label: "Current Team", value: "[[dynamo-mizuhara]]" }
+  - { label: "Position", value: "Forward; later attacking midfielder / left midfielder" }
   - { label: "Number", value: "6" }
-  - { section: "Career" }
+  - { section: "Senior Career" }
   - pair:
       - items:
           - "**Years**"
@@ -29,6 +29,14 @@ infobox:
           - "[[sepah-kuhestan|Sepāh Kuhestan]]"
           - "[[toyama-thunderbolts]]"
           - "[[dynamo-mizuhara]]"
+  - { section: "International Career" }
+  - pair:
+      - items:
+          - "**Years**"
+          - "1931-"
+      - items:
+          - "**Team**"
+          - "Varahmehr"
 ---
 
 **Sepideh Shakibaii** (Mehrāni: سپیده شکیبایی; born 4 April 1910) is a [[varahmehr|Varahmehri]] footballer who plays as a left midfielder for [[dynamo-mizuhara]] in the Nichirin League and as an attacking midfielder for the Varahmehr national team. Originally a forward, he is widely regarded as the most accomplished player produced by Varahmehri football since the sport was introduced to the country in 1929.

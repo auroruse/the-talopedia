@@ -1,6 +1,6 @@
 ---
 title: "MAJESTY"
-type: military
+type: organization
 nation: esu
 ooc: true
 infobox:
@@ -28,7 +28,8 @@ infobox:
   - { label: "Conscription", value: "Volunteer only" }
   - { label: "Active Personnel", value: "6,000" }
   - { label: "Reserve Personnel", value: "34,000" }
-  - { section: "Expenditure" }
+  - { section: "Finances" }
+  - { label: "Revenue", value: "721,585,000 (1929)" }
   - { label: "Budget (1929)", value: "~$288,634,000" }
   - { label: "Percent of Revenue", value: "~40%" }
   - { section: "Industry" }
@@ -43,7 +44,6 @@ infobox:
       - "Turulia (formerly)"
       - "[[rudania]]"
       - "Shivon (formerly)"
-  - { label: "Revenue", value: "721,585,000 (1929)" }
 ---
 
 **Special Reconnaissance Service No.12 "Majesty",** often stylized simply as **MAJESTY**, was a former Elysian Office of Naval Intelligence branch specializing in espionage, sabotage and target elimination. Up until 1928, the organization operated under the oversight of the Supreme Protector, as well as the Minister of the Interior.

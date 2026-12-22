@@ -8,8 +8,8 @@ infobox:
   - { label: "Land Area", value: "~17,260,000 km²" }
   - label: "Entities"
     value:
-      - "19 countries"
-      - "8 dependencies"
+      - "17 countries"
+      - "6 dependencies"
   - { label: "Largest City", value: "Memphipolis, :flag[kemet] [[kemet]]" }
   - { section: "Demographics" }
   - { label: "Population", value: "1926 Census" }

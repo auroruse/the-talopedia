@@ -8,8 +8,8 @@ infobox:
   - { label: "Land Area", value: "~31,900,000 km²" }
   - label: "Entities"
     value:
-      - "9 countries"
-      - "7 dependencies"
+      - "12 countries"
+      - "6 dependencies"
   - { label: "Largest City", value: "Ganjau, :flag[cahaya] Cahaya" }
   - { section: "Demographics" }
   - { label: "Population", value: "1926 Census" }

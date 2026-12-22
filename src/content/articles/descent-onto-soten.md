@@ -1,8 +1,24 @@
 ---
 title: "Descent onto Sōten"
-type: event
+type: culture
 nation: nichirin
 authors: [nichirin]
+infobox:
+  - { label: "Tradition", value: "[[kaiseido]]" }
+  - { label: "Type", value: "Episode of the [[age-of-the-kami]]" }
+  - { section: "Narrative" }
+  - label: "Recorded in"
+    value:
+      - "*Sōtenki*"
+      - "*Nichirin Shoki*"
+  - { label: "Setting", value: "[[mount-soten]]" }
+  - label: "Principal Figures"
+    value:
+      - "Ninigi"
+      - "Amaterasu"
+      - "Sarutahiko"
+      - "Ame-no-Uzume"
+  - { label: "Preceded by", value: "[[kuniyuzuri]]" }
 ---
 
 The **Descent onto Sōten** (天孫降臨, *Tenson Kōrin*, "descent of the heavenly grandson") is the episode of the [[age-of-the-kami]] in which Ninigi, the grandson of the sun kami Amaterasu, came down from heaven with the three imperial regalia to rule the land ceded in the Kuniyuzuri. The *Sōtenki* and the *Nichirin Shoki* set the descent on [[mount-soten|Mount Sōten]]. The court chronology dates it to 2399 BCE, fifty-one sexagenary cycles before the [[raising-of-the-asuka-amenomihashira]].

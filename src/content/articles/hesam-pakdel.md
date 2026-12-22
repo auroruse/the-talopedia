@@ -22,6 +22,12 @@ infobox:
     value:
       - "Nasrin Pakdel (born 1914)"
       - "Dariush Pakdel (born 1920)"
+  - { section: "Career" }
+  - label: "Occupation"
+    value:
+      - "Industrialist"
+      - "Corporate director"
+  - { label: "Known for", value: "Founding Kār-e Mehr Industrial Supply (1914)" }
 ---
 **Hesam Pakdel** (Mehrāni: حسام پاکدل; born September 3, 1886, Shushabad) is a Varahmehri industrialist and corporate director based in Shushabad, the capital of Mosaghat shahrestān in Shushestan. He is the founder and director of Kār-e Mehr Industrial Supply, a manufacturing and supply enterprise specialising in structural ironwork, mechanical components, and industrial equipment, primarily serving Ahanestan’s foundries and Kuhestan’s construction sector.
 

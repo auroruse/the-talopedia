@@ -1,12 +1,12 @@
 ---
 title: "Esti Free State"
 nativeTitle: "Eesti Vaba Riik"
-romaji: "(January 21st - August 3rd,1920)"
-type: event
+type: overview
 nation: karjania
 infobox:
   - { image: "https://files.catbox.moe/gswfns.png", caption: "Flag" }
   - { image: "https://files.catbox.moe/p662rc.png", caption: "Coat of Arms" }
+  - { image: "https://files.catbox.moe/a7o3uh.png", caption: "Claimed borders of the Esti Free State" }
   - label: "Motto"
     value:
       - "Elagu Eesti Vaba riik!"
@@ -16,27 +16,35 @@ infobox:
       - "Mu isamaa, mu õnn ja rõõm"
       - "\"My fatherland, my happiness and joy\""
   - { label: "Capital", value: "Toksavaara" }
-  - { section: "Administration" }
-  - { label: "Official Language", value: "Esti" }
-  - { label: "Government", value: "Parliamentary republic" }
-  - { label: "Legislature", value: "Esti State Assembly (ESA)" }
-  - { label: "First and last president", value: "Rauno Peetre" }
-  - { section: "Demographics" }
-  - { label: "Population", value: "~2,270,000" }
+  - { label: "Official Languages", value: "Esti" }
   - { label: "Religion", value: "Various forms of nazarism" }
   - label: "Demonym(s)"
     value:
       - "Esti"
       - "Estian"
+  - { section: "Administration" }
+  - { label: "Government", value: "Parliamentary republic" }
+  - { label: "President", value: "Rauno Peetre" }
+  - { label: "Legislature", value: "Esti State Assembly (ESA)" }
+  - { section: "History" }
+  - { label: "Historical Era", value: "[[karjanian-civil-war]]" }
+  - { label: "Established", value: "January 21, 1920" }
+  - { label: "Disestablished", value: "August 3, 1920" }
+  - { section: "Demographics" }
+  - { label: "Population", value: "~2,270,000" }
   - { label: "GDP (PPP)", value: "~$63.4 billion" }
   - { label: "Currency", value: "Esti Kroon (Kr)" }
   - { section: "Miscellaneous Info" }
   - { label: "Land Area", value: "42,115 km²" }
   - { label: "Water Area", value: "2,478 km²" }
   - { label: "Driving Side", value: "Right" }
-  - { image: "https://files.catbox.moe/a7o3uh.png", caption: "Claimed borders of the Esti Free State" }
-  - { label: "Succeeded by", value: ":flag[karjania]  United Socialist States of Karjania" }
+  - { section: "Succession" }
   - { label: "Preceded by", value: ":img[https://files.catbox.moe/7zndz6.png|outline]  Karjan Confederation" }
+  - { label: "Succeeded by", value: ":flag[karjania]  United Socialist States of Karjania" }
+  - label: "Today Part of"
+    value:
+      - "Western Esti State"
+      - "Eastern Esti State"
 ---
 
 The Esti Free State, also known as Estiland, was a short lived nation in Northern [[evria]], bordering Livonia, Rudania and both the Karjanian Republic and the United Socialist States of Karjania during the [[karjanian-civil-war]]. It was proclaimed in the city of Toksavaara following the collapse of the [[karjan-confederation]] by Rauno Peetre, who led the state during it's entire existence. It was dissolved into the [[karjania|United Socialist States of Karjania]] on August 3rd, 1920. Nowadays, it's former area is divided into the Western Esti State and the Eastern Esti State within Karjania.

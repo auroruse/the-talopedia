@@ -4,6 +4,14 @@ type: ideology
 nation: esu
 infobox:
   - { image: "https://lh3.googleusercontent.com/d/1-BFmM6Ylw0_Pw3W0kFsEZnWmuggyidZw=w2000", caption: "*The Eye of Providence*, originally a Nazarist representation of God, was adopted by Gestaltists to represent the Universal vision for Unity. This is an example as used in the Coat of Arms of the [[elysian-state-of-unity|E.S.U]]." }
+  - { label: "Type", value: "Political and economic ideology" }
+  - { label: "Key Figures", value: "[[archer-maine]]" }
+  - { section: "Lineage" }
+  - { label: "Part of", value: "Socialism" }
+  - label: "Variants"
+    value:
+      - "Plain Gestaltism"
+      - "Militaristic Gestaltism"
 ---
 
 **Gestaltism** (from Alemannian *Gestalt* ‘shape, figure, form’) is a political and economic ideology whose goal is the creation of a unified human society, a singular human political entity with a near-omnipotent central authority figure to govern over mankind. A Gestaltist society entails the eventual absence of private property, social classes, money and ultimately, the state itself. Gestaltism is part of the broader socialist movement.

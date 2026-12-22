@@ -1,6 +1,5 @@
 ---
 title: "Commonwealth of Elysia"
-nativeTitle: "1582 - 1787"
 type: overview
 nation: esu
 infobox:
@@ -13,9 +12,12 @@ infobox:
       - "Port of Muscovite"
   - { label: "Largest City", value: "[[axiom|Metro Regima]]" }
   - { section: "Administration" }
-  - { label: "Government", value: "System of various colonial a rrangements, subject to Elvesterian law" }
+  - { label: "Government", value: "System of various colonial arrangements, subject to Elvesterian law" }
   - { label: "Legislature", value: "Colonial Regional Legislatures" }
-  - { label: "Formation", value: "1582" }
+  - { section: "History" }
+  - { label: "Established", value: "1582" }
+  - { label: "Key Events", value: "[[elysian-revolutionary-war]] (1784-1787)" }
+  - { label: "Disestablished", value: "1787" }
   - { section: "Demographics" }
   - { label: "Population", value: "Based on available tax records" }
   - label: "Total"
@@ -30,9 +32,14 @@ infobox:
       - "Ecchlesiarchal Nazarism"
       - "Native Folk Religions"
       - "Other Nazarist"
-  - { label: "Official Language", value: "Brantish" }
+  - { label: "Official Languages", value: "Brantish" }
   - { label: "Demonym(s)", value: "Elysian" }
   - { label: "Currency", value: "Elvesterian Crown" }
+  - { section: "Succession" }
+  - label: "Succeeded by"
+    value:
+      - "[[elysian-state-of-unity|United States of Elysia]]"
+      - "[[kingdom-of-hollosend]]"
 ---
 
 **The Commonwealth of Elysia** was a colonial nation founded by the Elvesterian Empire in Elysia. Comprised of the myriad colonies the Empire had on the continent, the Commonwealth would break off from the Elvesterian Crown in the Elysian Revolutionary War (1784 - 1787), and joined to form both the [[elysian-state-of-unity|United States of Elysia]] and the [[kingdom-of-hollosend]].

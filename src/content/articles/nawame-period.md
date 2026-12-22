@@ -4,6 +4,20 @@ nativeTitle: "縄目時代"
 type: event
 nation: nichirin
 authors: [nichirin]
+infobox:
+  - { label: "Date", value: "c. 14,000 - 800 BCE" }
+  - { label: "Location", value: "[[metropolitan-nichirin]]" }
+  - label: "Including"
+    value:
+      - "Incipient (c. 14,000-9,000 BCE)"
+      - "Initial (c. 9,000-5,500 BCE)"
+      - "Early (c. 5,500-3,500 BCE)"
+      - "Middle (c. 3,500-2,500 BCE)"
+      - "Late (c. 2,500-1,300 BCE)"
+      - "Final (c. 1,300-800 BCE)"
+  - { section: "Chronology" }
+  - { label: "Preceded by", value: "Nichirian Paleolithic" }
+  - { label: "Followed by", value: "[[hinode-period]]" }
 ---
 
 <figure class="float float-left" style="width:159px"><img src="https://lh3.googleusercontent.com/pw/AP1GczORybCVQvY-JCpUVt0xUgkkKbYZxQYwS0s72bBAuwRdVUxfr23IT0TQE-YqPHwdVQG-cNmMK0AJOad9ofT9hDj7ooAX29nQ5aKXvAB4fc1fXqKL33Wi3UNddvoYi2VDDz8IIWuLB3oI8RGnzjBPbs3P=w2000" alt="Middle Nawame storage jar from the Kaigarazaka shell mound, Shinkeisei, 1922"><figcaption>Middle Nawame storage jar from the Kaigarazaka shell mound, Shinkeisei, 1922</figcaption></figure>

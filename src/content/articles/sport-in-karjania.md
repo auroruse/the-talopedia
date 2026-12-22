@@ -1,7 +1,29 @@
 ---
 title: "Sport in Karjania"
-type: list
+type: sport
 nation: karjania
+infobox:
+  - { label: "Country", value: ":flag[karjania] [[karjania]]" }
+  - { label: "Governing Body", value: "Ministry of Sport, [[pietari]]" }
+  - { label: "National Teams", value: "[[karjanian-national-football-team|Football]]" }
+  - { section: "Popularity" }
+  - label: "Most Popular Sports"
+    value:
+      - "Football"
+      - "Ice hockey"
+      - "Motorsport"
+      - "Pesäpallo"
+      - "Horse racing"
+  - { section: "Competitions" }
+  - label: "National Competitions"
+    value:
+      - "[[karjanian-premier-league]]"
+      - "[[karjanian-cup]]"
+      - "Karjanian Grand Prix Championship"
+      - "Karjanian Ice Hockey League"
+      - "Superpesis"
+      - "[[karjanmaa-ajo]]"
+      - "[[thousand-lakes-derby]]"
 ---
 
 ## Sport in Karjania

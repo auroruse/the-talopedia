@@ -1,7 +1,6 @@
 ---
 title: "Era of the Illustrious Three"
 nativeTitle: "De Tre Lysande Gestalternas Era"
-romaji: "1498-1601"
 type: event
 nation: skjarnland
 authors: [skjarnland]
@@ -9,14 +8,14 @@ infobox:
   - { image: "https://i.imgur.com/EHNwVKS.jpeg", caption: "Battle of Vibjerg (1530)" }
   - { image: "https://i.imgur.com/ZLBeZpn.jpeg", caption: "Hagahus Debate (1546)" }
   - { image: "https://i.imgur.com/etqOeE2.jpeg", caption: "Final Speech of Karl IV (1600)" }
-  - { label: "Location", value: "[[skjarnland]]" }
   - { label: "Date", value: "13 August 1498 - 13 March 1601" }
+  - { label: "Location", value: "[[skjarnland]]" }
   - label: "Monarchs"
     value:
       - "Johan II"
       - "Vilhelm I"
       - "Karl IV"
-  - label: "Key events"
+  - label: "Key Events"
     value:
       - "[[wars-of-skjarnish-unification]]"
       - "[[reformation-in-skjarnland]]"

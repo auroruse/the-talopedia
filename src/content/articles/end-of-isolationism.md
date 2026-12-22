@@ -6,12 +6,20 @@ type: event
 nation: varahmehr
 authors: [varahmehr]
 infobox:
-  - { label: "Date", value: ":date[1929-11-23]" }
-  - { label: "Location", value: "Majles-e Nāmāyandagān, [[nourabad]]" }
   - { label: "Type", value: "Legislative resolution" }
-  - { label: "Moved by", value: "Shapur Davoudi" }
+  - { label: "Legislature", value: "Majles-e Nāmāyandagān" }
+  - { label: "Date", value: ":date[1929-11-23]" }
+  - { label: "Location", value: "[[nourabad]]" }
   - { label: "Result", value: "Passed 48-9" }
+  - { section: "Legislative History" }
+  - { label: "Introduced by", value: "Shapur Davoudi" }
+  - label: "Voting Summary"
+    value:
+      - "48 in favor"
+      - "9 against"
+      - "No abstentions"
   - { label: "Chancellor", value: "[[nozar-shariati]]" }
+  - { section: "Status" }
   - { label: "Outcome", value: "Resumption of diplomatic and commercial relations" }
 ---
 

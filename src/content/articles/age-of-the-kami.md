@@ -1,8 +1,32 @@
 ---
 title: "Age of the Kami"
-type: event
+type: culture
 nation: nichirin
 authors: [nichirin]
+infobox:
+  - { label: "Tradition", value: "[[kaiseido]]" }
+  - { label: "Type", value: "Mythological age" }
+  - { section: "Narrative" }
+  - label: "Recorded in"
+    value:
+      - "*Sōtenki*"
+      - "*Nichirin Shoki*"
+  - label: "Setting"
+    value:
+      - "Sōten"
+      - "[[nichirin]]"
+  - label: "Principal Figures"
+    value:
+      - "Izanagi"
+      - "Izanami"
+      - "Amaterasu"
+      - "Susanoo"
+      - "Ōkuninushi"
+      - "Ninigi"
+  - label: "Including"
+    value:
+      - "[[kuniyuzuri]]"
+      - "[[descent-onto-soten]]"
 ---
 
 The **Age of the Kami** (神代, *Kamiyo*) is the period of [[kaiseido]] mythology from the creation of the world to the accession of the first sovereign of the human line, as recorded in the *Sōtenki* and the *Nichirin Shoki*. Its narrative accounts for the inclination of the heavens and the transfer of the earthly realm to the descendants of the sun kami Amaterasu. It is also the origin of the three imperial regalia: the mirror, the sword Kusanagi, and the seal of the land. Court calendricists of the [[hokyo-era|Hōkyō era]] dated the descent of Amaterasu's grandson onto [[mount-soten|Mount Sōten]] to 2399 BCE and the conclusion of the age to the late 2nd century CE. Whether any part of the narrative corresponds to an archaeological culture has been disputed since the 1890s.

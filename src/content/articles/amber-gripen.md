@@ -16,6 +16,18 @@ infobox:
       - "Marcus Gripen"
       - "Judy Gripen (neé Fisher)"
   - { label: "Spouse", value: "[[sebastian-henderson]]" }
+  - { section: "Career" }
+  - label: "Occupation"
+    value:
+      - "Singer"
+      - "Songwriter"
+      - "Actress"
+  - { label: "Known for", value: "[[blue-moon]]" }
+  - label: "Notable Works"
+    value:
+      - "*Sahara* (1925)"
+      - "*Mutiny on Ape Isle* (1932)"
+  - { label: "Awards", value: "Union Award for Best Supporting Actress" }
 ---
 
 **Amber Jolene Gripen** (born June 10, 1900) is an [[elysian-state-of-unity|Elysian]] singer, songwriter, and actress. Nicknamed "**Amber Eyes**", she is one of the most influential entertainers in Elysia. Alongside her partner, Sebastian Henderson, she makes up one half of the globally-renowned singer and entertainment duo of [[blue-moon]].

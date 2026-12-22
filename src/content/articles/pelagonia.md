@@ -8,8 +8,8 @@ infobox:
   - { label: "Land Area", value: "~46,850,000 km²" }
   - label: "Entities"
     value:
-      - "3 countries"
-      - "17 dependencies"
+      - "5 countries"
+      - "15 dependencies"
   - { label: "Largest City", value: "Manbavi, :flag[arunya] [[arunya]]" }
   - { section: "Demographics" }
   - { label: "Population", value: "1926 Census" }

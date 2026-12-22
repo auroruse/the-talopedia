@@ -1,8 +1,26 @@
 ---
 title: "Kuniyuzuri"
-type: event
+type: culture
 nation: nichirin
 authors: [nichirin]
+infobox:
+  - { label: "Tradition", value: "[[kaiseido]]" }
+  - { label: "Type", value: "Episode of the [[age-of-the-kami]]" }
+  - { section: "Narrative" }
+  - label: "Recorded in"
+    value:
+      - "*Sōtenki*"
+      - "*Nichirin Shoki*"
+  - { label: "Setting", value: "Inasa" }
+  - label: "Principal Figures"
+    value:
+      - "Ōkuninushi"
+      - "Amaterasu"
+      - "Takemikazuchi"
+      - "Futsunushi"
+      - "Kotoshironushi"
+      - "Takeminakata"
+  - { label: "Followed by", value: "[[descent-onto-soten]]" }
 ---
 
 The **Kuniyuzuri** (国譲り, "transfer of the land") is the episode of the [[age-of-the-kami]] in which Ōkuninushi, ruler of the earthly kami, ceded the land to the descendants of the sun kami Amaterasu. It is recorded in the *Sōtenki* and the *Nichirin Shoki* and precedes the [[descent-onto-s-ten|Descent onto Sōten]].
