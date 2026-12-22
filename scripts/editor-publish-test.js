@@ -17,8 +17,9 @@
   const publish = async () => { $('#publish').click(); await until(() => $('#pub-list').children.length); await sleep(300); };
   const status = () => $('#status').textContent + $('#pub-status').textContent;
   const open = async (slug, title) => {
-    $('#pub-x').click(); $('#file').click();
-    const b = await until(() => [...document.querySelectorAll('#file-menu button')].find((x) => x.textContent.trim().startsWith(title)), 3000);
+    $('#pub-x').click(); $('#more').click();
+    $('#file-q').value = title; $('#file-q').dispatchEvent(new Event('input'));
+    const b = await until(() => [...document.querySelectorAll('#file-list button')].find((x) => x.textContent.trim().startsWith(title)), 3000);
     if (!b) return false;
     b.click();
     return until(() => $('#canvas-title').textContent === title && paras().length);

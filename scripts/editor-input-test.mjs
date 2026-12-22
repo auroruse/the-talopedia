@@ -318,18 +318,52 @@ async function set({ p, openText, md, whole, reopened, faults, caret }) {
   await steps('cells merged and parted', T, async () => { await p.drag(...await at('.ed-tbl .ce', 2), ...await at('.ed-tbl .ce', 3)); await menu(2, 'Merge Cells'); await menu(2, 'Unmerge Cells'); }, '| A | B |\n| --- | --- |\n| c<br>d |  |');
   await steps('a table put in from the menu, and written in', 'one', async () => {
     await hit('.blk-para .ce', 0); await hit('#ins');
-    const b = await at('[data-ins="table"] > button', 0, 'mid'); await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: b[0], y: b[1] }); await p.sleep(80);
+    await hit('[data-ins="table"] > button');
     await hit('#tbl-pick .tbl-cell', 9); await p.key('a', { meta: true }); await p.type('Head'); await p.key('Tab'); await p.key('Tab'); await p.type('v');
   }, 'one\n\n| Head | Column |\n| --- | --- |\n| v |  |');
 
   // Blocks.
-  await steps('a block moved with the arrow keys on its handle', 'one\n\ntwo', async () => { await hit('.blk-para .ce', 1); await p.eval(() => document.querySelectorAll('.grip')[1].focus()); await p.key('ArrowUp'); }, 'two\n\none');
-  await steps('a block removed', 'one\n\ntwo', async () => { await hit('.blk-para .ce', 0); const b = await at('.blk-para .ctl button[title="Remove"]', 0, 'mid'); await p.click(...b); }, 'two');
+  // The toolbar's menu for what the caret is in, which is all a phone has.
+  const here = async (label) => { await hit('#style'); await hit('#style-menu button', label); };
+  const named = async (want) => { await p.sleep(120); const got = await p.eval(() => document.querySelector('#style-name').textContent); if (got !== want) throw new Error(`the menu says ${got}, not ${want}`); };
+  await steps('a block moved with ⌥↑', 'one\n\ntwo', async () => { await hit('.blk-para .ce', 1); await p.key('ArrowUp', { alt: true }); await p.type('x'); }, 'xtwo\n\none');
+  await steps('a block moved twice from the menu, which stays open', 'one\n\ntwo\n\nthree', async () => { await hit('.blk-para .ce', 2); await here('Move Up'); await hit('#style-menu button', 'Move Up'); await p.type('x'); }, 'xthree\n\none\n\ntwo');
+  await steps('a block removed', 'one\n\ntwo', async () => { await hit('.blk-para .ce', 0); await here('Remove'); }, 'two');
+  await steps('the only block removed leaves one to write in', 'one', async () => { await hit('.blk-para .ce', 0); await here('Remove'); await p.type('new'); }, 'new');
+  await steps('bold from the menu', 'one two', async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await hit('#marks'); await hit('#marks-menu [data-cmd="bold"]'); }, '**one** two');
+  await steps('a list numbered, then a paragraph again', '- one\n- two', async () => { await hit('.ed-list .ce', 0); await named('List'); await here('Numbered'); }, '1. one\n2. two');
+  await steps('a table row from the toolbar', T, async () => { await hit('.ed-tbl .ce', 2); await named('Table'); await here('Insert Row Below'); await p.type('n'); }, '| A | B |\n| --- | --- |\n| c | d |\n| n |  |');
+  await steps('two cells merged without a drag', T, async () => { await hit('.ed-tbl .ce', 2); await here('Merge Right'); }, '<table>\n<tr><th>A</th><th>B</th></tr>\n<tr><td colspan="2">c<br>d</td></tr>\n</table>');
+  await steps('a table moved', `one\n\n${T}`, async () => { await hit('.ed-tbl .ce', 2); await here('Move Table Up'); }, `${T}\n\none`);
   await steps('two paragraphs chosen by a drag, and deleted', 'one\n\ntwo\n\nthree', async () => { await p.drag(...await at('.blk-para .ce', 0), ...await at('.blk-para .ce', 1)); await p.key('Backspace'); }, 'three');
   await steps('every block deleted leaves one to write in', 'one\n\n## two', async () => { await hit('.blk-para .ce', 0); await p.key('a', { meta: true }); await p.key('a', { meta: true }); await p.key('Backspace'); await p.type('new'); }, 'new');
   const G = '<div class="imgrid">\n<figure class="r-16x9" style="flex:1.500"><img src="/assets/none-a.png" alt="A"><figcaption>A</figcaption></figure>\n<figure style="flex:0.700"><img src="/assets/none-b.png" alt="B"><figcaption>B</figcaption></figure>\n</div>';
   await steps('a row of pictures keeps its shapes and widths before they load', G, async () => {}, G);
   await steps('a caption written', '<figure><img src="/assets/none.png" alt=""><figcaption></figcaption></figure>', async () => { await hit('figure .cap', 0); await p.type('Cap'); }, '<figure><img src="/assets/none.png" alt="Cap"><figcaption>Cap</figcaption></figure>');
+
+  const one = '<figure><img src="/favicon.png" alt="Cap"><figcaption>Cap</figcaption></figure>';
+  await steps('a picture picked by a click, and moved', `one\n\n${one}`, async () => { await p.sleep(200); await hit('.blk-image img', 0, 'mid'); await named('Picture'); await here('Move Up'); }, `${one}\n\none`);
+  await steps('a picture picked, and deleted by the key', `one\n\n${one}`, async () => { await p.sleep(200); await hit('.blk-image img', 0, 'mid'); await p.sleep(30); await p.key('Backspace'); }, 'one');
+  await steps('a picture dragged above the text', `one\n\n${one}`, async () => { await p.sleep(200); const [a, b] = await p.eval(() => { const i = document.querySelector('.blk-image img'), t = document.querySelector('.blk-para'); t.scrollIntoView({ block: 'center' }); const x = i.getBoundingClientRect(), y = t.getBoundingClientRect(); return [[x.left + 40, x.top + 20], [x.left + 60, y.top + 2]]; }); await p.drag(...a, ...b); }, `${one}\n\none`);
+
+  // The sidebar.
+  const S = `---\ntitle: "S"\ntype: overview\ninfobox:\n  - { label: "A", value: "1" }\n  - { label: "B", value: "2" }\n---\n\ntext\n`;
+  const side = async (name, moves, want) => {
+    try {
+      await openText(S); await moves(); await p.sleep(60);
+      const got = await p.eval(() => [...document.querySelectorAll('#ib tr[data-kind]')].map((r) => [...r.querySelectorAll('.ce')].map((c) => c.innerText.trim()).join('=') + (r.querySelector('th.sub') ? '*' : '')).join(' '));
+      say2(got === want && !p.thrown.length, name, `${got} ${p.thrown.join(' ')}`);
+    } catch (e) { say2(false, name, String(e.message).slice(0, 200)); }
+  };
+  await side('a sidebar row moved down', async () => { await hit('#ib tr[data-kind] td .ce', 0); await named('Field'); await here('Move Down'); }, 'B=2 A=1');
+  await side('a sidebar row never above the heading', async () => { await hit('#ib tr[data-kind] td .ce', 0); await p.key('ArrowUp', { alt: true }); }, 'A=1 B=2');
+  await side('a sidebar field added from the menu, and named', async () => { await hit('#ib tr[data-kind] td .ce', 0); await here('Add Field'); await p.type('N'); }, 'A=1 N= B=2');
+  await side('a sidebar field added with the keys', async () => { await hit('#ib tr[data-kind] td .ce', 1); await p.key('Enter', { meta: true }); await p.type('N'); }, 'A=1 B=2 N=');
+  await side('a sidebar heading from Insert', async () => { await hit('#ib tr[data-kind] td .ce', 0); await hit('#ins'); await hit('#ins-rows button', 'Heading'); await p.type('H'); }, 'A=1 H B=2');
+  await side('a sub-field', async () => { await hit('#ib tr[data-kind] td .ce', 1); await here('Sub-field'); }, 'A=1 B=2*');
+  await side('a sidebar row removed', async () => { await hit('#ib tr[data-kind] td .ce', 0); await here('Remove'); }, 'B=2');
+  await side('a sidebar row removed by right-click', async () => { await p.click(...await at('#ib tr[data-kind] td .ce', 1), { button: 'right' }); await hit('.point-menu button', 'Remove'); }, 'A=1');
+  await openText(PAGE);
 
   const B = '**bold *both* bold** and *it **both** it* and ***all***\n\n***a** b* and ***a* b**, 2 * 3 * 4';
   await steps('bold inside italics and italics inside bold', B, async () => {}, B);

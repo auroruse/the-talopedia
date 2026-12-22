@@ -46,79 +46,69 @@ const ADMIN = REPO.split('/')[0];
 ---
 <Base title="Editor" chrome={false} wide>
   <div class="ed">
-    <div class="ed-tools">
-      <button id="back" type="button" title="Back" disabled>
-        <svg viewBox="0 0 16 16"><path d="M13.2 8H3.4M7.6 3.8 3.2 8l4.4 4.2"/></svg>
+    <div class="ed-main">
+    <aside class="ed-rail">
+      <div class="toc-head"><b>Contents</b><button id="ed-toc-toggle" type="button">Hide</button></div>
+      <ul class="toc-list" id="ed-toc"></ul>
+    </aside>
+    <div class="ed-canvas">
+      <p class="notice" id="ooc-note" hidden>
+        This article contains out-of-character (OOC) information. Some details presented here are
+        not publicly available in-character (IC).
+      </p>
+      <div class="title-row">
+        <h1 id="canvas-title" contenteditable="true" spellcheck="false" data-ph="Article Title"></h1>
+      </div>
+      {/* The page's own tabs, so editing reads as another view of the page. */}
+      <nav class="tabs ed-tabs" aria-label="Views">
+        <span class="tabs-l"><a class="tab" id="tab-page">Article</a><a class="tab" id="tab-source">Source</a></span>
+        <span class="tabs-r"><span class="tab on">Edit</span><a class="tab" id="tab-history">History</a><a class="tab" id="tab-connections">Connections</a></span>
+      </nav>
+      <div class="ed-tools" role="toolbar" aria-label="Editing">
+      <button id="undo" type="button" title="Undo (⌘Z)" aria-label="Undo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h7a3.5 3.5 0 0 1 0 7H7M5.5 4.5 3 7l2.5 2.5"/></svg></button>
+      <button id="redo" type="button" title="Redo (⇧⌘Z)" aria-label="Redo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7H6a3.5 3.5 0 0 0 0 7h3M10.5 4.5 13 7l-2.5 2.5"/></svg></button>
+      <button id="find-btn" type="button" title="Find and Replace (⌘F)" aria-label="Find and Replace">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.4"/><path d="m10.1 10.1 3.9 3.9"/></svg>
       </button>
-      <span class="div"></span>
-      <div class="drop">
-        <button id="file" type="button">File <span class="caret">▾</span></button>
-        <div class="drop-menu list" id="file-menu" hidden>
-          <button id="new" type="button">New Article</button>
-          <button id="new-portal" type="button">New Portal</button>
-          <button id="new-navbox" type="button">New Navbox</button>
-          <div class="menu-sep"></div>
-          <button id="open-file" type="button">Open File…</button>
-          <button id="duplicate" type="button">Duplicate…</button>
-          <input id="open-file-input" type="file" accept=".md,.markdown,.yaml,.yml" hidden />
-          <div class="menu-sep"></div>
-          <input id="file-q" type="search" placeholder="Search Articles" autocomplete="off" />
-          <div class="menu-list" id="file-list"></div>
+      {/* Names what the caret is in, or the picture that is picked, and holds what can be done to it. */}
+      <div class="drop ctx">
+        <button id="style" type="button" aria-haspopup="true"><span id="style-name">Paragraph</span><svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
+        <div class="drop-menu list" id="style-menu" hidden></div>
+      </div>
+      <div class="drop txt">
+        <button id="marks" type="button" title="Text Style" aria-label="Text Style"><b class="big-a">A</b><svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
+        <div class="drop-menu list" id="marks-menu" hidden>
+          <button type="button" data-cmd="bold"><b>Bold</b><kbd>⌘B</kbd></button>
+          <button type="button" data-cmd="italic"><i>Italic</i><kbd>⌘I</kbd></button>
+          <button type="button" data-cmd="superscript">Superscript</button>
+          <button type="button" data-cmd="subscript">Subscript</button>
         </div>
       </div>
-
-      <span class="div"></span>
-      <button id="undo" type="button" title="Undo (⌘Z)" disabled>
-        <svg viewBox="0 0 16 16"><path d="M3 7h7a3.5 3.5 0 0 1 0 7H7"/><path d="M5.5 4.5 3 7l2.5 2.5"/></svg>
-      </button>
-      <button id="redo" type="button" title="Redo (⇧⌘Z)" disabled>
-        <svg viewBox="0 0 16 16"><path d="M13 7H6a3.5 3.5 0 0 0 0 7h3"/><path d="M10.5 4.5 13 7l-2.5 2.5"/></svg>
-      </button>
-
-      <span class="div"></span>
-      <button data-cmd="bold" title="Bold (⌘B)"><b>B</b></button>
-      <button data-cmd="italic" title="Italic (⌘I)"><i>I</i></button>
-      <button data-cmd="superscript" title="Superscript"><span class="xs">x<sup>2</sup></span></button>
-      <button data-cmd="subscript" title="Subscript"><span class="xs">x<sub>2</sub></span></button>
-      <button data-cmd="link" title="Link (⌘K)">
-        <svg viewBox="0 0 16 16"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 1 0-4.24-4.25l-1 1M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 1 0 4.24 4.25l1-1"/></svg>
-      </button>
-
-      <span class="div"></span>
-      <div class="drop">
-        <button id="style" type="button" title="Text">
-          <svg viewBox="0 0 16 16"><path d="M3 4V2.6h10V4M8 2.8v10.4M6 13.4h4"/></svg>
-          Text <span class="caret">▾</span>
-        </button>
-        <div class="drop-menu list" id="style-menu" hidden>
-          <button data-add="para"><span class="sty sty-para">Paragraph</span></button>
-          <button data-add="section"><span class="sty sty-section">Heading</span></button>
-          <button data-add="subsection"><span class="sty sty-subsection">Sub-heading</span></button>
-          <button data-add="subsubsection"><span class="sty sty-subsubsection">Sub-sub-heading</span></button>
-        </div>
-      </div>
-      <div class="drop">
-        <button id="ins" type="button" title="Insert">
-          <svg viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
-          Insert <span class="caret">▾</span>
-        </button>
+      <button data-cmd="link" class="txt" title="Link (⌘K)" aria-label="Link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 1 0-4.24-4.25l-1 1M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 1 0 4.24 4.25l1-1"/></svg></button>
+      <div class="drop txt">
+        <button id="ins" type="button" title="Insert"><span>Insert</span><svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
         <div class="drop-menu list ins-menu" id="ins-menu" hidden>
+          <div class="ins-rows" id="ins-rows"></div>
           <div class="ins-item" data-ins="table">
-            <button type="button">Table<span class="ins-arrow">›</span></button>
+            <button type="button" aria-expanded="false">Table<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
             <div class="ins-sub">
               <div class="tbl-pick" id="tbl-pick"></div>
               <p class="tbl-size"><span id="tbl-label">0 × 0</span></p>
             </div>
           </div>
           <div class="ins-item" data-ins="data-table">
-            <button type="button">Data Table<span class="ins-arrow">›</span></button>
+            <button type="button" aria-expanded="false">Data Table<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
             <div class="ins-sub">
               <div class="tbl-pick" id="dtbl-pick"></div>
               <p class="tbl-size"><span id="dtbl-label">0 × 0</span></p>
             </div>
           </div>
+          <button type="button" class="in-article" data-list="bullet">Bulleted List<kbd>⌘⇧8</kbd></button>
+          <button type="button" class="in-article" data-num="alpha">Numbered List<kbd>⌘⇧7</kbd></button>
+          <button type="button" class="in-article" data-num="outline">Outline List</button>
+          <button id="ins-nested" type="button">Nested Line</button>
           <div class="ins-item" data-ins="date">
-            <button type="button">Date<span class="ins-arrow">›</span></button>
+            <button type="button" aria-expanded="false">Date<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
             <div class="ins-sub ins-sub-date">
               <label class="ins-f"><span id="dt-date-label">Date</span><input id="dt-date" type="date" /></label>
               <label class="ins-f">Show
@@ -133,29 +123,12 @@ const ADMIN = REPO.split('/')[0];
               <button id="dt-go" type="button" class="primary">Insert</button>
             </div>
           </div>
-          <div class="ins-item num-item">
-            <button type="button" data-list="bullet" title="Bulleted List (⌘⇧8)">List<span class="ins-arrow">›</span></button>
-            <div class="ins-sub num-sub">
-              <button type="button" class="num-tile" data-list="bullet" title="Bulleted List (⌘⇧8)">
-                <span class="nt">•</span><span class="nt l1">◦</span><span class="nt l1">◦</span><span class="nt l2">▪</span><span class="nt">•</span>
-              </button>
-              <button type="button" class="num-tile" data-num="alpha" title="Numbered List (⌘⇧7)">
-                <span class="nt">1.</span><span class="nt l1">a.</span><span class="nt l1">b.</span><span class="nt l2">i.</span><span class="nt">2.</span>
-              </button>
-              <button type="button" class="num-tile" data-num="outline" title="Outline List">
-                <span class="nt">1.</span><span class="nt l1">1.1.</span><span class="nt l1">1.2.</span><span class="nt l2">1.2.1.</span><span class="nt">2.</span>
-              </button>
-            </div>
-          </div>
-          <div class="ins-item" data-ins="nested">
-            <button id="ins-nested" type="button">Nested List</button>
-          </div>
         </div>
       </div>
-      <div class="drop">
+      <div class="drop med">
         <button id="insert" type="button" title="Media">
           <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="5.6" cy="6.4" r="1.1"/><path d="m2.6 11.4 3.2-3 2.4 2.2 2.6-2.5 3.2 3"/></svg>
-          Media <span class="caret">▾</span>
+          <span class="t">Media</span><svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>
         </button>
         <div class="drop-menu wide" id="insert-menu" hidden>
           <div class="mp-tabs">
@@ -222,26 +195,31 @@ const ADMIN = REPO.split('/')[0];
 
         </div>
       </div>
-
-
-      <button id="find-btn" type="button" title="Find and Replace (⌘F)">
-        <svg viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.4"/><path d="m10.1 10.1 3.9 3.9"/></svg>
-      </button>
-
       <span class="spacer"></span>
       <span class="draft-state" id="draft-state" hidden>Draft Saved</span>
-      <button id="publish" type="button" class="commit" title="Publish">Publish<span class="cart-n" id="pub-n" hidden></span></button>
-      <div class="drop">
-        <button id="more" type="button" title="More">⋯</button>
+      <div class="drop page">
+        <button id="more" type="button" title="Page Menu" aria-label="Page Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
         <div class="drop-menu right list" id="more-menu" hidden>
-          {DEV && <button id="save" type="button" title="⌘S">Save to Disk</button>}
+          <button id="pp-toggle" type="button" aria-expanded="false" aria-controls="settings">Page Details</button>
+          <div class="menu-sep"></div>
+          <button id="new" type="button">New Article</button>
+          <button id="new-portal" type="button">New Portal</button>
+          <button id="new-navbox" type="button">New Navbox</button>
+          <button id="duplicate" type="button">Duplicate…</button>
+          <button id="open-file" type="button">Open File…</button>
+          <input id="open-file-input" type="file" accept=".md,.markdown,.yaml,.yml" hidden />
+          <div class="menu-sep"></div>
+          {DEV && <button id="save" type="button">Save to Disk<kbd>⌘S</kbd></button>}
+          <button id="source" type="button">View Markdown</button>
+          <button id="copy" type="button">Copy Markdown</button>
+          <button id="download" type="button">Download .md</button>
           <button id="reset-page" type="button">Reset Page</button>
           <div class="menu-sep"></div>
-          <button id="download" type="button">Download .md</button>
-          <button id="copy" type="button">Copy Markdown</button>
-          <button id="source" type="button">View Markdown</button>
+          <input id="file-q" type="search" placeholder="Open Article" autocomplete="off" />
+          <div class="menu-list" id="file-list"></div>
         </div>
       </div>
+      <button id="publish" type="button" class="commit" title="Publish">Publish<span class="cart-n" id="pub-n" hidden></span></button>
       <div class="findbar" id="findbar" hidden>
         <div class="fb-row">
           <button id="fb-expand" class="fb-ico" type="button" title="Replace (⌘⇧H)" aria-label="Replace">
@@ -287,23 +265,6 @@ const ADMIN = REPO.split('/')[0];
         </div>
       </div>
     </div>
-
-    <div class="ed-main">
-    <aside class="ed-rail">
-      <div class="toc-head"><b>Contents</b><button id="ed-toc-toggle" type="button">Hide</button></div>
-      <ul class="toc-list" id="ed-toc"></ul>
-    </aside>
-    <div class="ed-canvas">
-      <p class="notice" id="ooc-note" hidden>
-        This article contains out-of-character (OOC) information. Some details presented here are
-        not publicly available in-character (IC).
-      </p>
-      <div class="title-row">
-        <h1 id="canvas-title" contenteditable="true" spellcheck="false" data-ph="Article Title"></h1>
-        <button class="pp-toggle" id="pp-toggle" type="button" aria-expanded="false" aria-controls="settings">
-          Details<svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
-        </button>
-      </div>
       <div class="canvas-sub" hidden><span id="canvas-by"></span></div>
       <div class="page-props closed" id="settings">
         <input id="f-title" type="hidden" />
@@ -951,105 +912,6 @@ const ADMIN = REPO.split('/')[0];
       return focused?.isConnected ? focused : null;
     };
 
-    /* ---------- controls ---------- */
-    function controls(node, extra = [], { drag = false } = {}) {
-      const c = el('div', 'ctl');
-      const add = (label, title, fn) => {
-        const b = el('button', null, label); b.type = 'button'; b.title = title;
-        b.onmousedown = (e) => e.preventDefault();
-        b.onclick = () => { fn(); sync(); };
-        c.append(b);
-        return b;
-      };
-      for (const [label, title, fn] of extra) add(label, title, fn);
-      if (drag) c.append(grip(node));
-      else {
-        add('↑', 'Move up', () => node.previousElementSibling?.before(node));
-        add('↓', 'Move down', () => node.nextElementSibling?.after(node));
-      }
-      add('✕', 'Remove', () => node.remove());
-      return c;
-    }
-
-    /* A block is moved by its handle: dragged to the gap it should sit in, a line
-       showing where it will land, or nudged a place with the arrow keys while the
-       handle has focus. Escape puts a drag back where it started. */
-    function grip(node) {
-      const g = el('button', 'grip');
-      g.type = 'button';
-      g.title = 'Move';
-      g.setAttribute('aria-label', 'Move block (arrow keys)');
-      g.innerHTML = '<svg viewBox="0 0 10 16" aria-hidden="true">'
-        + [3, 8, 13].map((y) => `<circle cx="2.5" cy="${y}" r="1.4"/><circle cx="7.5" cy="${y}" r="1.4"/>`).join('')
-        + '</svg>';
-      g.onmousedown = (e) => e.preventDefault();
-      g.onkeydown = (e) => {
-        const sib = e.key === 'ArrowUp' ? node.previousElementSibling : e.key === 'ArrowDown' ? node.nextElementSibling : null;
-        if (!sib?.classList.contains('blk')) return;
-        e.preventDefault();
-        if (e.key === 'ArrowUp') sib.before(node); else sib.after(node);
-        sync();
-        g.focus();
-      };
-      g.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        g.setPointerCapture(e.pointerId);
-        const host = node.parentElement;
-        const line = el('div', 'drop-line');
-        document.body.append(line);
-        node.classList.add('dragging');
-        document.documentElement.classList.add('dragging-blk');
-        let y = e.clientY, before, live = true;
-        const others = () => [...host.children].filter((b) => b.classList.contains('blk') && b !== node);
-        const place = () => {
-          const list = others();
-          before = list.find((b) => { const r = b.getBoundingClientRect(); return y < r.top + r.height / 2; }) ?? null;
-          const ref = before ?? list[list.length - 1];
-          if (!ref) { line.hidden = true; return; }
-          const r = ref.getBoundingClientRect(), box = host.getBoundingClientRect();
-          const pad = parseFloat(getComputedStyle(host).paddingLeft) || 0;
-          line.hidden = false;
-          line.style.top = `${(before ? r.top - 6 : r.bottom + 6) - 1}px`;
-          line.style.left = `${box.left + pad}px`;
-          line.style.width = `${box.width - pad}px`;
-        };
-        // Held near the top or bottom of the window, the page scrolls to reach further.
-        const scroll = () => {
-          if (!live) return;
-          const edge = 70, v = y < edge ? -(edge - y) / 4 : y > innerHeight - edge ? (y - innerHeight + edge) / 4 : 0;
-          if (v) { scrollBy(0, v); place(); }
-          requestAnimationFrame(scroll);
-        };
-        const end = (commit) => {
-          live = false;
-          line.remove();
-          node.classList.remove('dragging');
-          document.documentElement.classList.remove('dragging-blk');
-          g.removeEventListener('pointermove', move);
-          g.removeEventListener('pointerup', up);
-          g.removeEventListener('pointercancel', cancel);
-          removeEventListener('keydown', esc, true);
-          if (!commit) return;
-          const was = node.nextElementSibling;
-          if (before === was || (!before && node === others().at(-1)?.nextElementSibling)) return;
-          if (before) before.before(node); else others().at(-1)?.after(node);
-          sync();
-        };
-        const move = (ev) => { y = ev.clientY; place(); };
-        const up = () => end(true);
-        const cancel = () => end(false);
-        const esc = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); end(false); } };
-        g.addEventListener('pointermove', move);
-        g.addEventListener('pointerup', up);
-        g.addEventListener('pointercancel', cancel);
-        addEventListener('keydown', esc, true);
-        place();
-        requestAnimationFrame(scroll);
-      });
-      return g;
-    }
-
     /* ---------- a nested list, in the sidebar ----------
        As a battle under its campaign under its war. Each line is a <div> of its own that
        carries its level, so the box shows the nesting the page will draw. Tab takes a
@@ -1087,7 +949,7 @@ const ADMIN = REPO.split('/')[0];
       }
       if (!box.children.length) box.append(nlLine(0, ''));
       nlDraw(box);
-      nestPaint(box.closest('tr'));
+      guides(box.closest('tr'));
     }
     /**
      * The lines between levels, as the page draws them. A line with more at its level
@@ -1156,13 +1018,6 @@ const ADMIN = REPO.split('/')[0];
       const live = sel.rangeCount ? sel.getRangeAt(0) : null;
       return nestedBoxOf(live) ? live : nestedBoxOf(caret) ? caret : null;
     };
-    // Only the sidebar has nested lists, so anywhere else the item is locked, and
-    // says why, rather than refusing after it is clicked.
-    $('#ins').addEventListener('click', () => {
-      const off = !nestedAt();
-      $('#ins-nested').disabled = off;
-      $('#ins-nested').title = off ? 'Sidebar Only' : '';
-    });
     $('#ins-nested').onmousedown = (e) => e.preventDefault();
     $('#ins-nested').onclick = () => {
       const boxOf = nestedBoxOf;
@@ -1235,9 +1090,7 @@ const ADMIN = REPO.split('/')[0];
 
       if (kind === 'section') {
         const td = el('td'); td.colSpan = 2;
-        const c = controls(tr);
-        c.prepend(ibAddMenu(tr));
-        td.append(editable(esc(r.section || ''), 'Heading', lineBreak), c);
+        td.append(editable(esc(r.section || ''), 'Heading', lineBreak));
         tr.append(td);
       } else if (kind === 'image') {
         const td = el('td', 'ib-media'); td.colSpan = 2;
@@ -1265,14 +1118,9 @@ const ADMIN = REPO.split('/')[0];
           img.draggable = true;
           img.addEventListener('dragstart', (e) => pictureDrag(e, box));
           img.addEventListener('dragend', pictureDone);
-          const tools = el('div', 'fig-tools');
-          const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change Image';
-          swap.onmousedown = (e) => e.preventDefault();
-          swap.onclick = choose;
-          tools.append(swap);
           // mdToHtml, not esc: a caption is read back with htmlToMd like every other
           // box here, so writing it as plain text turned an arrow into the words ":up".
-          box.append(img, empty, src, editable(mdToHtml(d.caption || ''), 'Caption', lineBreak), tools);
+          box.append(img, empty, src, editable(mdToHtml(d.caption || ''), 'Caption', lineBreak));
           return box;
         };
 
@@ -1287,97 +1135,52 @@ const ADMIN = REPO.split('/')[0];
         // Joined, a picture row sits flush under the row above with no divider between,
         // so rows of one or two pictures run on as one gallery, as many as are wanted.
         if (r.join) tr.classList.add('ib-join');
-        const c = controls(tr, [['\u2912', '', () => { tr.classList.toggle('ib-join'); paintJoin(); }]]);
-        const joinButton = c.querySelector('button');
-        const paintJoin = () => {
-          const on = tr.classList.contains('ib-join');
-          joinButton.classList.toggle('on', on);
-          joinButton.title = on ? 'Joined to the row above as one gallery; click to set it apart'
-            : 'Join the row above as one gallery, with no divider between';
-        };
-        paintJoin();
-        c.prepend(ibAddMenu(tr));
-        td.append(c);
         tr.append(td);
       } else if (kind === 'pair') {
         // Two lists side by side, as the belligerents of a war. One item per line, and a
         // side that is named is named in bold on its first line. A heading written before
         // the sides lost their own box comes in as that line.
-        const c = nestControls(tr);
-        c.prepend(ibAddMenu(tr));
         (r.pair.length ? r.pair : [{}, {}]).slice(0, 2).forEach((col, i) => {
           const td = el('td');
           const items = col.items || [];
           td.append(nlBox(col.heading ? [`**${col.heading}**`, ...items] : items, () => +tr.dataset.depth, 'One per line'));
-          if (i === 1) td.append(c);
           tr.append(td);
         });
-        nestPaint(tr);
+        guides(tr);
       } else if (kind === 'office') {
         // An office and the term served in it. Two rows read as two separate things,
         // so this is one row holding both, the way the old documents had it.
         const td = el('td'); td.colSpan = 2;
-        const c = controls(tr);
-        c.prepend(ibAddMenu(tr));
         const post = editable(mdToHtml(r.office || ''), 'Office', lineBreak);
         const term = editable(mdToHtml(r.term || ''), 'Term', lineBreak);
         // Named so the band is set the same here as on the page: the editor shows
         // the row, not a pair of boxes standing in for it.
         post.classList.add('off-post');
         term.classList.add('off-term');
-        td.append(post, term, c);
+        td.append(post, term);
         tr.append(td);
       } else if (kind === 'full') {
         // A value with no field name, spanning both columns, as a casualty total.
         const td = el('td', 'ib-full'); td.colSpan = 2;
-        const c = nestControls(tr);
-        c.prepend(ibAddMenu(tr));
         const lines = Array.isArray(r.value) ? r.value : (r.value ? [r.value] : []);
-        td.append(nlBox(lines, () => +tr.dataset.depth, 'Full-width value'), c);
+        td.append(nlBox(lines, () => +tr.dataset.depth, 'Full-width value'));
         tr.append(td);
-        nestPaint(tr);
+        guides(tr);
       } else {
         const th = el('th'); if (r.sub) th.className = 'sub';
         th.append(editable(mdToHtml(r.label || ''), 'Field', lineBreak));
         const td = el('td');
         const lines = Array.isArray(r.value) ? r.value : (r.value ? [r.value] : []);
-        const c = nestControls(tr, [['⇥', 'Indent as a sub-field', () => th.classList.toggle('sub')]]);
-        c.prepend(ibAddMenu(tr));
-        td.append(nlBox(lines, () => +tr.dataset.depth, 'Value'), c);
+        td.append(nlBox(lines, () => +tr.dataset.depth, 'Value'));
         tr.append(th, td);
-        nestPaint(tr);
+        guides(tr);
       }
       return tr;
     }
 
-    /**
-     * A row's controls, with the two switches for a cell of it that nests: how deep it
-     * may go, and whether the page draws the lines. They show once a line in the row is
-     * nested and stay out of the way until then.
-     */
-    function nestControls(tr, extras = []) {
-      const depth = () => +tr.dataset.depth;
-      const c = controls(tr, [...extras,
-        ['', '', () => { tr.dataset.depth = depth() % 4 + 1; tr.querySelectorAll('.ce.outline').forEach((b) => nlSettle(b, depth())); }],
-        ['│', '', () => { tr.dataset.guides = tr.dataset.guides === 'false' ? 'true' : 'false'; nestPaint(tr); }],
-      ]);
-      const own = [...c.querySelectorAll(':scope > button')];
-      own[extras.length].dataset.nest = 'depth';
-      own[extras.length + 1].dataset.nest = 'guides';
-      return c;
-    }
-    function nestPaint(tr) {
-      const depthButton = tr?.querySelector('button[data-nest="depth"]');
-      const guidesButton = tr?.querySelector('button[data-nest="guides"]');
-      if (!depthButton || !guidesButton) return;
-      const depth = +tr.dataset.depth, on = tr.dataset.guides !== 'false';
-      const nested = [...tr.querySelectorAll('.ce.outline > div')].some((d) => nlLevel(d) > 0);
-      depthButton.hidden = guidesButton.hidden = !nested;
-      depthButton.textContent = depth;
-      depthButton.title = `Depth ${depth}`;
-      guidesButton.classList.toggle('off', !on);
-      guidesButton.title = on ? 'Guide Lines On' : 'Guide Lines Off';
-      tr.querySelectorAll('.ce.outline').forEach((b) => b.classList.toggle('bare', !on));
+    /** A nested cell drawn with its guide lines or without them. */
+    function guides(tr) {
+      tr?.querySelectorAll('.ce.outline').forEach((b) => b.classList.toggle('bare', tr.dataset.guides === 'false'));
     }
 
     const setInfobox = (rows) => {
@@ -1448,54 +1251,21 @@ const ADMIN = REPO.split('/')[0];
       ['Occupation', () => ({ office: '', term: '' })],
     ];
 
-    /** The + on a row's controls, which adds the next row right below it. */
-    function ibAddMenu(tr) {
-      const wrap = el('div', 'ctl-add');
-      const b = el('button', null, '+');
-      b.type = 'button';
-      b.title = 'Add Row';
-      const menu = el('div', 'drop-menu ctl-menu');
-      menu.hidden = true;
-      for (const entry of SEEDS) {
-        if (!entry) { menu.append(el('div', 'menu-sep')); continue; }
-        const [label, seed] = entry;
-        const item = el('button', null, label);
-        item.type = 'button';
-        item.onmousedown = (e) => e.preventDefault();
-        item.onclick = () => {
-          menu.hidden = true;
-          const row = ibRow(seed());
-          tr.after(row);
-          (row.querySelector('.ce') || row.querySelector('input'))?.focus();
-          sync();
-        };
-        menu.append(item);
-      }
-      b.onmousedown = (e) => e.preventDefault();
-      b.onclick = (e) => {
-        e.stopPropagation();
-        document.querySelectorAll('.drop-menu').forEach((m) => { if (m !== menu) m.hidden = true; });
-        menu.hidden = !menu.hidden;
-      };
-      wrap.append(b, menu);
-      return wrap;
+    /** A new sidebar row under this one, with the caret in it. */
+    function addRow(tr, seed) {
+      const row = ibRow(seed());
+      if (tr) tr.after(row); else ib.append(row);
+      const box = row.querySelector('.ce');
+      if (row.dataset.kind === 'image') pickFigure(row.querySelector('.ib-slot')); else if (box) landIn(box, false);
+      sync();
+      return row;
     }
 
-    $('#ib-first').onclick = () => {
-      const row = ibRow({});
-      ib.append(row);
-      row.querySelector('.ce')?.focus();
-      sync();
-    };
+    $('#ib-first').onclick = () => addRow(null, () => ({ label: '', value: '' }));
 
     /* ---------- body blocks ---------- */
     const body = $('#body');
     const TEXT = { section: 'h2', subsection: 'h3', subsubsection: 'h4', para: 'p', list: 'ul' };
-    const LABEL = {
-      section: 'Section', subsection: 'Subsection', subsubsection: 'Sub-subsection', para: 'Paragraph',
-      list: 'List', image: 'Image', float: 'Floating image', grid: 'Image grid', table: 'Table',
-    };
-
     /* ---------- between blocks ----------
        Each paragraph and heading is a box of its own, so the writer cannot make a
        format the page does not have. What crosses from one box to the next is done
@@ -1933,7 +1703,6 @@ const ADMIN = REPO.split('/')[0];
       const b = el('div', `blk blk-${kind}`);
       b.dataset.kind = kind;
       if (data.stub) b.dataset.stub = 'true';
-      b.append(el('span', 'blk-tag', LABEL[kind] || kind));
 
       if (kind in TEXT) {
         if (kind === 'list') {
@@ -2234,59 +2003,39 @@ const ADMIN = REPO.split('/')[0];
       } else if (kind === 'grid') {
         const wrap = el('div', 'imgrid');
         const addOne = (d = {}) => {
-          const f = figure(d, true);
+          const f = figure(d);
           wrap.append(f);
           return f;
         };
         (data.items?.length ? data.items : [{}, {}]).forEach(addOne);
-        const add = el('button', 'sub-add', '+ Image');
-        add.type = 'button';
-        add.onclick = (e) => {
-          e.stopPropagation();          // or the document handler shuts the menu again
-          const fresh = addOne();
-          sync();
-          openFor(fresh.querySelector('input.path'));
-        };
-        b.append(wrap, add);
+        b.append(wrap);
       } else if (kind === 'float') {
-        const f = figure(data, false);
+        const f = figure(data);
         f.classList.add('float-edit', data.align === 'left' ? 'float-left' : 'float-right');
         f.style.width = `${data.width || 300}px`;
-        const bar = el('div', 'float-bar');
-        const side = el('button', null, data.align === 'left' ? '\u25e7 Left' : 'Right \u25e8');
-        side.type = 'button';
-        side.onclick = () => {
-          const left = f.classList.toggle('float-left');
-          f.classList.toggle('float-right', !left);
-          side.textContent = left ? '\u25e7 Left' : 'Right \u25e8';
-          sync();
-        };
-        const size = el('span', 'float-size');
-        const showSize = () => { size.textContent = `${Math.round(parseFloat(f.style.width))}px`; };
-        showSize();
-        bar.append(side, size);
-        bar.onmousedown = (e) => e.preventDefault();   // flipping the side keeps the caret
         // Drag the edge to size it, the way a word processor does.
         const grip = el('div', 'float-grip');
         grip.title = 'Resize';
-        grip.onmousedown = (e) => {
+        grip.onpointerdown = (e) => {
           e.preventDefault();
+          grip.setPointerCapture(e.pointerId);
           const x0 = e.clientX, w0 = parseFloat(f.style.width);
           const dir = f.classList.contains('float-left') ? 1 : -1;
           const move = (ev) => {
             const w = Math.max(120, Math.min(720, w0 + dir * (ev.clientX - x0)));
             f.style.width = `${Math.round(w)}px`;
-            showSize();
           };
           const up = () => {
-            removeEventListener('mousemove', move);
-            removeEventListener('mouseup', up);
+            grip.removeEventListener('pointermove', move);
+            grip.removeEventListener('pointerup', up);
+            grip.removeEventListener('pointercancel', up);
             sync();
           };
-          addEventListener('mousemove', move);
-          addEventListener('mouseup', up);
+          grip.addEventListener('pointermove', move);
+          grip.addEventListener('pointerup', up);
+          grip.addEventListener('pointercancel', up);
         };
-        f.append(grip, bar);
+        f.append(grip);
         b.append(f);
       } else if (kind === 'table') {
         // The picker gives a size; a loaded article gives the cells themselves.
@@ -2295,28 +2044,20 @@ const ADMIN = REPO.split('/')[0];
               (_, r) => Array.from({ length: data.cols }, () => r === 0 ? 'Column' : ''))
           : null;
         b.append(tableEditor(seed));
-        if (data.sortable) {
-          b.dataset.sortable = '';
-          b.querySelector('.blk-tag').textContent = 'Data Table';
-        }
+        if (data.sortable) b.dataset.sortable = '';
       }
 
-      const ctl = controls(b, [], { drag: true });
-      if (kind === 'float') b.querySelector('figure').append(ctl);
-      else b.append(ctl);
       return b;
     }
 
-    // The three shapes a picture can take, in the order the button walks them.
+    // The three shapes a picture can take.
     const LAYOUTS = ['image', 'float', 'grid'];
-    const LAYOUT_GLYPH = { image: '\u25AD', float: '\u25E7', grid: '\u25A6' };
     const LAYOUT_NAME = { image: 'Static', float: 'Floating', grid: 'Grid' };
 
-    /** Rebuild this picture's block as the next shape, keeping what it holds. */
-    function cycleLayout(fig) {
+    /** Rebuild this picture's block as another shape, keeping what it holds. */
+    function setLayout(fig, to) {
       const blk = fig.closest('.blk');
-      if (!blk || !LAYOUTS.includes(blk.dataset.kind)) return;
-      const to = LAYOUTS[(LAYOUTS.indexOf(blk.dataset.kind) + 1) % LAYOUTS.length];
+      if (!blk || !LAYOUTS.includes(blk.dataset.kind) || blk.dataset.kind === to) return;
       const held = [...blk.querySelectorAll('figure')].map((x) => ({
         src: x.querySelector('input.path')?.value.trim() || '',
         caption: htmlToMd(x.querySelector('.cap')).trim(),
@@ -2328,17 +2069,12 @@ const ADMIN = REPO.split('/')[0];
         ? [block('grid', { items: held })]
         : held.map((h) => block(to, to === 'float' ? { ...h, align: 'right', width: 320 } : h));
       blk.replaceWith(...made);
-      const tools = made[0]?.querySelector('.fig-tools');
-      if (tools) {
-        tools.classList.add('stay');
-        addEventListener('mousemove', () => tools.classList.remove('stay'), { once: true });
-      }
-      made[0]?.querySelector('.cap')?.focus();
+      pickFigure(made[0]?.querySelector('figure'));
       sync();
       flash(`${LAYOUT_NAME[to]}${made.length > 1 ? `, ${made.length} Blocks` : ''}`);
     }
 
-    function figure(d = {}, removable = false) {
+    function figure(d = {}) {
       const f = el('figure');
       if (d.ratio) f.classList.add(`r-${d.ratio}`);
       if (d.flex) f.style.flex = d.flex;
@@ -2368,34 +2104,8 @@ const ADMIN = REPO.split('/')[0];
       paint();
       const cap = editable(mdToHtml(d.caption || ''), 'Caption', lineBreak);
       cap.classList.add('cap');
-      // Change and remove sit together in the corner, out of the picture's way.
-      const tools = el('div', 'fig-tools');
-      // Leftmost: what shape the picture takes. Painted once it is in the document,
-      // since a figure does not know which kind of block it belongs to until then.
-      const lay = el('button', 'fig-layout', '');
-      lay.type = 'button';
-      lay.onmousedown = (e) => e.preventDefault();
-      lay.onclick = (e) => { e.stopPropagation(); cycleLayout(f); };
-      // A timer, not an animation frame: a frame never comes while the tab is in the
-      // background, and a picture added there would keep a blank, hidden button forever.
-      setTimeout(() => {
-        const kind = f.closest('.blk')?.dataset.kind;
-        if (!LAYOUTS.includes(kind)) { lay.hidden = true; return; }
-        const next = LAYOUTS[(LAYOUTS.indexOf(kind) + 1) % LAYOUTS.length];
-        lay.textContent = LAYOUT_GLYPH[kind];
-        lay.title = `Layout: ${LAYOUT_NAME[kind]}. Click for ${LAYOUT_NAME[next]}.`;
-      });
-      const swap = el('button', null, '⇄'); swap.type = 'button'; swap.title = 'Change Image';
-      swap.onmousedown = (e) => e.preventDefault();
-      swap.onclick = choose;
-      tools.append(lay, swap);
-      if (removable) {
-        const x = el('button', null, '✕'); x.type = 'button'; x.title = 'Remove Image';
-        x.onmousedown = (e) => e.preventDefault();
-        x.onclick = () => { f.remove(); sync(); };
-        tools.append(x);
-      }
-      f.append(img, empty, src, cap, tools);
+      img.draggable = false;               // the block is what moves, by its own drag
+      f.append(img, empty, src, cap);
       return f;
     }
 
@@ -2760,7 +2470,7 @@ const ADMIN = REPO.split('/')[0];
         const here = activeText()?.closest?.('.blk');
         if (here?.parentElement === body && here !== b) { e.preventDefault(); choose(here, b); return; }
       }
-      dragFrom = e.button === 0 && inBody && !e.target.closest('.ctl, button, input, .float-grip, .float-bar') ? b : null;
+      dragFrom = e.button === 0 && inBody && !e.target.closest('button, input, .float-grip, figure img') ? b : null;
       // Begun outside any text (between blocks, or in the gutter), no text drag starts,
       // so even a drag that stays in one block takes it whole.
       fromOutside = !e.target.closest?.('[contenteditable="true"]');
@@ -3040,10 +2750,8 @@ const ADMIN = REPO.split('/')[0];
         }
       };
 
-      table.addEventListener('contextmenu', (e) => {
-        const td = cellOf(e.target);
-        if (!td) return;
-        e.preventDefault();
+      /** What can be done to a cell, or to the cells selected with it. */
+      const menuFor = (td) => {
         if (!picked().includes(td)) drop();
         const cells = span ? picked() : [td];
         const sp = spots();
@@ -3054,7 +2762,16 @@ const ADMIN = REPO.split('/')[0];
         const nr = box.r2 - box.r1 + 1, nc = box.c2 - box.c1 + 1;
         const head = cells.every((c) => c.tagName === 'TH');
         const act = (fn) => () => { drop(); fn(); sync(); };
-        pointMenu([
+        // A finger cannot drag across cells, so one cell also merges with the next.
+        const sp1 = spots(), g1 = grid();
+        const next = (r, c) => {
+          const to = g1[r]?.[c];
+          if (!to || cells.length > 1) return null;
+          const into = rect(td, to, sp1);
+          return into;
+        };
+        const right = next(box.r1, box.c2 + 1), below = next(box.r2 + 1, box.c1);
+        return [
           { label: 'Insert Row Above', run: act(() => { addRowAt(box.r1); settle(box.r1, box.c1); }) },
           { label: 'Insert Row Below', run: act(() => { addRowAt(box.r2 + 1); settle(box.r2 + 1, box.c1); }) },
           { label: 'Insert Column Left', run: act(() => { addColAt(box.c1); settle(box.r1, box.c1); }) },
@@ -3074,13 +2791,17 @@ const ADMIN = REPO.split('/')[0];
           } },
           { label: 'Delete Table', run: () => { drop(); deleteTable(); } },
           '-',
-          { label: 'Merge Cells', off: cells.length < 2, run: act(() => { merge(box); settle(box.r1, box.c1); }) },
+          ...(cells.length > 1 ? [{ label: 'Merge Cells', run: act(() => { merge(box); settle(box.r1, box.c1); }) }] : [
+            { label: 'Merge Right', off: !right, run: act(() => { merge(right); settle(right.r1, right.c1); }) },
+            { label: 'Merge Down', off: !below, run: act(() => { merge(below); settle(below.r1, below.c1); }) },
+          ]),
           { label: 'Unmerge Cells', off: !cells.some((c) => c.colSpan > 1 || c.rowSpan > 1),
             run: act(() => { unmerge(cells); settle(box.r1, box.c1); }) },
           { label: head ? (nr > 1 ? 'Body Rows' : 'Body Row') : (nr > 1 ? 'Header Rows' : 'Header Row'),
             run: act(() => { setHead(box.r1, box.r2, !head); settle(box.r1, box.c1); }) },
-        ], e.clientX, e.clientY);
-      });
+        ];
+      };
+      wrap.menuFor = (n) => { const td = cellOf(n); return td ? menuFor(td) : []; };
 
       /* ---------- keys ---------- */
       const MOVE = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
@@ -3299,6 +3020,23 @@ const ADMIN = REPO.split('/')[0];
       return wrap;
     }
 
+    /** Rows of a menu: `on` ticks one, `off` greys it, `look` draws it in a heading's style. */
+    function menuRows(m, items, act) {
+      for (const it of items) {
+        if (it === '-') { m.append(el('div', 'menu-sep')); continue; }
+        const b = el('button', it.on ? 'ticked' : null);
+        b.type = 'button';
+        b.append(el('span', it.look ? `sty sty-${it.look}` : null, it.label));
+        if (it.key) b.append(el('kbd', null, it.key));
+        if (it.look) b.dataset.add = it.look;
+        if (it.on != null) { b.setAttribute('role', 'menuitemcheckbox'); b.setAttribute('aria-checked', String(!!it.on)); }
+        b.disabled = !!it.off;
+        b.onmousedown = (e) => e.preventDefault();        // the caret stays where it is
+        b.onclick = (e) => { e.stopPropagation(); act(it); };
+        m.append(b);
+      }
+    }
+
     /* ---------- a menu at the pointer, which is what right-click gives ---------- */
     const pointMenu = (() => {
       const m = el('div', 'drop-menu list point-menu');
@@ -3311,15 +3049,7 @@ const ADMIN = REPO.split('/')[0];
       addEventListener('blur', close);
       return (items, x, y) => {
         m.innerHTML = '';
-        for (const it of items) {
-          if (it === '-') { m.append(el('div', 'menu-sep')); continue; }
-          const b = el('button', null, it.label);
-          b.type = 'button';
-          b.disabled = !!it.off;
-          b.onmousedown = (e) => e.preventDefault();      // the caret stays in the table
-          b.onclick = () => { close(); it.run(); };
-          m.append(b);
-        }
+        menuRows(m, items, (it) => { close(); it.run(); });
         m.hidden = false;
         m.style.left = `${Math.max(8, Math.min(x, innerWidth - m.offsetWidth - 8))}px`;
         m.style.top = `${Math.max(8, Math.min(y, innerHeight - m.offsetHeight - 8))}px`;
@@ -4071,8 +3801,15 @@ const ADMIN = REPO.split('/')[0];
         : pageKind === 'article' ? (pageSlug === 'home' ? '/' : `/${pageSlug}`)
         : pageKind === 'navbox' && pageSlug === 'site' ? '/'
         : `/portal/${pageSlug}`;
-      $('#back').dataset.to = to;
-      $('#back').disabled = !to;
+      // The page's other views, once it has them. The front page has none but itself.
+      const views = to && pageKind !== 'navbox' && to !== '/' && onSiteKey(pageKind, pageSlug);
+      const root = BASE.replace(/\/$/, '');
+      $('#tab-page').textContent = pageKind === 'portal' ? 'Portal' : 'Article';
+      for (const [id, at] of [['#tab-page', to], ['#tab-source', views && `/source${to}`],
+        ['#tab-history', views && `/history${to}`], ['#tab-connections', views && `/connections${to}`]]) {
+        $(id).hidden = !at;
+        if (at) $(id).href = root + at;
+      }
 
       paintAddress();
       paintAuthors();
@@ -4352,6 +4089,7 @@ const ADMIN = REPO.split('/')[0];
       $('#preview').textContent = toMarkdown();
       remember(e);
       stash();
+      contextSoon();
     }
 
     /** The nation chosen, one no longer on the list included: a select set to a value it has
@@ -4471,59 +4209,372 @@ const ADMIN = REPO.split('/')[0];
       });
     }
 
-    function dropdown(btn, menu) {
+    function dropdown(btn, menu, draw) {
+      btn.addEventListener('mousedown', (e) => e.preventDefault());    // the caret stays where it is
       btn.onclick = (e) => {
         e.stopPropagation();
         document.querySelectorAll('.drop-menu').forEach((m) => { if (m !== menu) m.hidden = true; });
         menu.hidden = !menu.hidden;
         if (menu.hidden) return;
-        // A wide panel opened from the middle of the toolbar would run off the
-        // screen, so slide it back until it fits.
-        menu.style.left = '0px';
-        const r = menu.getBoundingClientRect();
-        const over = r.right - (innerWidth - 12);
-        if (over > 0) menu.style.left = `${-over}px`;
+        draw?.();
+        fitMenu(menu);
       };
     }
-    dropdown($('#file'), $('#file-menu'));
+    /** A menu kept inside the window, and above a phone's keyboard: slid left, and scrolled if long. */
+    function fitMenu(menu) {
+      menu.style.left = ''; menu.style.maxHeight = '';
+      const r = menu.getBoundingClientRect(), vv = window.visualViewport;
+      const over = r.right - (innerWidth - 12);
+      if (over > 0) menu.style.left = `${menu.offsetLeft - over}px`;
+      menu.style.maxHeight = `${Math.max(150, (vv ? vv.height + vv.offsetTop : innerHeight) - r.top - 12)}px`;
+    }
     dropdown($('#insert'), $('#insert-menu'));
 
     function paintFileList() {
       const q = $('#file-q').value.trim().toLowerCase();
       const list = $('#file-list');
       list.innerHTML = '';
-      const hits = ARTICLES.filter((a) => !q || a.title.toLowerCase().includes(q) || a.slug.includes(q));
+      if (!q) return;
+      const hits = ARTICLES.filter((a) => a.title.toLowerCase().includes(q) || a.slug.includes(q));
       if (!hits.length) { list.innerHTML = '<p class="mp-empty">No Results</p>'; return; }
       for (const a of hits) {
         const b = el('button', null, a.title);
         b.type = 'button';
-        b.onclick = () => { $('#file-menu').hidden = true; load(a.slug); };
+        b.onclick = () => { $('#more-menu').hidden = true; load(a.slug); };
         list.append(b);
       }
     }
     $('#file-q').oninput = paintFileList;
-    $('#file').addEventListener('click', () => {
-      if (!$('#file-menu').hidden) { paintFileList(); $('#file-q').focus(); }
+    /* ---------- what is being edited ----------
+       One menu in the toolbar for whatever the caret is in, or the picture last clicked.
+       Its button names the thing. Nothing is drawn beside the thing itself, so nothing
+       moves as the pointer crosses the page, and a phone has all a desktop has. */
+    let figNow = null;
+    function pickFigure(f) {
+      if (figNow !== f) figNow?.classList.remove('picked');
+      figNow = f || null;
+      figNow?.classList.add('picked');
+      if (figNow) {
+        const b = figNow.closest('.blk');
+        if (b?.parentElement === body) lastBodyBlk = b;
+        document.activeElement?.blur?.();
+        getSelection().removeAllRanges();
+        caret = null;
+      }
+      paintContext();
+    }
+    const TITLES_HERE = '#canvas-title, #ib-title, #ib-native, #ib-romaji';
+    const TEXT_NAME = { para: 'Paragraph', section: 'Heading', subsection: 'Sub-heading', subsubsection: 'Sub-sub-heading' };
+    const ROW_NAME = { row: 'Field', full: 'Full-Width Value', section: 'Sidebar Heading', image: 'Sidebar Image', pair: 'Parallel Lists', office: 'Occupation' };
+
+    /** The thing in hand: its name, and the blocks or the sidebar row it is. */
+    function context() {
+      if (pick) { const list = chosen(); return { kind: 'blocks', name: `${list.length} ${list.length === 1 ? 'Block' : 'Blocks'}`, blocks: list }; }
+      if (figNow && !figNow.isConnected) figNow = null;
+      if (!figNow && document.activeElement?.matches?.(TITLES_HERE)) return { kind: 'none', name: 'Title' };
+      const at = figNow || activeText();
+      const tr = at?.closest?.('#ib tr[data-kind]');
+      if (tr) return { kind: 'row', name: ROW_NAME[tr.dataset.kind], row: tr, box: at };
+      const b = at?.closest?.('.blk');
+      if (b?.parentElement !== body) return { kind: 'none', name: 'Paragraph' };
+      const fig = at.closest('figure');
+      if (fig) return { kind: 'figure', name: 'Picture', blocks: [b], fig };
+      if (b.dataset.kind === 'table') return { kind: 'table', name: b.dataset.sortable != null ? 'Data Table' : 'Table', blocks: [b], box: at };
+      if (b.dataset.kind === 'list') return { kind: 'list', name: 'List', blocks: [b] };
+      return { kind: 'text', name: TEXT_NAME[b.dataset.kind] || 'Paragraph', blocks: [b] };
+    }
+
+    /** One place up or down. The neighbour is what is moved, so the caret never leaves
+        the thing in hand, and the page scrolls with it so it stays under the finger. */
+    function shift(c, up) {
+      const first = c.row || c.blocks[0], last = c.row || c.blocks[c.blocks.length - 1];
+      const by = up ? first?.previousElementSibling : last?.nextElementSibling;
+      if (!by || !(c.row ? by.dataset.kind : by.classList.contains('blk'))) return false;
+      const was = first.getBoundingClientRect().top;
+      if (up) last.after(by); else first.before(by);
+      scrollBy({ top: first.getBoundingClientRect().top - was, behavior: 'instant' });
+      sync();
+      return true;
+    }
+    function removeHere(c) {
+      if (c.row) {
+        const near = [c.row.nextElementSibling, c.row.previousElementSibling].find((x) => x?.dataset.kind);
+        pickFigure(null);
+        c.row.remove();
+        const box = near?.querySelector('.ce');
+        if (box) landIn(box, true);
+        sync();
+        return;
+      }
+      pickFigure(null);
+      if (!pick) pick = { a: c.blocks[0], b: c.blocks[c.blocks.length - 1] };
+      replaceChosen();
+    }
+
+    /** A sidebar picture row changed as data and built again, so each slot has its handlers. */
+    function editImages(tr, fn) {
+      const rows = readInfobox();
+      const i = [...ib.querySelectorAll('tr[data-kind]')].indexOf(tr);
+      if (i < 0) return;
+      const pics = fn(picturesOf(rows[i]));
+      rows[i] = pictureRow(pics, rows[i].join);
+      setInfobox(rows);
+      pickFigure(ib.querySelectorAll('tr[data-kind]')[i]?.querySelector('.ib-slot:last-child'));
+      sync();
+    }
+
+    function contextItems(c) {
+      const next = (up) => {
+        if (!c.row && !c.blocks?.length) return false;
+        const x = c.row ? (up ? c.row.previousElementSibling : c.row.nextElementSibling)
+        : (up ? c.blocks[0]?.previousElementSibling : c.blocks[c.blocks.length - 1]?.nextElementSibling);
+        return !!x && (c.row ? !!x.dataset.kind : x.classList.contains('blk')); };
+      const what = c.kind === 'table' ? ' Table' : '';
+      const tail = [
+        { label: `Move${what} Up`, key: '⌥↑', off: !next(true), keep: true, run: () => shift(c, true) },
+        { label: `Move${what} Down`, key: '⌥↓', off: !next(false), keep: true, run: () => shift(c, false) },
+      ];
+      const remove = { label: 'Remove', run: () => removeHere(c) };
+      const styles = Object.keys(TEXT_NAME).map((k) => ({
+        label: TEXT_NAME[k], look: k, on: c.kind === 'text' && c.blocks[0].dataset.kind === k, run: () => setText(k) }));
+      if (c.kind === 'none') return c.name === 'Title' ? [] : styles;
+      if (c.kind === 'text' || c.kind === 'blocks') return [...styles, '-', ...tail, '-', remove];
+      if (c.kind === 'list') {
+        const l = c.blocks[0].list, is = (o, n) => l.ordered() === o && (!o || l.numbering() === n);
+        return [
+          { label: 'Bulleted', on: is(false), run: () => { if (!is(false)) toggleList(false); } },
+          { label: 'Numbered', on: is(true, 'alpha'), run: () => { if (!is(true, 'alpha')) toggleList(true, 'alpha'); } },
+          { label: 'Outline', on: is(true, 'outline'), run: () => { if (!is(true, 'outline')) toggleList(true, 'outline'); } },
+          '-',
+          { label: 'Indent', key: 'Tab', keep: true, run: () => stepItems(l, 1) },
+          { label: 'Outdent', key: '⇧Tab', keep: true, run: () => stepItems(l, -1) },
+          '-', ...styles, '-', ...tail, '-', { ...remove, label: 'Remove List' }];
+      }
+      if (c.kind === 'table') return [...c.blocks[0].querySelector('.tbl-wrap').menuFor(c.box), '-', ...tail];
+      if (c.kind === 'figure') {
+        const { fig } = c, b = c.blocks[0], kind = b.dataset.kind;
+        const wide = Math.round(parseFloat(fig.style.width) || 300);
+        const side = (left) => { fig.classList.toggle('float-left', left); fig.classList.toggle('float-right', !left); sync(); };
+        return [
+          { label: 'Change Image', run: () => openFor(fig.querySelector('input.path')) },
+          '-',
+          ...LAYOUTS.map((k) => ({ label: LAYOUT_NAME[k], on: kind === k, run: () => setLayout(fig, k) })),
+          ...(kind === 'float' ? ['-',
+            { label: 'Left Side', on: fig.classList.contains('float-left'), keep: true, run: () => side(true) },
+            { label: 'Right Side', on: fig.classList.contains('float-right'), keep: true, run: () => side(false) },
+            '-',
+            ...[['Small', 200], ['Medium', 300], ['Large', 440]].map(([label, w]) => (
+              { label, on: wide === w, keep: true, run: () => { fig.style.width = `${w}px`; sync(); } }))] : []),
+          ...(kind === 'grid' ? ['-',
+            { label: 'Add Image', run: () => { const f = figure(); fig.after(f); pickFigure(f); sync(); openFor(f.querySelector('input.path')); } },
+            { label: 'Remove Image', off: b.querySelectorAll('figure').length < 2, run: () => {
+              const to = fig.nextElementSibling || fig.previousElementSibling;
+              fig.remove(); pickFigure(to); sync();
+            } }] : []),
+          '-', ...tail, '-', { ...remove, label: kind === 'grid' ? 'Remove Grid' : 'Remove' }];
+      }
+      // A row of the sidebar.
+      const tr = c.row, kind = tr.dataset.kind;
+      const own = [];
+      if (kind === 'row') {
+        const th = tr.querySelector('th');
+        own.push({ label: 'Sub-field', on: th.classList.contains('sub'), keep: true, run: () => { th.classList.toggle('sub'); sync(); } });
+      }
+      if (kind === 'image') {
+        const slots = [...tr.querySelectorAll('.ib-slot')], slot = c.box.closest('.ib-slot') || slots[0];
+        own.push({ label: 'Change Image', run: () => openFor(slot.querySelector('input.path')) });
+        if (slots.length < 2) own.push({ label: 'Add Image Beside', run: () => { editImages(tr, (p) => [...p, { src: '', caption: '' }]); } });
+        else own.push({ label: 'Remove Image', run: () => { const i = slots.indexOf(slot); editImages(tr, (p) => p.filter((x, k) => k !== i)); } });
+        own.push({ label: 'Join Row Above', on: tr.classList.contains('ib-join'), keep: true, run: () => { tr.classList.toggle('ib-join'); sync(); } });
+      }
+      const nested = [...tr.querySelectorAll('.ce.outline > div')].some((d) => nlLevel(d) > 0);
+      if (nested) {
+        own.push({ label: 'Guide Lines', on: tr.dataset.guides !== 'false', keep: true, run: () => {
+          tr.dataset.guides = tr.dataset.guides === 'false' ? 'true' : 'false'; guides(tr); sync(); } });
+        own.push({ label: `Nesting Depth: ${tr.dataset.depth}`, keep: true, run: () => {
+          tr.dataset.depth = +tr.dataset.depth % 4 + 1;
+          tr.querySelectorAll('.ce.outline').forEach((b) => nlSettle(b, +tr.dataset.depth)); sync(); } });
+      }
+      return [{ label: 'Add Field', key: '⌘↵', run: () => addRow(tr, SEEDS[1][1]) },
+        ...own, '-', ...tail, '-', { ...remove, label: kind === 'image' ? 'Remove Row' : 'Remove' }];
+    }
+    /** The list items the selection touches, a level in or out. */
+    function stepItems(l, by) {
+      const lis = l.touched().length ? l.touched() : [l.here()].filter(Boolean);
+      for (const li of lis) li.dataset.level = Math.max(0, (+li.dataset.level || 0) + by);
+      l.tidy();
+      sync();
+    }
+
+    let contextName = '';
+    function paintContext() {
+      const { name, kind } = context();
+      if (name !== contextName) { contextName = name; $('#style-name').textContent = name; }
+      $('#style').disabled = kind === 'none' && name === 'Title';
+      const on = (cmd) => { try { return document.queryCommandState(cmd); } catch { return false; } };
+      let any = false;
+      for (const b of document.querySelectorAll('#marks-menu [data-cmd]')) {
+        const yes = !!ceOf(getSelection().anchorNode) && on(b.dataset.cmd);
+        // A heading is bold by its own style, which is not a mark somebody put there.
+        b.classList.toggle('ticked', yes);
+        any ||= yes;
+      }
+      $('#marks').classList.toggle('on', any);
+    }
+    let contextDue = 0;
+    const contextSoon = () => { if (!contextDue) contextDue = setTimeout(() => { contextDue = 0; paintContext(); }); };
+    for (const ev of ['selectionchange', 'focusin', 'keyup', 'click']) document.addEventListener(ev, contextSoon);
+
+    function drawContext() {
+      const m = $('#style-menu'), c = context();
+      document.querySelectorAll('.ctx-on').forEach((x) => x.classList.remove('ctx-on'));
+      for (const x of c.row ? [c.row] : c.blocks || []) x.classList.add('ctx-on');
+      const top = m.scrollTop;
+      m.replaceChildren();
+      menuRows(m, contextItems(c), (it) => {
+        it.run();
+        paintContext();
+        if (it.keep) drawContext(); else m.hidden = true;
+      });
+      m.scrollTop = top;
+    }
+    new MutationObserver(() => {
+      if ($('#style-menu').hidden) document.querySelectorAll('.ctx-on').forEach((x) => x.classList.remove('ctx-on'));
+    }).observe($('#style-menu'), { attributes: true, attributeFilter: ['hidden'] });
+
+    /** Insert holds what can go where the caret is: rows in the sidebar, blocks in the article. */
+    function drawInsert() {
+      const { row } = context();
+      const rows = $('#ins-rows');
+      $('#ins-menu').classList.toggle('side', !!row);
+      rows.replaceChildren();
+      if (row) menuRows(rows, SEEDS.filter(Boolean).map(([label, seed]) => ({ label, run: () => addRow(row, seed) })),
+        (it) => { $('#ins-menu').hidden = true; it.run(); });
+      $('#ins-nested').hidden = !row || !nestedAt();
+      document.querySelectorAll('.ins-item').forEach((x) => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    }
+    document.querySelectorAll('.ins-item > button').forEach((b) => {
+      b.onclick = () => {
+        const it = b.parentElement, open = !it.classList.contains('open');
+        document.querySelectorAll('.ins-item').forEach((x) => { x.classList.toggle('open', x === it && open); x.querySelector('button').setAttribute('aria-expanded', String(x === it && open)); });
+      };
     });
-    dropdown($('#more'), $('#more-menu'));
-    dropdown($('#style'), $('#style-menu'));
-    dropdown($('#ins'), $('#ins-menu'));
+
+    // A click on a picture picks it; a click anywhere else in the page lets it go.
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest?.('.ed-tools, .point-menu, .drop-menu, .pub-back')) return;
+      const img = e.target.closest?.('.ed-canvas figure img, .ed-canvas .ib-slot img');
+      const f = img && !img.closest('.ce') ? img.closest('figure, .ib-slot') : e.target.closest?.('.picked') && !e.target.closest('.ce') ? figNow : null;
+      if (f) { if (f !== figNow) setTimeout(() => pickFigure(f)); } else if (figNow) pickFigure(null);
+    });
+    // The site opens a clicked picture full screen; here the click has picked it.
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest?.('.ed-canvas') || !e.target.matches('img') || e.target.closest('.ce')) return;
+      e.stopPropagation();
+      document.querySelectorAll('.drop-menu').forEach((m) => { m.hidden = true; });
+    }, true);
+    document.addEventListener('focusin', (e) => { if (figNow && e.target.closest?.('.ce, .ed-tbl, .ed-list')) pickFigure(null); });
+
+    // Right-click opens the same menu on the sidebar, tables and pictures. Text keeps the
+    // browser's own, which is where copy and paste are; so does a long press on a phone.
+    $('.ed-canvas').addEventListener('contextmenu', (e) => {
+      if (e.pointerType === 'touch') return;
+      const img = e.target.closest('figure img, .ib-slot img');
+      if (img && !img.closest('.ce')) pickFigure(img.closest('figure, .ib-slot'));
+      else if (!e.target.closest('#ib tr[data-kind], .ed-tbl')) return;
+      const c = context();
+      if (c.kind === 'table') c.box = e.target;
+      if (c.kind === 'row') { const tr = e.target.closest('#ib tr[data-kind]'); if (tr) { c.row = tr; c.box = e.target; } }
+      e.preventDefault();
+      pointMenu(contextItems(c), e.clientX, e.clientY);
+    });
+
+    addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        const c = context();
+        if (!c.row && !c.blocks?.length || !document.activeElement?.closest?.('.ed-canvas') && !figNow) return;
+        e.preventDefault();
+        shift(c, e.key === 'ArrowUp');
+      } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && document.activeElement?.closest?.('#ib')) {
+        const { row } = context();
+        if (!row) return;
+        e.preventDefault(); e.stopPropagation();
+        addRow(row, SEEDS[1][1]);
+      } else if (figNow && !document.activeElement?.matches?.('input, textarea, select, [contenteditable="true"]')) {
+        if (e.key === 'Escape') pickFigure(null);
+        else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); removeHere(context()); }
+      }
+    }, true);
+
+    /* A picture in the article is dragged by itself, a line showing where it will land.
+       Escape puts it back. By finger it moves from the menu, since a drag is a scroll. */
+    body.addEventListener('pointerdown', (e) => {
+      const node = e.button === 0 && e.pointerType !== 'touch' && e.target.closest('figure img')?.closest('.blk');
+      if (!node || node.parentElement !== body || node.dataset.kind === 'table') return;
+      const x0 = e.clientX, y0 = e.clientY;
+      let line = null, before = null, y = y0;
+      const others = () => bodyBlocks().filter((b) => b !== node);
+      const place = () => {
+        const list = others();
+        before = list.find((b) => { const r = b.getBoundingClientRect(); return y < r.top + r.height / 2; }) ?? null;
+        const ref = before ?? list[list.length - 1];
+        line.hidden = !ref;
+        if (!ref) return;
+        const r = ref.getBoundingClientRect(), box = body.getBoundingClientRect();
+        line.style.top = `${(before ? r.top - 6 : r.bottom + 6) - 1}px`;
+        line.style.left = `${box.left}px`;
+        line.style.width = `${box.width}px`;
+      };
+      // Held near the top or bottom of the window, the page scrolls to reach further.
+      const scroll = () => {
+        if (!line) return;
+        const v = y < 110 ? -(110 - y) / 4 : y > innerHeight - 70 ? (y - innerHeight + 70) / 4 : 0;
+        if (v) { scrollBy(0, v); place(); }
+        requestAnimationFrame(scroll);
+      };
+      const move = (ev) => {
+        y = ev.clientY;
+        if (!line) {
+          if (Math.hypot(ev.clientX - x0, y - y0) < 6) return;
+          line = el('div', 'drop-line');
+          document.body.append(line);
+          node.classList.add('dragging');
+          document.documentElement.classList.add('dragging-blk');
+          requestAnimationFrame(scroll);
+        }
+        place();
+      };
+      const end = (commit) => {
+        const live = !!line;
+        line?.remove(); line = null;
+        node.classList.remove('dragging');
+        document.documentElement.classList.remove('dragging-blk');
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+        removeEventListener('pointercancel', stop); removeEventListener('keydown', esc, true);
+        if (!commit || !live || before === node.nextElementSibling) return;
+        if (before) before.before(node); else others().at(-1)?.after(node);
+        sync();
+      };
+      const up = () => end(true), stop = () => end(false);
+      const esc = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); end(false); } };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+      addEventListener('pointercancel', stop); addEventListener('keydown', esc, true);
+    });
+
+    dropdown($('#more'), $('#more-menu'), () => { $('#file-q').value = ''; paintFileList(); });
+    $('#file-q').addEventListener('click', (e) => e.stopPropagation());
+    dropdown($('#style'), $('#style-menu'), drawContext);
+    dropdown($('#marks'), $('#marks-menu'));
+    dropdown($('#ins'), $('#ins-menu'), drawInsert);
     document.addEventListener('click', () => {
       document.querySelectorAll('.drop-menu').forEach((m) => m.hidden = true);
       pickTarget = null;      // the panel is shut; it is not aimed at anything now
     });
 
-    $('#back').onclick = () => {
-      const to = $('#back').dataset.to;
-      if (to) location.href = BASE.replace(/\/$/, '') + to;
-    };
     $('#source').onclick = () => { $('#source-panel').hidden = false; };
     $('#source-close').onclick = () => { $('#source-panel').hidden = true; };
 
-    document.querySelectorAll('[data-add]').forEach((b) => {
-      b.onmousedown = (e) => e.preventDefault();
-      b.onclick = () => setText(b.dataset.add);
-    });
     // The list buttons work on what is there, as in a word processor: the paragraph
     // becomes a list, rather than an empty list going in under it.
     document.querySelectorAll('[data-list], [data-num]').forEach((b) => {
@@ -4729,6 +4780,7 @@ const ADMIN = REPO.split('/')[0];
       // Without this the same mousedown reaches the popover's outside-click closer.
       e.stopPropagation();
       runCmd(b.dataset.cmd);
+      if (b.closest('.drop-menu')) $('#marks-menu').hidden = true;
     });
     addEventListener('keydown', (e) => {
       if (!(e.metaKey || e.ctrlKey)) return;
@@ -5640,9 +5692,14 @@ const ADMIN = REPO.split('/')[0];
     function showDetails(open) {
       $('#settings').classList.toggle('closed', !open);
       $('#pp-toggle').setAttribute('aria-expanded', String(open));
+      $('#pp-toggle').classList.toggle('ticked', open);
     }
     showDetails(false);
-    $('#pp-toggle').onclick = () => showDetails($('#settings').classList.contains('closed'));
+    $('#pp-toggle').onclick = () => {
+      const open = $('#settings').classList.contains('closed');
+      showDetails(open);
+      if (open) scrollTo({ top: 0, behavior: 'smooth' });
+    };
     const onSiteKey = (kind, slug) => !!slug && ARTICLES.some((a) => a.slug === indexKey(kind, slug));
     const assetSrc = (p) => (String(p || '').startsWith('/') ? BASE.replace(/\/$/, '') + p : p);
     /** A page on the site shows its address and moves; a new one types its own. */
@@ -6326,7 +6383,7 @@ const ADMIN = REPO.split('/')[0];
       // A grid the writer is already standing in gains another picture.
       const grid = activeText()?.closest?.('.blk-grid');
       if (insertAs === 'grid' && grid) {
-        const f = figure({ src: path }, true);
+        const f = figure({ src: path });
         (grid.querySelector('.imgrid') || grid).append(f);
         sync();
         return;
@@ -6362,6 +6419,7 @@ const ADMIN = REPO.split('/')[0];
     /** Open the Media panel on its image list, to fill whichever field was just focused. */
     function openMedia() {
       document.querySelectorAll('.drop-menu').forEach((m) => { m.hidden = m.id !== 'insert-menu'; });
+      fitMenu($('#insert-menu'));
       document.querySelectorAll('#insert-menu > .mp-tabs button')
         .forEach((x) => x.classList.toggle('on', x.dataset.pane === 'images'));
       for (const p of PANES) $('#pane-' + p).hidden = p !== 'images';
@@ -6437,7 +6495,6 @@ const ADMIN = REPO.split('/')[0];
       if (e.target.closest('input, textarea')) return;
       e.preventDefault();
     });
-    $('#insert').addEventListener('mousedown', (e) => e.preventDefault());
     $('#insert').addEventListener('click', () => { if (!$('#insert-menu').hidden) loadAssets(); });
     $('#mp-add')?.addEventListener('click', () => $('#mp-file').click());
 
@@ -6887,7 +6944,7 @@ const ADMIN = REPO.split('/')[0];
     .findbar {
       position: absolute; right: 8px; top: calc(100% + 8px); z-index: 30; width: 440px;
       display: grid; gap: 8px; padding: 10px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 10px;
+      background: var(--lift); border: 1px solid var(--rule);
       box-shadow: 0 12px 30px rgb(0 0 0 / .55);
     }
     .findbar[hidden] { display: none; }
@@ -6896,14 +6953,14 @@ const ADMIN = REPO.split('/')[0];
     .ed-tools .findbar button { min-width: 0; background: none; border: 0; color: var(--muted); cursor: pointer; }
     .ed-tools .findbar button:hover:not(:disabled) { color: var(--ink); background: var(--band); }
     .ed-tools .findbar button:disabled { opacity: .35; cursor: default; }
-    .ed-tools .findbar .fb-ico { flex: none; width: 28px; height: 28px; padding: 0; border-radius: 6px; display: inline-grid; place-items: center; }
+    .ed-tools .findbar .fb-ico { flex: none; width: 28px; height: 28px; padding: 0; display: inline-grid; place-items: center; }
     .fb-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .fb-ico-space { flex: none; width: 28px; }
     #fb-expand svg { transition: transform .12s; }
     #fb-expand.on svg { transform: rotate(90deg); }
     .fb-field {
       position: relative; flex: 1; min-width: 0; display: flex; align-items: center; height: 30px;
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 7px;
+      background: var(--paper); border: 1px solid var(--rule);
     }
     .fb-field:focus-within { border-color: var(--link); }
     .fb-field.bad { border-color: #d08a8a; }
@@ -6913,8 +6970,8 @@ const ADMIN = REPO.split('/')[0];
     }
     .fb-in { display: flex; gap: 1px; padding-right: 3px; }
     .ed-tools .findbar .fb-opt {
-      width: 24px; height: 22px; padding: 0; border-radius: 5px; border: 1px solid transparent;
-      font: 600 11.5px/1 var(--body); letter-spacing: -.02em;
+      width: 24px; height: 22px; padding: 0; border: 1px solid transparent;
+      font: 600 11.5px/1 var(--body);
     }
     .ed-tools .findbar .fb-word { text-decoration: underline; text-underline-offset: 2px; }
     .ed-tools .findbar .fb-opt[aria-pressed="true"] {
@@ -6926,87 +6983,85 @@ const ADMIN = REPO.split('/')[0];
     }
     .fb-count.none { color: #e8a0a0; }
     .ed-tools .findbar .fb-txt {
-      flex: none; height: 30px; padding: 0 11px; border-radius: 7px; font: 12.5px var(--body);
+      flex: none; height: 30px; padding: 0 11px; font: 12.5px var(--body);
       color: var(--ink); border: 1px solid var(--rule); background: var(--band);
     }
     .ed-tools .findbar .fb-txt:hover:not(:disabled) { background: var(--hair); }
-    .fb-seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--paper); border: 1px solid var(--hair); border-radius: 7px; }
-    .ed-tools .findbar .fb-seg button { height: 22px; padding: 0 10px; border-radius: 5px; font: 12px var(--body); }
+    .fb-seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--paper); border: 1px solid var(--hair); }
+    .ed-tools .findbar .fb-seg button { height: 22px; padding: 0 10px; font: 12px var(--body); }
     .ed-tools .findbar .fb-seg button.on { color: var(--ink); background: var(--band); }
 
-    /* ---- toolbar ---- */
+    /* ---- toolbar ----
+       One flat strip under the page's tabs, the width of the article, held at the top
+       as the page scrolls. */
     .ed-tools {
-      position: sticky; top: calc(var(--mast) + 12px); z-index: 20;
-      display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
-      margin: 12px 24px; padding: 6px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 9px;
-      box-shadow: 0 2px 14px rgb(0 0 0 / .45);
+      position: sticky; top: var(--mast); z-index: 20;
+      display: flex; align-items: stretch; margin: -9px 0 16px;
+      background: var(--paper); border-bottom: 1px solid var(--rule);
     }
-    .ed-tools .div { width: 1px; height: 20px; background: var(--rule); margin: 0 7px; flex: none; }
-    .ed-tools .spacer { flex: 1; min-width: 12px; }
-    /* The toolbar's own controls only: this used to match every button nested in
-       a menu as well, which squashed the media thumbnails to toolbar height. */
-    .ed-tools > button, .ed-tools > .drop > button, .ed-tools > .save-group button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 30px; min-width: 30px; padding: 0 10px;
-      font: 13px/1 var(--body); color: var(--ink);
-      background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer;
+    .ed-tools .spacer { flex: 1; min-width: 8px; }
+    .ed-tools > button, .ed-tools > .drop > button {
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+      height: 42px; min-width: 38px; padding: 0 11px; white-space: nowrap;
+      font: 13.5px/1 var(--body); color: var(--ink); background: none; border: 0; cursor: pointer;
     }
-    .ed-tools > button:hover, .ed-tools > .drop > button:hover { background: var(--band); }
-    .ed-tools > button:active, .ed-tools > .drop > button:active { background: var(--rule); }
-    .ed-tools > button svg, .ed-tools > .drop > button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+    .ed-tools > button:hover, .ed-tools > .drop > button:hover,
+    .ed-tools > .drop:has(> .drop-menu:not([hidden])) > button { background: var(--band); }
+    .ed-tools > button svg, .ed-tools > .drop > button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ed-tools svg.caret, .ed-tools > .drop > button svg.caret { width: 10px; height: 10px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    .ed-tools .ctx > button { width: 158px; justify-content: space-between; }
+    .big-a { font-size: 16px; }
+    #marks.on .big-a { color: var(--accent); }
     .ed-tools select, .ed-tools input {
-      height: 30px; font: 13px var(--body); color: var(--ink);
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0 8px;
+      height: 32px; font: 13px var(--body); color: var(--ink);
+      background: var(--paper); border: 1px solid var(--rule); padding: 0 8px;
     }
-    .ed-tools select { max-width: 190px; cursor: pointer; }
-    #f-summary { width: 190px; }
-    @media (max-width: 1100px) { #f-summary { width: 120px; } }
     .ed-tools select:focus, .ed-tools input:focus { outline: none; border-color: var(--link); }
-    /* Must out-specify the toolbar's own button rule above, hence button.primary. */
     .ed-tools button.primary {
-      height: 30px; background: #3d6b53; border: 1px solid #4a7d62; border-radius: 6px;
-      color: #f2f7f3; font: 600 13px var(--body); padding: 0 16px; cursor: pointer;
+      height: 32px; background: #37538c; border: 0;
+      color: #fff; font: 700 13px var(--body); padding: 0 16px; cursor: pointer;
     }
-    .ed-tools button.primary:hover { background: #48795f; }
-    /* Setting a page aside is not the same act as writing one to disk, so it does not
-       wear the same colour. */
-    .ed-tools button.commit {
-      height: 30px; background: #37538c; border: 1px solid #47659f; border-radius: 6px;
-      color: #eef2fa; font: 600 13px var(--body); padding: 0 16px; cursor: pointer;
-    }
-    .ed-tools button.commit:hover { background: #40609e; }
+    .ed-tools button.primary:hover { background: #40609e; }
+    .ed-tools > button.commit { background: #37538c; color: #fff; font-weight: 700; padding: 0 18px; }
+    .ed-tools > button.commit:hover { background: #40609e; }
+    .ed-tools .draft-state { align-self: center; }
+    .ed :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .save-group { display: inline-flex; gap: 6px; align-items: center; }
     .save-group input { width: 160px; font-family: ui-monospace, monospace; font-size: 12px; }
-    .caret { font-size: 9px; opacity: .6; }
-    /* One line wherever there is room for one: the status message gives way, nothing wraps. */
-    @media (min-width: 1001px) {
-      .ed-tools { flex-wrap: nowrap; }
-      .ed-tools > * { flex-shrink: 0; }
-    }
     input.invalid, .mv .mv-f:has(input.invalid) { border-color: #e0655c !important; }
     .pub.asks { width: min(400px, 100%); padding: 0; }
 
     .drop { position: relative; }
     .drop-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; min-width: 200px;
-      display: flex; flex-direction: column; padding: 5px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 8px;
-      box-shadow: 0 10px 28px rgb(0 0 0 / .55);
+      position: absolute; top: 100%; left: 0; z-index: 30; min-width: 220px;
+      display: flex; flex-direction: column; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+      background: var(--lift); border: 1px solid var(--rule);
+      box-shadow: 0 8px 24px rgb(0 0 0 / .5);
     }
     .drop-menu.right { left: auto; right: 0; }
     .drop-menu[hidden] { display: none; }
     /* A title too long for one line wraps, so the row grows and the text stays left:
        a button centres its text by default and a fixed height would clip the second line. */
-    .drop-menu.list button, .ctl-menu button {
-      justify-content: flex-start; text-align: left; width: 100%;
-      padding: 6px 10px; height: auto; min-height: 32px; line-height: 1.35;
+    .drop-menu.list button {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; flex: none;
+      padding: 6px 14px; height: auto; min-height: 34px; line-height: 1.35;
     }
+    .drop-menu.list button[hidden] { display: none; }
+    .drop-menu.list button:disabled { color: #72777d; cursor: default; background: none; }
+    .drop-menu kbd { margin-left: auto; font: 12px var(--body); color: var(--muted); }
+    .drop-menu .caret { margin-left: auto; }
+    /* What is on is ticked, at the end of its row. */
+    .drop-menu .ticked::after {
+      content: ''; flex: none; width: 5px; height: 10px; margin: -3px 3px 0 auto;
+      border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .drop-menu .ticked kbd + *, .drop-menu .ticked kbd { margin-left: auto; }
+    .drop-menu .ticked:has(kbd)::after { margin-left: 0; }
 
-    .drop-menu .menu-sep { height: 1px; background: var(--rule); margin: 5px 0; }
+    .drop-menu .menu-sep { height: 1px; background: var(--rule); margin: 0; flex: none; }
     .drop-menu input[type=search] {
-      height: 30px; margin: 0 0 6px; font: 12.5px var(--body); padding: 0 8px;
-      color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      height: 34px; margin: 10px; flex: none; font: 12.5px var(--body); padding: 0 8px;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     .drop-menu input[type=search]:focus { outline: none; border-color: var(--link); }
     .menu-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; }
@@ -7020,12 +7075,10 @@ const ADMIN = REPO.split('/')[0];
     .drop-menu.list .draft-x:hover { color: var(--ink); }
 
     /* ---- layout ---- */
-    .ed-main { display: flex; align-items: flex-start; gap: 20px; padding: 0 24px; min-width: 0; }
+    .ed-main { display: flex; align-items: flex-start; min-width: 0; }
     .ed-rail {
-      flex: none; width: 210px; font-size: 13.5px;
-      position: sticky; top: calc(var(--mast) + 74px);
-      max-height: calc(100vh - var(--mast) - 96px); overflow-y: auto;
-      padding-top: 16px;
+      flex: none; width: 250px; padding: 22px 18px 40px; font-size: 13.5px;
+      position: sticky; top: var(--mast); max-height: calc(100vh - var(--mast)); overflow-y: auto;
     }
     .ed-rail .toc-head { margin-bottom: 8px; }
     .ed-rail .toc-head b { font-size: 15px; }
@@ -7036,15 +7089,14 @@ const ADMIN = REPO.split('/')[0];
     .mp-tabs { display: flex; border-bottom: 1px solid var(--rule); }
     .mp-tabs button {
       flex: 1; height: 40px; font: 13px var(--body); color: var(--muted);
-      background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
-      border-radius: 0; justify-content: center;
+      background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; justify-content: center;
     }
     .mp-tabs button:hover { color: var(--ink); background: var(--band); }
     .mp-tabs button.on { color: var(--ink); border-bottom-color: var(--link); }
     #mp-iq {
       display: block; box-sizing: border-box; width: 100%; height: 32px;
       margin: 14px 0 8px; padding: 0 10px; font: 13px var(--body);
-      color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     #mp-iq:focus { outline: none; border-color: var(--link); }
     /* One gutter for the whole pane, so nothing sits proud of the panel edge. */
@@ -7062,7 +7114,7 @@ const ADMIN = REPO.split('/')[0];
       font: 12px/28px var(--body); color: var(--muted);
     }
     /* A segmented control is one bordered strip; a hidden option leaves no gap in it. */
-    .mp-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+    .mp-seg { display: inline-flex; border: 1px solid var(--rule); overflow: hidden; }
     .mp-seg button {
       display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px;
       font: 12px var(--body); color: var(--muted); background: transparent; border: 0; cursor: pointer;
@@ -7075,10 +7127,10 @@ const ADMIN = REPO.split('/')[0];
     .mp-link-row { display: flex; gap: 8px; }
     .mp-link-row input {
       flex: 1; min-width: 0; height: 32px; box-sizing: border-box; font: 13px var(--body); padding: 0 10px;
-      color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     .mp-link-row input:focus { outline: none; border-color: var(--link); }
-    .mp-link-row button { flex: none; height: 32px; padding: 0 16px; border-radius: 6px; font: 13px var(--body); }
+    .mp-link-row button { flex: none; height: 32px; padding: 0 16px; font: 13px var(--body); }
     .mp-hint { margin: 7px 0 0; font: 11.5px var(--body); color: var(--muted); }
     .mp-hint:empty { display: none; }
     .mp-upload { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
@@ -7092,7 +7144,7 @@ const ADMIN = REPO.split('/')[0];
     .blk .r-3x4  img { aspect-ratio: 3 / 4; }
     .mp-file-btn {
       height: 30px; font: 12.5px var(--body); color: var(--ink); background: var(--band);
-      border: 1px solid var(--rule); border-radius: 6px; padding: 0 12px; cursor: pointer;
+      border: 1px solid var(--rule); padding: 0 12px; cursor: pointer;
     }
     .mp-file-btn:hover { background: var(--hair); }
     .mp-body { max-height: min(380px, 50vh); overflow-y: auto; margin: 0 -16px; padding: 0 16px 10px; }
@@ -7102,20 +7154,20 @@ const ADMIN = REPO.split('/')[0];
       position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: baseline;
       margin: 8px -16px 4px; padding: 8px 22px 6px; background: var(--lift);
       border-top: 1px solid var(--rule); border-bottom: 1px solid var(--hair);
-      font: 600 11px var(--body); color: var(--muted); letter-spacing: .05em; text-transform: uppercase;
+      font: 600 11px var(--body); color: var(--muted);
     }
     .mp-group:first-child { margin-top: 0; border-top: 0; }
-    .mp-n { font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .mp-n { font-weight: 400; font-variant-numeric: tabular-nums; }
     .mp-icon {
       display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 6px; height: auto;
-      background: none; border: 0; border-radius: 6px; cursor: pointer; text-align: left;
+      background: none; border: 0; cursor: pointer; text-align: left;
     }
     .mp-icon img { width: 22px; height: 15px; object-fit: contain; flex: none; }
     .mp-icon .tok.arrow { width: 22px; flex: none; text-align: center; margin: 0; font-size: 13px; }
     .mp-icon span { font-size: 12.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .mp-icon:hover { background: var(--band); }
     .mp-empty { font-size: 12px; color: var(--muted); padding: 10px 2px; margin: 0; }
-    .ed-canvas.drop { outline: 2px dashed var(--link); outline-offset: -10px; border-radius: 10px; }
+    .ed-canvas.drop { outline: 2px dashed var(--link); outline-offset: -10px; }
 
     /* ---- settings strip ---- */
     /* The panel is a plain stack: a grid of fields, then the switches under a rule.
@@ -7123,7 +7175,7 @@ const ADMIN = REPO.split('/')[0];
        squeezed every field into the first third and left the rest of the strip bare. */
     .ed-settings {
       margin: 0 24px 14px; padding: 16px 20px 18px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 9px;
+      background: var(--lift); border: 1px solid var(--rule);
     }
     /* Any author rule that sets `display` beats the browser's own [hidden] rule, which
        is why hidden settings fields kept showing. One line covers every case rather
@@ -7139,7 +7191,7 @@ const ADMIN = REPO.split('/')[0];
     .ed-settings label > .f-with-btn { display: flex; }
     .ed-settings input, .ed-settings select, .ed-settings textarea {
       box-sizing: border-box; font: 13.5px var(--body); padding: 7px 9px; color: var(--ink);
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 5px;
+      background: var(--paper); border: 1px solid var(--rule);
     }
     .ed-settings input:focus, .ed-settings select:focus, .ed-settings textarea:focus {
       outline: none; border-color: var(--link);
@@ -7160,13 +7212,13 @@ const ADMIN = REPO.split('/')[0];
     .ed-settings .check input { width: auto; margin: 0; }
 
     /* ---- canvas ---- */
-    .ed-canvas { flex: 1; min-width: 0; max-width: 1020px; padding: 14px 8px 60px 104px; }
+    .ed-canvas { flex: 1; min-width: 0; max-width: 1020px; padding: 20px 40px 70px; }
     /* The title, and at the far end of its line the page's details, folded away. */
     .title-row {
-      display: flex; align-items: baseline; gap: 16px; margin: 0 0 8px;
       padding-bottom: 10px; border-bottom: 1px solid var(--rule);
     }
-    #canvas-title { flex: 1; min-width: 0; font: 400 32px/1.25 var(--display); margin: 0; outline: none; }
+    #canvas-title { font: 400 32px/1.25 var(--display); margin: 0; outline: none; }
+    .ed-tabs { min-height: 36px; }
     .canvas-sub { font-size: 13px; color: var(--muted); min-height: 1.3em; margin-bottom: 16px; }
     .canvas-sub[hidden] { display: none; }
 
@@ -7180,20 +7232,12 @@ const ADMIN = REPO.split('/')[0];
     .page-props .pp-row { display: contents; }
     .page-props .pp-row[hidden], .page-props.closed .pp-row { display: none; }
     .page-props.closed { display: none; }
-    .pp-toggle {
-      flex: none; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px 0 10px;
-      font: 600 11px var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-      background: none; border: 0; border-radius: 6px; cursor: pointer;
-    }
-    .pp-toggle:hover, .pp-toggle[aria-expanded="true"] { color: var(--ink); background: var(--band); }
-    .pp-toggle svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .12s; }
-    .pp-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
     .pp-k { color: var(--muted); font-size: 12.5px; line-height: 30px; }
     .pp-v { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; min-height: 30px; }
     .page-props input[type=text], .page-props select {
       height: 28px; box-sizing: border-box; padding: 0 8px; margin-left: -8px;
       font: 13px var(--body); color: var(--ink); background-color: transparent;
-      border: 1px solid transparent; border-radius: 6px; transition: background-color .1s, border-color .1s;
+      border: 1px solid transparent; transition: background-color .1s, border-color .1s;
     }
     .page-props input[type=text] { width: min(360px, 100%); }
     .page-props select {
@@ -7216,26 +7260,26 @@ const ADMIN = REPO.split('/')[0];
     .pp-was:empty { display: none; }
     .page-props .pp-btn {
       height: 26px; padding: 0 8px; margin-left: 8px; font: 12.5px var(--body); color: var(--link);
-      background: none; border: 0; border-radius: 6px; cursor: pointer;
+      background: none; border: 0; cursor: pointer;
     }
     .page-props .pp-btn:hover { background: var(--band); }
     .pp-muted { color: var(--muted); }
     .pp-x, .pp-chip-x {
-      width: 22px; height: 22px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;
+      width: 22px; height: 22px; padding: 0; border: 0; cursor: pointer;
       background: none; color: var(--muted); font-size: 11px;
     }
     .pp-x:hover, .pp-chip-x:hover { color: var(--ink); background: var(--band); }
     .pp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .pp-chip {
       display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 3px 0 8px;
-      background: var(--band); border: 1px solid var(--hair); border-radius: 12px; font-size: 12.5px;
+      background: var(--band); border: 1px solid var(--hair); font-size: 12.5px;
     }
     .pp-chip img { width: 17px; height: 12px; object-fit: contain; }
     .pp-chip:not(:has(.pp-chip-x)) { padding-right: 10px; }
-    .pp-chip-x { width: 18px; height: 18px; border-radius: 9px; font-size: 10px; }
+    .pp-chip-x { width: 18px; height: 18px; font-size: 10px; }
     .pp-add {
       height: 24px; padding: 0 9px; font: 12.5px var(--body); color: var(--muted); cursor: pointer;
-      background: none; border: 1px dashed var(--rule); border-radius: 12px;
+      background: none; border: 1px dashed var(--rule);
     }
     .pp-add:hover { color: var(--ink); border-style: solid; }
     .f-with-btn input[type=text] { flex: 1; }
@@ -7243,28 +7287,27 @@ const ADMIN = REPO.split('/')[0];
     .pp-sws { gap: 18px; }
     .pp-sw { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--ink); font-size: 12.5px; }
     .pp-sw input { position: absolute; opacity: 0; pointer-events: none; }
-    .pp-sw span { display: inline-block; flex: none; position: relative; width: 26px; height: 15px; border-radius: 8px; background: var(--rule); transition: background .12s; }
+    .pp-sw span { display: inline-block; flex: none; position: relative; width: 26px; height: 15px; background: var(--rule); transition: background .12s; }
     .pp-sw span::after {
-      content: ''; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px;
-      border-radius: 50%; background: #fff; transition: transform .12s;
+      content: ''; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; background: #fff; transition: transform .12s;
     }
     .pp-sw input:checked + span { background: var(--link); }
     .pp-sw input:checked + span::after { transform: translateX(11px); }
     .pp-sw input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
     .pp-pop {
       position: fixed; z-index: 70; width: 230px; padding: 6px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 28px rgb(0 0 0 / .55);
+      background: var(--lift); border: 1px solid var(--rule); box-shadow: 0 8px 24px rgb(0 0 0 / .5);
     }
     .pp-pop[hidden] { display: none; }
     .pp-pop input {
       width: 100%; height: 28px; box-sizing: border-box; padding: 0 8px; margin-bottom: 4px;
-      font: 13px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      font: 13px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     .pp-pop input:focus { outline: none; border-color: var(--link); }
     .pp-pop-list { max-height: 260px; overflow-y: auto; }
     .pp-pop-list button {
       display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 7px; font: 13px var(--body);
-      color: var(--ink); background: none; border: 0; border-radius: 5px; cursor: pointer; text-align: left;
+      color: var(--ink); background: none; border: 0; cursor: pointer; text-align: left;
     }
     .pp-pop-list button:hover, .pp-pop-list button.on { background: var(--band); }
     .pp-pop-h { padding: 9px 8px 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -7272,7 +7315,7 @@ const ADMIN = REPO.split('/')[0];
 
     /* ---- publish ---- */
     .draft-state { flex: none; font: 12px var(--body); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; white-space: nowrap; }
-    .draft-state::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7fae8a; }
+    .draft-state::before { content: ''; width: 6px; height: 6px; background: #7fae8a; }
     .draft-state[hidden] { display: none; }
     .ed-tools #publish { flex: none; display: inline-flex; align-items: center; gap: 8px; }
     .ed-tools #publish .cart-n { margin: 0; background: rgb(255 255 255 / .18); border-color: transparent; color: #fff; }
@@ -7282,7 +7325,7 @@ const ADMIN = REPO.split('/')[0];
     .pub .pub-head h2 { margin: 0; }
     .pub-ico {
       display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; flex: none;
-      background: none; border: 0; border-radius: 7px; color: var(--muted); cursor: pointer;
+      background: none; border: 0; color: var(--muted); cursor: pointer;
     }
     .pub-ico:hover { color: var(--ink); background: var(--band); }
     .pub-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -7293,7 +7336,7 @@ const ADMIN = REPO.split('/')[0];
     .pub .pr-row > input { display: inline-block; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; accent-color: var(--link); cursor: pointer; }
     .pr-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .pr-top b { font: 600 14px var(--body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pr-tag { flex: none; font: 600 10.5px var(--body); padding: 2px 7px; border-radius: 9px; background: var(--band); color: var(--muted); }
+    .pr-tag { flex: none; font: 600 10.5px var(--body); padding: 2px 7px; background: var(--band); color: var(--muted); }
     .pr-tag:empty { display: none; }
     .pr-tag.live { color: #8fc49b; background: rgb(127 174 138 / .14); }
     .pr-tag.review { color: #e2c06b; background: rgb(226 192 107 / .13); }
@@ -7308,14 +7351,14 @@ const ADMIN = REPO.split('/')[0];
     .pr-to { color: var(--ink); }
     .pub .pr-note {
       margin-top: 9px; height: 30px; padding: 0 9px; font-size: 13px;
-      background: var(--paper); border: 1px solid var(--hair); border-radius: 6px;
+      background: var(--paper); border: 1px solid var(--hair);
     }
     .pr-acts { display: flex; align-items: center; gap: 2px; margin-top: -5px; }
     .pr-empty { color: var(--muted); font-size: 13px; margin: 0; padding: 14px 22px; border-top: 1px solid var(--hair); }
     .pr-empty[hidden] { display: none; }
     .pr-sent { padding: 12px 22px 4px; border-top: 1px solid var(--hair); }
     .pr-sent[hidden] { display: none; }
-    .pr-sent h3 { font: 600 11px var(--body); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin: 0 0 4px; }
+    .pr-sent h3 { font: 600 11px var(--body); color: var(--muted); margin: 0 0 4px; }
     .pr-sent-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; }
     .pr-sent-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .pr-sent-row a { color: var(--link); font-size: 12.5px; font-variant-numeric: tabular-nums; }
@@ -7325,13 +7368,13 @@ const ADMIN = REPO.split('/')[0];
     .pick-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
     .pick-side {
       display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; text-align: left; cursor: pointer;
-      font: 13px/1.5 var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 7px;
+      font: 13px/1.5 var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     .pick-side b { font: 600 12px var(--body); color: var(--muted); }
     .pick-side[aria-pressed="true"] { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
     .pick-side[aria-pressed="true"] b { color: var(--link); }
     .pick-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow-y: auto; }
-    .pick-text mark { color: inherit; background: rgb(226 192 107 / .22); border-radius: 2px; }
+    .pick-text mark { color: inherit; background: rgb(226 192 107 / .22); }
     .pick-text i { color: var(--muted); }
     @media (max-width: 640px) { .pick-pair { grid-template-columns: minmax(0, 1fr); } }
     .guide-back { z-index: 85; }
@@ -7341,7 +7384,7 @@ const ADMIN = REPO.split('/')[0];
     .pub-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--rule); }
     .pub-foot button {
       height: 32px; padding: 0 14px; font: 13px var(--body); color: var(--ink); cursor: pointer;
-      background: var(--band); border: 1px solid var(--rule); border-radius: 7px;
+      background: var(--band); border: 1px solid var(--rule);
     }
     .pub-foot button:hover { background: var(--hair); }
     .pub-foot button.go { background: #37538c; border-color: #47659f; color: #eef2fa; font-weight: 600; }
@@ -7350,22 +7393,22 @@ const ADMIN = REPO.split('/')[0];
     .pub.mv { width: min(460px, 100%); padding: 0; }
     .mv .mv-f {
       display: flex; align-items: center; margin: 0 22px; height: 36px; padding: 0 0 0 10px;
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; font: 14px var(--body); color: var(--muted);
+      background: var(--paper); border: 1px solid var(--rule); font: 14px var(--body); color: var(--muted);
     }
     .mv .mv-f:focus-within { border-color: var(--link); }
     .mv .mv-f input { margin: 0; height: 34px; padding: 0 10px 0 1px; border: 0; background: none; font-size: 14px; }
-    .mv-head { display: flex; gap: 8px; margin: 16px 22px 6px; font: 600 11px var(--body); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+    .mv-head { display: flex; gap: 8px; margin: 16px 22px 6px; font: 600 11px var(--body); color: var(--muted); }
     .mv-head span { color: var(--ink); }
-    .mv-list { max-height: 200px; overflow-y: auto; margin: 0 22px 16px; padding: 4px 0; border: 1px solid var(--hair); border-radius: 7px; font-size: 13px; }
+    .mv-list { max-height: 200px; overflow-y: auto; margin: 0 22px 16px; padding: 4px 0; border: 1px solid var(--hair); font-size: 13px; }
     .mv-list div { padding: 4px 12px; }
     .mv-list:empty { display: none; }
     /* Menu rows are text on the panel, not the browser's grey buttons. */
-    .drop-menu.list button { background: none; border: 0; color: var(--ink); border-radius: 5px; font: 13px var(--body); cursor: pointer; }
+    .drop-menu.list button { background: none; border: 0; color: var(--ink); font: 13px var(--body); cursor: pointer; }
     .drop-menu.list button:hover { background: var(--band); }
     .canvas-sub a { color: var(--link); }
 
     /* ---- editable surfaces ---- */
-    .ce { outline: none; border-radius: 2px; }
+    .ce { outline: none; }
     .ce { min-height: 1lh; }
     .ce:empty::before, .ce.blank::before { content: attr(data-ph); color: #6b7177; pointer-events: none; }
     .ce:focus { box-shadow: 0 0 0 2px rgb(100 133 209 / .35); }
@@ -7381,7 +7424,7 @@ const ADMIN = REPO.split('/')[0];
     input.path {
       display: block; width: 100%; margin: 4px 0; font: 11.5px/1.4 ui-monospace, monospace;
       padding: 4px 6px; color: var(--muted); background: var(--paper);
-      border: 1px solid var(--hair); border-radius: 2px;
+      border: 1px solid var(--hair);
     }
     input.path:focus { color: var(--ink); border-color: var(--link); outline: none; }
 
@@ -7394,7 +7437,7 @@ const ADMIN = REPO.split('/')[0];
     /* The sidebar heading is edited where it is read. Deliberately not .ce, which the
        body reader looks for; the placeholder and the focus ring are the same idea. */
     .ib-edit .ib-head [contenteditable] {
-      display: block; min-height: 1.2em; outline: none; border-radius: 2px;
+      display: block; min-height: 1.2em; outline: none;
     }
     .ib-edit .ib-head [contenteditable]:empty::before {
       content: attr(data-ph); color: #6b7177; font-style: normal;
@@ -7404,7 +7447,7 @@ const ADMIN = REPO.split('/')[0];
     .ib-edit .ib-pair td { width: 50%; vertical-align: top; }
     .ib-edit .ib-full { text-align: center; }
     /* ---- toolbar additions ---- */
-    .ed-tools button[disabled] { opacity: .35; cursor: default; }
+    .ed-tools > button[disabled], .ed-tools > .drop > button[disabled] { opacity: .35; cursor: default; }
     .ed-tools button[disabled]:hover { background: transparent; }
     .xs { font: 13px var(--body); }
     .xs sup, .xs sub { font-size: .72em; }
@@ -7415,24 +7458,12 @@ const ADMIN = REPO.split('/')[0];
     .sty-subsubsection { font: 700 13.5px var(--body); }
     .sty-list { font: 14px var(--body); }
     .sty-list::before { content: '\2022  '; color: var(--muted); }
-    /* The two ways to number, drawn as Google Docs draws them: a few lines each. */
-    .num-sub { display: none; min-width: 0; padding: 10px; gap: 10px; }
-    .ins-item.num-item:hover > .num-sub, .ins-item.num-item:focus-within > .num-sub { display: flex; }
-    .drop-menu.list .num-sub .num-tile {
-      display: flex; flex-direction: column; gap: 5px; width: 112px; height: auto;
-      padding: 10px 10px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper);
-    }
-    .num-tile:hover { border-color: var(--accent); }
-    .num-tile .nt { display: flex; align-items: center; gap: 6px; font: 11px/1 var(--body); color: var(--ink); }
-    .num-tile .nt::after { content: ''; flex: 1; height: 3px; border-radius: 2px; background: var(--rule); }
-    .num-tile .nt.l1 { padding-left: 16px; }
-    .num-tile .nt.l2 { padding-left: 34px; }
     .mp-queue { margin-bottom: 10px; }
     .mp-qrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .mp-qrow img { width: 34px; height: 26px; object-fit: cover; border: 1px solid var(--rule); border-radius: 3px; }
+    .mp-qrow img { width: 34px; height: 26px; object-fit: cover; border: 1px solid var(--rule); }
     .mp-qrow input {
       flex: 1; min-width: 0; font: 13px var(--body); padding: 5px 8px; color: var(--ink);
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 4px;
+      background: var(--paper); border: 1px solid var(--rule);
     }
     .mp-qrow input:focus { outline: none; border-color: var(--link); }
     .mp-qext { font: 11px ui-monospace, monospace; color: var(--muted); }
@@ -7445,7 +7476,9 @@ const ADMIN = REPO.split('/')[0];
     #insert-menu { max-width: calc(100vw - 24px); }
       /* A list of things to insert; each opens its own panel beside it on hover, so
        the menu is never every panel at once. */
-    .ins-menu { min-width: 150px; }
+    .ins-menu { width: 250px; }
+    .ins-rows:empty { display: none; }
+    .ins-menu.side :is([data-ins="table"], [data-ins="data-table"], .in-article) { display: none; }
     .ins-menu button:disabled { opacity: .4; cursor: default; background: none; }
     .ins-item { position: relative; }
     /* A data table sorts on the page by its header cells; here the arrows only say so. */
@@ -7454,16 +7487,10 @@ const ADMIN = REPO.split('/')[0];
       content: '\21C5'; position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
       font-size: 11px; color: var(--muted); pointer-events: none;
     }
-    .ins-item > button { display: flex; align-items: center; gap: 8px; }
-    .ins-arrow { margin-left: auto; color: var(--muted); }
-    .ins-item:hover > button, .ins-item:focus-within > button { background: var(--band); }
-    .ins-sub {
-      display: none; position: absolute; left: 100%; top: -5px; z-index: 31;
-      min-width: 232px; padding: 12px 14px;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 8px;
-      box-shadow: 0 10px 28px rgb(0 0 0 / .55);
-    }
-    .ins-item:hover > .ins-sub, .ins-item:focus-within > .ins-sub { display: block; }
+    .ins-item.open > button { background: var(--band); }
+    .ins-item.open > button .caret { transform: rotate(180deg); }
+    .ins-sub { display: none; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+    .ins-item.open > .ins-sub { display: block; }
     /* A label above its control, which is what stops the rows looking like a form
        printed by a machine. */
     .ins-f { display: block; font: 700 11px/1 var(--body); color: var(--muted); margin-bottom: 12px; }
@@ -7477,8 +7504,7 @@ const ADMIN = REPO.split('/')[0];
       padding: 12px 12px 6px; justify-content: center;
     }
     .tbl-cell {
-      width: 20px; height: 18px; border: 1px solid var(--rule);
-      border-radius: 2px; background: var(--paper); cursor: pointer;
+      width: 20px; height: 18px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer;
     }
     .tbl-cell.on { background: var(--link); border-color: var(--link); }
     .tbl-size { margin: 0; padding: 0 12px 12px; text-align: center; font-size: 12px; color: var(--muted); }
@@ -7487,19 +7513,19 @@ const ADMIN = REPO.split('/')[0];
     .f-with-btn input { flex: 1; min-width: 0; }
     .f-with-btn button {
       flex: none; font: 12px var(--body); color: var(--ink); background: var(--band);
-      border: 1px solid var(--rule); border-radius: 4px; padding: 0 10px; cursor: pointer;
+      border: 1px solid var(--rule); padding: 0 10px; cursor: pointer;
     }
     .f-with-btn button:hover { background: var(--hair); }
     .portal-note {
       border: 1px solid var(--rule); border-left: 4px solid var(--link);
-      background: var(--band); padding: 16px 20px; border-radius: 4px;
+      background: var(--band); padding: 16px 20px;
     }
     .portal-note p { font-size: 13.5px; line-height: 1.65; color: var(--muted); margin: 0 0 10px; }
     .portal-note p:last-child { margin: 14px 0 0; }
     .portal-note b { color: var(--ink); font-weight: 600; }
     .portal-note button {
       font: 12.5px var(--body); color: var(--ink); background: var(--paper);
-      border: 1px solid var(--rule); border-radius: 4px; padding: 6px 13px; cursor: pointer;
+      border: 1px solid var(--rule); padding: 6px 13px; cursor: pointer;
     }
     .portal-note button:hover:not(:disabled) { background: var(--lift); }
     .portal-note button:disabled { opacity: .45; cursor: default; }
@@ -7533,37 +7559,16 @@ const ADMIN = REPO.split('/')[0];
     .float-edit.float-right { float: right; margin-left: 20px; }
     .float-edit.float-left { float: left; margin-right: 20px; }
     .float-edit img { width: 100%; height: auto; display: block; }
-    .float-grip {
-      position: absolute; top: 34%; width: 12px; height: 34px; cursor: ew-resize;
-      background: var(--link); border-radius: 3px; opacity: 0; transition: opacity .12s;
-    }
-    .float-edit.float-right .float-grip { left: -6px; }
-    .float-edit.float-left .float-grip { right: -6px; }
-    .float-edit:hover .float-grip { opacity: .85; }
-    .float-bar {
-      position: absolute; top: 0; left: 0; z-index: 4;
-      display: flex; align-items: center; gap: 5px; padding: 5px;
-      opacity: 0; transition: opacity .12s;
-    }
-    .float-edit:hover .float-bar, .float-edit:focus-within .float-bar { opacity: 1; }
-    .float-edit > .ctl { top: 5px; right: 5px; left: auto; z-index: 6; }
-    .float-edit:hover > .ctl, .float-edit:focus-within > .ctl, .float-edit > .ctl:hover {
-      visibility: visible; opacity: 1;
-    }
-    /* The picture overlaps the blocks it floats past, so those blocks are hovered at
-       the same time and would raise their own controls in the gutter beside it. While
-       the pointer is on the picture, the picture's controls are the only ones. */
-    #body:has(.float-edit:hover) .blk > .ctl { visibility: hidden; opacity: 0; }
-    .float-bar button, .float-size {
-      font: 12px var(--body); color: var(--ink); background: var(--lift);
-      border: 1px solid var(--rule); border-radius: 4px; padding: 3px 9px;
-    }
-    .float-bar button { cursor: pointer; }
-    .float-bar button:hover { background: var(--band); }
+    /* The picture picked, and on a floating one the edge that sizes it. */
+    .picked > img, .picked > .fig-empty { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .float-grip { position: absolute; top: calc(50% - 20px); width: 12px; height: 40px; cursor: ew-resize; background: var(--accent); display: none; touch-action: none; }
+    .float-edit.float-right .float-grip { left: -7px; }
+    .float-edit.float-left .float-grip { right: -7px; }
+    .float-edit.picked .float-grip { display: block; }
     .ib-add { display: flex; gap: 4px; padding: 7px; border-top: 1px solid var(--hair); }
     .ib-add button {
       flex: 1; font: 11.5px var(--body); color: var(--muted); background: transparent;
-      border: 1px dashed var(--rule); border-radius: 3px; padding: 5px 4px; cursor: pointer;
+      border: 1px dashed var(--rule); padding: 5px 4px; cursor: pointer;
     }
     .ib-add button:hover { color: var(--ink); border-style: solid; background: var(--band); }
 
@@ -7595,7 +7600,7 @@ const ADMIN = REPO.split('/')[0];
     .blk-subsection.dated > .blk-dates {
       display: block; flex: none; width: 170px; padding: 3px 8px; text-align: right;
       font: 400 14px/1.3 var(--body); font-variant-numeric: tabular-nums; color: var(--ink);
-      background: transparent; border: 1px solid transparent; border-radius: 3px;
+      background: transparent; border: 1px solid transparent;
     }
     .blk-subsection.dated > .blk-dates::placeholder { color: #5c656e; }
     .blk-subsection.dated:hover > .blk-dates { border-color: var(--hair); }
@@ -7618,25 +7623,13 @@ const ADMIN = REPO.split('/')[0];
     .ce-list li[data-level="4"] { margin-left: 96px; list-style-type: circle; }
     .ce-list li[data-level="5"] { margin-left: 120px; list-style-type: square; }
 
-    #body { padding-left: 96px; margin-left: -96px; }
-    .blk-tag {
-      position: absolute; left: -96px; top: 1px; width: 76px; text-align: right;
-      font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .07em;
-      color: #5c656e; opacity: 0; pointer-events: none;
-    }
-    .blk:hover > .blk-tag, .blk:focus-within > .blk-tag { opacity: 1; }
-    /* The block being written in is marked by a rail down its left edge, in the
-       favicon's blue. A ring round the text would run under the sidebar, since a
-       paragraph's box goes on beneath a float while only its lines wrap. */
-    .blk:focus-within > .blk-tag { color: var(--accent); }
-    .blk:not(.blk-float):not(.blk-image):not(.blk-grid):focus-within::before {
-      content: ''; position: absolute; left: -11px; top: 2px; bottom: 2px;
-      width: 3px; border-radius: 2px; background: var(--accent);
-    }
-    .blk-section .ce:focus, .blk-subsection .ce:focus, .blk-subsubsection .ce:focus,
-    .blk-para .ce:focus, .blk-list .ce:focus { box-shadow: none; }
-    .grip { cursor: grab; touch-action: none; }
-    .grip svg { width: 10px; height: 16px; fill: currentColor; display: block; }
+    .blk .ce:focus { box-shadow: none; }
+    .ed-tbl td:focus-within, .ed-tbl th:focus-within { box-shadow: inset 0 0 0 1px var(--accent); }
+    /* What the open menu is about to act on. */
+    .blk.ctx-on { background: rgb(127 168 255 / .12);  }
+    #ib tr.ctx-on > * { background: rgb(127 168 255 / .16); }
+    #ib tr[data-kind]:focus-within { outline: 1px solid var(--accent); outline-offset: -1px; }
+    .ib-edit .ce:focus { box-shadow: none; }
     .dragging-blk, .dragging-blk * { cursor: grabbing !important; user-select: none; }
     .blk.dragging { opacity: .35; }
     /* Only what can be written in can be selected. A drag that began on the toolbar,
@@ -7645,54 +7638,14 @@ const ADMIN = REPO.split('/')[0];
     .ed [contenteditable="true"], .ed input, .ed textarea, .ed select { user-select: text; -webkit-user-select: text; }
     /* Blocks chosen whole, when a selection ran past the one it started in. */
     #body:focus { outline: none; }
-    .blk.chosen { background: rgb(127 168 255 / .16); box-shadow: 0 0 0 4px rgb(127 168 255 / .16); border-radius: 2px; }
+    .blk.chosen { background: rgb(127 168 255 / .16); box-shadow: 0 0 0 4px rgb(127 168 255 / .16); }
     .blk-float.chosen .float-edit { outline: 3px solid var(--accent); }
     .blk.chosen ::selection { background: transparent; }
     .drop-line {
-      position: fixed; z-index: 40; height: 3px; border-radius: 2px;
+      position: fixed; z-index: 40; height: 3px;
       background: var(--accent); pointer-events: none;
     }
 
-    /* Controls sit outside the content: in the gutter for blocks, beside the sidebar
-       for its rows. A transparent border bridges the visual gap so the pointer can
-       travel from the content to the buttons without the cluster vanishing. */
-    .ctl {
-      position: absolute; z-index: 5; display: flex; gap: 2px;
-      padding: 2px; background: var(--lift); border: 1px solid var(--rule); border-radius: 5px;
-      background-clip: padding-box;
-      visibility: hidden; opacity: 0; transition: opacity .1s;
-    }
-    .blk > .ctl { top: 18px; right: 100%; left: auto; border-right: 9px solid transparent; }
-    /* Beside a body block the controls stand bare under the label, one above the other. */
-    .blk:not(.blk-float) > .ctl {
-      right: calc(100% + 20px); flex-direction: column; align-items: center; gap: 2px;
-      padding: 0; background: none; border: 0;
-    }
-    .blk:not(.blk-float) > .ctl button { width: 24px; height: 22px; }
-    /* The gutter beside a block belongs to it, so the pointer can cross from the text
-       to the label and the controls without the block losing its hover on the way. */
-    .blk:not(.blk-float)::after {
-      content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: 96px;
-    }
-    /* One block's chrome at a time. A heading is shorter than its controls, which hang
-       down beside the paragraph under it, so while another block is hovered the one
-       being typed in keeps only its rail. */
-    #body:has(> .blk:hover) > .blk:not(:hover) > :is(.ctl, .blk-tag) { visibility: hidden; opacity: 0; }
-    .blk:hover > .ctl, .blk:focus-within > .ctl, .blk > .ctl:hover,
-    .ib-edit tr:hover .ctl, .ib-edit tr:focus-within .ctl, .ib-edit .ctl:hover {
-      visibility: visible; opacity: 1;
-    }
-    .ctl button {
-      font: 11px/1 var(--body); color: var(--muted);
-      background: none; border: 0; padding: 3px 5px; cursor: pointer; border-radius: 3px;
-      display: flex; align-items: center; justify-content: center; min-width: 18px; min-height: 18px;
-    }
-    .ctl button:hover { color: var(--ink); background: var(--band); }
-    /* A nested list's guide-lines switch, when the lines are left out; both switches
-       stay hidden until a line in the row is nested. */
-    .ctl button.off { opacity: .4; }
-    .ctl button.on { color: var(--link); }
-    .ctl button[hidden] { display: none; }
     /* A sidebar cell with nothing in it yet still says what it is for. */
     .ib-edit .ce.outline:has(> div:only-child > br:only-child)::before {
       content: attr(data-ph); color: #6b7177; pointer-events: none; position: absolute;
@@ -7730,35 +7683,9 @@ const ADMIN = REPO.split('/')[0];
     .ib-edit .ce.outline.bare > div { background-image: none !important; }
     .ib-edit .ce.outline.bare > div::before, .ib-edit .ce.outline.bare > div::after { content: none; }
 
-    /* ---- sidebar rail: its own controls, outside the box ---- */
-    .ib-edit .ctl {
-      left: 100%; right: auto; top: 1px;
-      flex-direction: column; width: 33px; padding: 3px;
-      border-left: 9px solid transparent;
-    }
-    .ib-edit .ctl button { padding: 3px 0; width: 100%; }
-    /* Only shown while the sidebar has no rows to hover. */
-    .ib-add { padding: 7px; border-top: 1px solid var(--hair); }
+    /* Only shown while the sidebar has no rows. */
     .ib-edit:has(tr[data-kind]) .ib-add { display: none; }
-    .ib-add button {
-      width: 100%; font: 11.5px var(--body); color: var(--muted); background: transparent;
-      border: 1px dashed var(--rule); border-radius: 5px; padding: 6px 4px; cursor: pointer;
-    }
-    .ib-add button:hover { color: var(--ink); border-style: solid; background: var(--band); }
 
-    .ctl-add { position: relative; width: 100%; }
-    .ctl-menu {
-      right: calc(100% + 6px); left: auto; top: -4px; min-width: 116px;
-    }
-    .ctl-menu button { height: 30px; padding: 0 10px; justify-content: flex-start; }
-
-    @media (max-width: 1260px) {
-      /* Not enough room beside the sidebar, so the controls go back inside it. */
-      .ib-edit .ctl { left: auto; right: 2px; flex-direction: row; width: auto; }
-      .ctl-menu { right: auto; left: calc(100% + 6px); }
-    }
-
-    /* ---- figures ---- */
     .blk figure { margin: 16px 0; }
     .blk figure img { max-width: 100%; display: block; }
     .blk .cap { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -7768,33 +7695,16 @@ const ADMIN = REPO.split('/')[0];
     .blk figure img { cursor: pointer; }
     .fig-empty {
       width: 100%; height: 76px; font: 11.5px var(--body); color: var(--muted);
-      background: transparent; border: 1px dashed var(--rule); border-radius: 4px; cursor: pointer;
+      background: transparent; border: 1px dashed var(--rule); cursor: pointer;
     }
     .fig-empty:hover { color: var(--ink); border-style: solid; }
     .fig-empty[hidden] { display: none; }
-    .fig-tools {
-      position: absolute; top: 3px; right: 3px; z-index: 7; display: flex; gap: 3px;
-      opacity: 0; transition: opacity .12s;
-    }
-    /* A floating picture already carries the move and remove cluster in that corner,
-       so these sit under it rather than beneath it. */
-    .float-edit > .fig-tools { top: 36px; right: 5px; }
-    /* Replacing the block leaves the pointer over an element that was never entered,
-       so :hover does not apply until it moves. Hold the cluster open until it does. */
-    .fig-tools.stay { opacity: 1; }
-    .fig-tools button {
-      font: 11px/1 var(--body); color: var(--muted); background: var(--lift);
-      border: 1px solid var(--rule); border-radius: 3px; padding: 3px 6px; cursor: pointer;
-    }
-    .fig-tools button:hover { color: var(--ink); background: var(--band); }
-    .blk figure:hover .fig-tools, .blk figure:focus-within .fig-tools { opacity: 1; }
     /* The sidebar's picture cell behaves like a figure: hidden path, corner button. */
     .ib-media { position: relative; }
     .ib-media[data-slots="2"] > .ib-slots { display: flex; gap: 8px; align-items: flex-end; }
     .ib-slot { position: relative; flex: 1; min-width: 0; }
     .ib-media input.path { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
     .ib-media .fig-empty { height: 60px; }
-    .ib-slot:hover .fig-tools, .ib-slot:focus-within .fig-tools { opacity: 1; }
     /* A sidebar picture is dragged by itself; the blue bar shows where it would land. */
     .ib-slot img[draggable="true"] { cursor: grab; }
     .ib-slot.dragging { opacity: .35; }
@@ -7802,11 +7712,6 @@ const ADMIN = REPO.split('/')[0];
     .ib-slot.drop-after { box-shadow: 3px 0 0 var(--link); }
     #ib tr.drop-above > td, #ib tr.drop-above > th { box-shadow: inset 0 3px 0 var(--link); }
     #ib tr.drop-below > td, #ib tr.drop-below > th { box-shadow: inset 0 -3px 0 var(--link); }
-    .sub-add {
-      font: 12px var(--body); color: var(--muted); background: transparent;
-      border: 1px dashed var(--rule); border-radius: 3px; padding: 5px 12px; cursor: pointer;
-    }
-    .sub-add:hover { color: var(--ink); border-style: solid; }
 
     /* ---- tables ---- */
     .tbl-wrap { margin: 16px 0; overflow-x: auto; max-width: 100%; min-width: 0; }
@@ -7837,7 +7742,7 @@ const ADMIN = REPO.split('/')[0];
       justify-content: center; background: rgba(0, 0, 0, .55); padding: 20px;
     }
     .pub {
-      width: min(520px, 100%); padding: 22px 24px; border-radius: 10px;
+      width: min(520px, 100%); padding: 22px 24px;
       background: var(--lift); border: 1px solid var(--rule);
     }
     .pub h2 { font: 400 21px/1.3 var(--display); margin: 0 0 10px; }
@@ -7845,7 +7750,7 @@ const ADMIN = REPO.split('/')[0];
     .pub input {
       display: block; box-sizing: border-box; width: 100%; margin-top: 5px;
       font: 13.5px var(--body); padding: 8px 9px; color: var(--ink);
-      background: var(--paper); border: 1px solid var(--rule); border-radius: 5px;
+      background: var(--paper); border: 1px solid var(--rule);
     }
     .pub input:focus { outline: none; border-color: var(--link); }
     .pub-note { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 10px 0 0; }
@@ -7858,11 +7763,11 @@ const ADMIN = REPO.split('/')[0];
     .cart-list { margin: 12px 0 4px; max-height: 260px; overflow-y: auto; }
     .cart-row {
       display: flex; align-items: center; gap: 9px; padding: 8px 10px; margin-bottom: 6px;
-      background: var(--band); border: 1px solid var(--rule); border-radius: 6px;
+      background: var(--band); border: 1px solid var(--rule);
     }
     .cart-tag {
-      flex: none; font: 10px var(--body); text-transform: uppercase; letter-spacing: .05em;
-      color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 6px;
+      flex: none; font: 10px var(--body);
+      color: var(--muted); border: 1px solid var(--rule); padding: 2px 6px;
     }
     .cart-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .cart-name b { font: 600 13px var(--body); color: var(--ink); }
@@ -7870,13 +7775,13 @@ const ADMIN = REPO.split('/')[0];
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cart-row button {
       flex: none; font: 11.5px var(--body); color: var(--muted); background: var(--paper);
-      border: 1px solid var(--rule); border-radius: 4px; padding: 4px 9px; cursor: pointer;
+      border: 1px solid var(--rule); padding: 4px 9px; cursor: pointer;
     }
     .cart-row button:hover { color: var(--ink); background: var(--lift); }
     .cart-n {
       display: inline-block; min-width: 16px; padding: 0 4px; margin-left: 5px;
       font: 10.5px var(--body); line-height: 16px; text-align: center; color: var(--ink);
-      background: var(--band); border: 1px solid var(--rule); border-radius: 8px;
+      background: var(--band); border: 1px solid var(--rule);
     }
     .pub-help { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
     .pub-help summary { font: 12.5px var(--body); color: var(--link); cursor: pointer; }
@@ -7887,7 +7792,7 @@ const ADMIN = REPO.split('/')[0];
     .pub-row .spacer { flex: 1; }
     .pub-row button {
       font: 12.5px var(--body); color: var(--ink); background: var(--paper);
-      border: 1px solid var(--rule); border-radius: 5px; padding: 7px 14px; cursor: pointer;
+      border: 1px solid var(--rule); padding: 7px 14px; cursor: pointer;
     }
     .pub-row button:hover { background: var(--band); }
     .pub-row button.primary { background: #2f6b46; border-color: #2f6b46; color: #fff; }
@@ -7898,7 +7803,7 @@ const ADMIN = REPO.split('/')[0];
     .link-pop {
       position: fixed; z-index: 60; width: min(340px, calc(100vw - 24px)); padding: 10px;
       max-height: min(80vh, 560px); overflow-y: auto;
-      background: var(--lift); border: 1px solid var(--rule); border-radius: 9px;
+      background: var(--lift); border: 1px solid var(--rule);
       box-shadow: 0 12px 32px rgb(0 0 0 / .6);
     }
     .link-pop[hidden] { display: none; }
@@ -7906,18 +7811,18 @@ const ADMIN = REPO.split('/')[0];
     .lp-row svg { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
     .lp-row input {
       flex: 1; min-width: 0; height: 32px; padding: 0 9px; font: 13.5px var(--body);
-      color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
     }
     .lp-row input:focus { outline: none; border-color: var(--link); }
     #lp-apply {
       height: 32px; padding: 0 14px; font: 13px var(--body); font-weight: 600; color: #f2f7f3;
-      background: #3d6b53; border: 1px solid #4a7d62; border-radius: 6px; cursor: pointer;
+      background: #3d6b53; border: 1px solid #4a7d62; cursor: pointer;
     }
     #lp-apply:hover { background: #48795f; }
     .lp-list { max-height: 210px; overflow-y: auto; }
     .lp-hit {
       display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left;
-      padding: 6px 8px; background: none; border: 0; border-radius: 6px; cursor: pointer;
+      padding: 6px 8px; background: none; border: 0; cursor: pointer;
     }
     .lp-hit:hover { background: var(--band); }
     .lp-title { font-size: 13px; color: var(--ink); }
@@ -7926,7 +7831,7 @@ const ADMIN = REPO.split('/')[0];
     .lp-empty { font-size: 12px; color: var(--muted); margin: 0; padding: 8px; }
     .lp-remove {
       width: 100%; margin-top: 6px; height: 30px; font: 12.5px var(--body); color: var(--link-new);
-      background: transparent; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer;
+      background: transparent; border: 1px solid var(--rule); cursor: pointer;
     }
     .lp-remove:hover { background: var(--band); }
     .lp-remove[hidden] { display: none; }
@@ -7939,43 +7844,35 @@ const ADMIN = REPO.split('/')[0];
     }
     .ed-source[hidden] { display: none; }
     .src-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 13px; }
-    .src-head button { font: 12px var(--body); color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; cursor: pointer; }
+    .src-head button { font: 12px var(--body); color: var(--muted); background: none; border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; }
     #preview { flex: 1; overflow: auto; margin: 0; padding: 14px; font-size: 12px; line-height: 1.55; color: #cfd6db; background: #0b0e11; }
 
     .ed-rail.collapsed .toc-list { display: none; }
 
-    /* ---- narrow: controls join the flow instead of floating beside the content ---- */
-    @media (max-width: 1000px) {
-      .blk > .ctl {
-        position: static; display: none; width: max-content;
-        margin-top: 6px; border-right-width: 1px;
-      }
-      .blk:hover > .ctl, .blk:focus-within > .ctl, .blk > .ctl:hover {
-        display: flex; visibility: visible; opacity: 1;
-      }
-      .blk:not(.blk-float) > .ctl { flex-direction: row; }
-      .ib-edit .ctl {
-        position: static; left: auto; right: auto; top: auto; display: none;
-        flex-direction: row; width: max-content; margin-top: 6px; border-left-width: 1px;
-      }
-      .ib-edit tr:hover .ctl, .ib-edit tr:focus-within .ctl, .ib-edit .ctl:hover {
-        display: flex; visibility: visible; opacity: 1;
-      }
-      .ib-edit .ctl button { width: auto; min-width: 26px; }
-      .ctl-add { width: auto; }
-      .ctl-menu { left: 0; right: auto; top: calc(100% + 4px); }
-    }
-
     /* ---- phone: the toolbar menus span the toolbar rather than overflowing ---- */
     @media (max-width: 700px) {
-      .ed-tools { gap: 3px; padding: 5px; margin: 8px 10px; }
-      .ed-tools .div { margin: 0 3px; }
-      .ed-tools > button, .ed-tools > .drop > button { padding: 0 8px; }
+      /* Two rows: the page's own above, what is being written below. */
+      .ed-tools { flex-wrap: wrap; }
+      .ed-tools > * { order: 1; }
+      .ed-tools > .ctx, .ed-tools > .txt, .ed-tools > .med { order: 3; }
+      .ed-tools::before { content: ''; order: 2; flex: 0 0 100%; height: 1px; background: var(--hair); }
+      .ed-tools > .ctx { flex: 1; }
+      .ed-tools .ctx > button { width: 100%; }
       .ed-tools .drop { position: static; }
-      .ed-tools .drop-menu { left: 8px; right: 8px; width: auto; min-width: 0; }
-      .ed-tools .drop-menu.wide { width: auto; }
+      .ed-tools .drop-menu { left: 0; right: 0; width: auto; min-width: 0; top: 100%; }
+      .ed-tools .med .t, .ed-tools .draft-state { display: none; }
+      .findbar { left: 0; right: 0; width: auto; }
+      #canvas-title { font-size: 27px; }
+      .ed-tabs { overflow-x: auto; }
+      .page-props { grid-template-columns: 92px minmax(0, 1fr); }
       .save-group { flex: 1; min-width: 0; }
       .save-group input { width: 100%; min-width: 0; }
+    }
+
+    /* As the page does it: too narrow to wrap text beside a picture. */
+    @media (max-width: 860px) {
+      .float-edit.float-right, .float-edit.float-left { float: none; width: auto !important; margin: 16px 0; }
+      .float-edit.picked .float-grip { display: none; }
     }
 
     /* ---- short viewports (landscape phones) keep nothing pinned ---- */
@@ -7988,26 +7885,26 @@ const ADMIN = REPO.split('/')[0];
 
     /* ---- touch: no hover, so targets grow and focus does the revealing ---- */
     @media (hover: none) {
-      .ed-tools button { height: 36px; min-width: 36px; }
-      .ed-tools select, .ed-tools input { height: 36px; }
-      .ctl button { min-width: 30px; min-height: 30px; padding: 5px 8px; }
+      .ed-tools > button, .ed-tools > .drop > button { height: 44px; min-width: 44px; }
+      .drop-menu.list button { min-height: 44px; }
+      .drop-menu kbd { display: none; }
+      .tbl-pick { grid-template-columns: repeat(8, 26px); }
+      .tbl-cell { width: 26px; height: 26px; }
+      .float-grip { width: 22px; }
+      /* Under 16px, an iPhone zooms the page on every tap into a field. */
+      .ed input, .ed select, .ed textarea { font-size: 16px !important; }
       .mp-icon { padding: 9px 6px; }
-      .drop-menu.list button, .ctl-menu button { height: 38px; }
       .ib-add button { padding: 10px 4px; }
     }
 
     @media (max-width: 1000px) {
-      .ed-tools, .ed-settings { margin-left: 14px; margin-right: 14px; }
-      .ed-main { flex-direction: column; align-items: stretch; padding: 0 14px; gap: 0; }
+      .ed-main { flex-direction: column; align-items: stretch; padding: 0 14px; }
       .ed, .ed-canvas, .ed-rail { min-width: 0; max-width: 100%; }
-      .ed-rail { position: static; width: 100%; max-height: none; padding-top: 10px; }
+      .ed-rail { position: static; width: 100%; max-height: none; padding: 12px 0 0; }
       .ed-rail .toc-list { max-height: 40vh; overflow-y: auto; }
       .ed-canvas { padding: 14px 0; max-width: none; width: 100%; }
       .drop-menu.wide { width: min(420px, calc(100vw - 28px)); }
       .ed-settings { grid-template-columns: 1fr; }
-      #body { padding-left: 0; margin-left: 0; }
-      .blk-tag { display: none; }
-      .blk:not(.blk-float)::after { content: none; }
       .ed-source { width: 100%; }
     }
   </style>
