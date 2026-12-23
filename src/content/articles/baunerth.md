@@ -56,7 +56,7 @@ infobox:
       - "0.1% trace gases"
 ---
 
-**Baunerth** is the fourth and largest planet in the Ignis system, orbiting the Ignian Barycenter every 1,487.31 days at a distance of 2.55 AU. Baunerth is a gas giant with a mean radius of 74,250 kilometers and a mass approximately 1,050 times that of Avium. The atmosphere contains white water clouds and giant spiral storms with clear eyes that appear blue driven by internal heat with a flux approximately 15 times that absorbed from Ignis Prime.
+**Baunerth** is the fourth and largest planet in the Ignis system, orbiting the Ignian Barycenter every 1,487.31 days at a distance of 2.55 AU. Baunerth is a gas giant with a mean radius of 74,250 kilometers and a mass approximately 1,050 times that of Avium. The atmosphere contains white water clouds and giant spiral storms with clear eyes that appear blue. The spiral storms are driven by internal heat with a flux approximately 15 times that absorbed from Ignis Prime.
 
 Baunerth formed approximately 790 million years ago. The planet has 124 known natural satellites, of which the four largest are the Avellinian moons. Baunerth is the brightest planet in the night sky of Avium.
 
