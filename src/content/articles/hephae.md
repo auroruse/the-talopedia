@@ -57,7 +57,7 @@ infobox:
       - "1% magnesium"
 ---
 
-**Hephae** is the innermost and smallest planet in the Ignis system. The planet orbits the Ignian Barycenter every 91.64 days at a distance of 0.3978 AU. Hephae has a mean radius of 2,869 kilometers, approximately 45% that of Avium, and no substantial atmosphere. The crust is composed of solidified magmatic foam and contains a network of interconnected caverns. These caverns are exposed in the walls of the Hadean Basin, an impact basin that covers 9% of the surface. The slow rotation of Hephae and the orbital motion of Ignis Prime produce multiple sunrises and sunsets in each solar day.
+**Hephae** is the innermost planet in the Ignis system. The planet orbits the Ignian Barycenter every 91.64 days at a distance of 0.3978 AU. Hephae has a mean radius of 2,869 kilometers, approximately 45% that of Avium, and no substantial atmosphere. The crust is composed of solidified magmatic foam and contains a network of interconnected caverns. These caverns are exposed in the walls of the Hadean Basin, an impact basin that covers 9% of the surface. The slow rotation of Hephae and the orbital motion of Ignis Prime produce multiple sunrises and sunsets in each solar day.
 
 Hephae formed approximately 790 million years ago and is geologically inactive. The planet is expected to be ejected from the Ignis system after Ignis Prime begins transferring mass to Umbra Magna in approximately 700 million years.
 
