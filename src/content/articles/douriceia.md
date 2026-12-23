@@ -7,8 +7,12 @@ nation: marskapia
 infobox:
   - { image: "https://i.ibb.co/1tPYW8bK/Douriceia.png", caption: "Flag" }
   - { image: "https://i.ibb.co/QvfCdkwP/23-Sem-Titulo-20261216125123.png", caption: "Coat of Arms" }
-  - { image: "https://i.ibb.co/6xHLy2R/douri.png", caption: "" }
+  - { image: "https://i.ibb.co/6xHLy2R/douri.png", caption: "Location of Douriceia" }
   - { section: "Geography" }
+  - label: "Motto"
+    value:
+      - "*Pra monloialitate, tot cadirei pa sant monspada*"
+      - "\"For my loyalty, all will faill for my holy sword\""
   - { label: "Country", value: "[[marskapia]]" }
   - { label: "Capital", value: "Buena Vista" }
   - { label: "Largest City", value: "Douriceia" }
