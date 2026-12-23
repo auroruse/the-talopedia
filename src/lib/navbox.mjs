@@ -11,7 +11,8 @@ import { TABLE_NOTE, nationTable } from './map-data.mjs';
  */
 function entry(raw) {
   const s = String(raw);
-  if (s.startsWith('[[') || s.startsWith(':') || s.startsWith('**')) return s;
+  // An address off the site, [Name](https://…), is a link already, as is an explicit [[link]].
+  if (s.startsWith('[') || s.startsWith(':') || s.startsWith('**')) return s;
   const n = nation(s);
   if (!n) return `[[${s}]]`;
   // Always the registry's short name: an overview article is titled with the

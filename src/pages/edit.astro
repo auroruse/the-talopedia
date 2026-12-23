@@ -589,7 +589,8 @@ const ADMIN = REPO.split('/')[0];
         .replace(/:(up|down)(?![A-Za-z])/g, (_, k) => tokenHtml(k))
         .replace(/\[\[([^\]|]+?)\|([^\]]+?)\]\]/g, (_, s, d) => `<a href="#" data-slug="${s}">${d}</a>`)
         .replace(/\[\[([^\]|]+?)\]\]/g, (_, s) => `<a href="#" data-slug="${s}">${displayOf(s)}</a>`)
-        .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2">$1</a>')
+        // An address may hold brackets of its own: Wu_River_(Yangtze_tributary).
+        .replace(/\[([^\]]+)\]\((https?:(?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))+|https?:[^)]+)\)/g, '<a href="$2">$1</a>')
         .replace(/&lt;(sup|sub|small)&gt;([\s\S]*?)&lt;\/\1&gt;/g, '<$1>$2</$1>'));
     }
 
@@ -629,11 +630,24 @@ const ADMIN = REPO.split('/')[0];
         else if (tag === 'a') {
           const slug = n.dataset.slug;
           if (slug) out += displayOf(slug) === inner ? `[[${slug}]]` : `[[${slug}|${inner}]]`;
-          else out += `[${inner}](${n.getAttribute('href')})`;
+          else out += `[${inner}](${addressOf(n)})`;
         } else if (tag === 'div' || tag === 'p') out += (out && !out.endsWith(br) ? br : '') + inner;
         else out += inner;
       }
       return out;
+    }
+
+    /**
+     * A link's address with its brackets in pairs, which is the only way markdown can tell
+     * where it ends. One left open is closed, unless the text after the link closes it.
+     */
+    function addressOf(a) {
+      const href = a.getAttribute('href') || '';
+      const count = (c) => href.split(c).length - 1;
+      const open = count('(') - count(')');
+      if (open < 0) return href.replace(/\(/g, '%28').replace(/\)/g, '%29');
+      const after = a.nextSibling?.nodeType === 3 ? a.nextSibling.nodeValue.match(/^\)*/)[0].length : 0;
+      return href + ')'.repeat(Math.max(0, open - after));
     }
 
     /**
@@ -4746,7 +4760,7 @@ const ADMIN = REPO.split('/')[0];
     }
 
     function applyLink() {
-      const target = lpTarget.value.trim();
+      const target = lpTarget.value.trim().replace(/^(https?:.*)$/i, (u) => u.replace(/\s/g, '%20'));
       if (!target) { lpTarget.focus(); return; }
       const external = /^https?:/i.test(target);
       const slug = external ? target : slugify(target);

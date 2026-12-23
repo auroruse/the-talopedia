@@ -23,7 +23,7 @@ export function plain(v) {
   return String(v || '')
     .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?\|([^\]]+)\]\]/g, '$2')
     .replace(/\[\[([^\]|#]+)[^\]]*\]\]/g, (_, s) => titleFor(s.trim()))
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\((?:[^()]|\([^()]*\))+\)/g, '$1')
     .replace(/:date\[(\d{4})[^\]]*\]/g, '$1')
     .replace(/:(?:img|icon|flag)\[[^\]]*\]/g, '')
     .replace(/:(?:up|down)\d*/g, '')

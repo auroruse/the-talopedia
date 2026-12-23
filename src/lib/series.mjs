@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { navbox, nation, exists, titleFor, url } from './registry.mjs';
-import { asset, esc } from './inline.mjs';
+import { asset, esc, renderInline } from './inline.mjs';
 import { depthOf } from './navbox.mjs';
 
 /**
@@ -9,8 +9,11 @@ import { depthOf } from './navbox.mjs';
  * series sidebar, and steps to the article before and after it.
  */
 
-/** A navbox entry, "slug", "slug|Name" or "[[slug|Name]]", as a slug and what to call it. */
+/** A navbox entry, "slug", "slug|Name" or "[[slug|Name]]", as a slug and what to call it.
+    One that links off the site, "[Name](https://…)", has no page here: it is kept as written. */
 const entry = (raw) => {
+  const text = String(raw).trim();
+  if (/^\[[^\[]/.test(text)) return { slug: '', name: '', out: text, depth: depthOf(raw) };
   const [slug, name] = String(raw).trim().replace(/^\[\[|\]\]$/g, '').split('|');
   return { slug: slug.trim(), name: (name || '').trim() || titleFor(slug.trim()), depth: depthOf(raw) };
 };
@@ -57,7 +60,7 @@ export function seriesHtml(s, here, steps = false) {
   const home = s.portal ? url(`/portal/${s.id}`) : url(`/${s.id}`);
   const periods = s.periods.map((p, i) => `<details class="hs-period"${i === s.at ? ' open' : ''}>`
     + `<summary><span class="hs-label">${esc(p.label)}</span>${p.dates ? `<span class="hs-dates">${esc(p.dates)}</span>` : ''}</summary>`
-    + '<ul>' + p.items.map((it) => (it.depth ? `<li class="hs-sub" style="--d:${it.depth}">` : '<li>') + (it.slug === here ? `<b>${esc(it.name)}</b>`
+    + '<ul>' + p.items.map((it) => (it.depth ? `<li class="hs-sub" style="--d:${it.depth}">` : '<li>') + (it.out ? renderInline(it.out) : it.slug === here ? `<b>${esc(it.name)}</b>`
       : `<a class="wl${exists(it.slug) ? '' : ' new'}" href="${url('/' + it.slug)}">${esc(it.name)}</a>`) + '</li>').join('')
     + '</ul></details>').join('');
   return '<aside class="series"><div class="hs-head"><span>Part of a series on the</span>'

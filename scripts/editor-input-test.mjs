@@ -306,6 +306,10 @@ async function set({ p, openText, md, whole, reopened, faults, caret }) {
   }, 'see [[nichirin]] now');
   await steps('a link put in a list item', '- see', async () => { await hit('.ed-list .ce', 0, 'right'); await p.key('ArrowRight'); await p.type(' '); await p.key('k', { meta: true }); await p.type('shivon'); await hit('#lp-text'); await p.type('x'); await p.key('Enter'); }, '- see [[shivon|x]]');
   await steps('a link put in a table cell', '| A | B |\n| --- | --- |\n| c | d |', async () => { await p.click(...await at('.ed-tbl .ce', 2), { count: 2 }); await p.key('k', { meta: true }); await p.type('shivon'); await p.key('Enter'); }, '<table>\n<tr><th>A</th><th>B</th></tr>\n<tr><td>[[shivon|c]]</td><td>d</td></tr>\n</table>');
+  const WU = '[Wu](https://en.wikipedia.org/wiki/Wu_River_(Yangtze_tributary))';
+  await steps('a link to an address with brackets opens whole', `the ${WU} river`, async () => { const t = await p.eval(() => document.querySelector('#body .ce').textContent); if (t !== 'the Wu river') throw new Error(t); await hit('.blk-para .ce', 0, 'right'); await p.type('s'); }, `the ${WU} rivers`);
+  await steps('and one put on with the link box', 'Wu river', async () => { await p.click(...await at('.blk-para .ce', 0), { count: 2 }); await p.key('k', { meta: true }); await p.eval(() => document.execCommand('insertText', false, 'https://en.wikipedia.org/wiki/Wu_River_(Yangtze_tributary)')); await p.key('Enter'); }, `${WU} river`);
+  await steps('and one missing its last bracket is given it', `the ${WU.slice(0, -1)} river`, async () => { await hit('.blk-para .ce', 0, 'right'); await p.type('s'); }, `the ${WU} rivers`);
   await steps('a link taken off', 'see [[nichirin|the realm]]', async () => { await hit('.blk-para a', 0, 'mid'); await hit('[data-cmd="link"]'); await hit('#lp-remove'); }, 'see the realm');
 
   // Tables.

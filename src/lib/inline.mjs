@@ -40,8 +40,9 @@ export function link(slug, display) {
 // Custom syntax shared by article bodies, infobox values, navboxes and tables.
 const CUSTOM = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]|:(icon|flag|img|date)\[([^\]]+?)\]|:(up|down)(?![A-Za-z])/g;
 // Plus the two marks and the one link form the editor can produce, for strings
-// that never pass through the markdown pipeline (infobox values, navbox labels).
-const MARKS = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+// that never pass through the markdown pipeline (infobox values, navbox labels). An
+// address may hold brackets of its own, as Wikipedia's do: Wu_River_(Yangtze_tributary).
+const MARKS = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))+|https?:\/\/[^)]+)\)/g;
 
 /**
  * A date, written the one way the manual allows, and optionally what it works out to

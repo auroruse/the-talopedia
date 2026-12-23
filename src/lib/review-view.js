@@ -17,7 +17,7 @@ export const el = (tag, cls, ...kids) => {
 const squash = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
 /* ---------- a line of writing, as words that carry their marks ---------- */
-const INLINE = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]|:(icon|flag|img|date)\[([^\]]+?)\]|:(up|down)(?![A-Za-z])|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\((https?:[^)\s]+)\)|<(sup|sub|small|b|strong|i|em)>([\s\S]*?)<\/\10>|<br\s*\/?>/g;
+const INLINE = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]|:(icon|flag|img|date)\[([^\]]+?)\]|:(up|down)(?![A-Za-z])|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\((https?:(?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))+|https?:[^)\s]+)\)|<(sup|sub|small|b|strong|i|em)>([\s\S]*?)<\/\10>|<br\s*\/?>/g;
 /** Markdown and the site's own marks as a flat list: words, breaks and pictures. `site` names pages and finds pictures. */
 export function atoms(md, site, on = {}) {
   const out = [];
