@@ -31,8 +31,12 @@ export function icon(slug) {
 }
 
 export function link(slug, display) {
+  return linkHtml(slug, esc(display || titleFor(slug)));
+}
+
+/** The same, for words that are already HTML. */
+export function linkHtml(slug, text) {
   const href = hrefOf(slug);
-  const text = esc(display || titleFor(slug));
   const missing = !exists(slug) ? ' new' : '';
   return `<a class="wl${missing}" href="${esc(href)}">${text}</a>`;
 }
@@ -118,8 +122,12 @@ function custom(m, defer = false) {
   return '';
 }
 
+// The markdown pass writes an apostrophe as &#x27; and an ampersand as &#x26;, so the
+// numbered forms count too. One pass, so nothing is decoded twice.
+const NAMED = { quot: '"', apos: "'", gt: '>', lt: '<', amp: '&' };
 export const unesc = (s) =>
-  s.replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  s.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|(quot|apos|gt|lt|amp));/gi, (_, hex, dec, name) =>
+    name ? NAMED[name.toLowerCase()] : String.fromCodePoint(parseInt(hex || dec, hex ? 16 : 10)));
 
 /** Render a frontmatter/YAML string: custom syntax plus bold, italic and external links. */
 export function renderInline(str) {

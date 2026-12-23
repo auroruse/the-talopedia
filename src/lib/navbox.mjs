@@ -1,5 +1,5 @@
 import { navbox as read, nation, url } from './registry.mjs';
-import { renderInline, esc, unesc, link, icon, CUSTOM, custom } from './inline.mjs';
+import { renderInline, esc, unesc, link, linkHtml, icon, CUSTOM, custom } from './inline.mjs';
 import { keyOf } from './sort-key.mjs';
 import { colourOf, inkOn } from './flag-colour.mjs';
 import { TABLE_NOTE, nationTable } from './map-data.mjs';
@@ -102,6 +102,10 @@ export function resolveHtml(html = '') {
     .replace(/<a data-wl="([^"]+)"(?: data-d="([^"]*)")?><\/a>/g,
       (_, slug, d) => link(unesc(slug), d === undefined ? undefined : unesc(d)))
     .replace(/<i data-ico="([^"]+)"><\/i>/g, (_, slug) => icon(unesc(slug)))
+    // A link whose words are in italics or bold, [[slug|*words*]]: the markdown parser
+    // has already turned the marks into tags, so the words go in as the HTML they are.
+    .replace(/\[\[([^\]\[|<>]+)\|((?:[^\]\[<>]|<\/?(?:em|strong|del|sup|sub|code)>)+)\]\]/g,
+      (_, slug, words) => linkHtml(unesc(slug.trim()), words.trim()))
     // A raw <table> or <figcaption> written into the markdown is an HTML block, and
     // the markdown parser never looks inside one, so any [[link]] or :img[] in there
     // would print as itself. Nothing that came through the parser still carries this
