@@ -20,6 +20,7 @@ jobs:
       - name: Tell Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           ARTICLE: ${{ inputs.article }}
           RUN: ${{ github.event.workflow_run.id }}
