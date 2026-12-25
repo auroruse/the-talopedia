@@ -11,8 +11,8 @@ infobox:
   - { section: "Geography" }
   - label: "Motto"
     value:
-      - "*Pra monloialitate, tot cadirei pa sant monspada*"
-      - "\"For my loyalty, all will faill for my holy sword\""
+      - "*Pra monloialitate, tot cadirei pra monsantspada*"
+      - "\"For my loyalty, all will fail for my holy sword\""
   - { label: "Country", value: "[[marskapia]]" }
   - { label: "Capital", value: "Buena Vista" }
   - { label: "Largest City", value: "Douriceia" }
