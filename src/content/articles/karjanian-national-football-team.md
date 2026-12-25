@@ -1,5 +1,6 @@
 ---
 title: "Karjanian national football team"
+sidebarTitle: "Karjanian National Football Team"
 nativeTitle: "Karjanmaan Jalkapallomaajoukkue"
 type: national-team
 nation: karjania
@@ -9,7 +10,7 @@ infobox:
   - { label: "Association", value: "Karjanian Football Association" }
   - { label: "Confederation", value: "Eastern" }
   - { label: "Home Stadium", value: "Punainen Areena, [[pietari]]" }
-  - { label: "Head Coach", value: ":flag[skjarnland]   Vilhelm Appelgren" }
+  - { label: "Head Coach", value: ":flag[marskapia]  Fabianu Andradinu" }
   - { label: "Colours", value: "White, Red" }
   - { label: "Code", value: "KAR" }
   - { section: "First International" }
@@ -37,7 +38,7 @@ The team was founded in 1886, originally made up of only Routan players. Their f
 
 ## Team Image
 
-The team have been nicknamed "The Lions" since 1920, but before that, they were known by a variety of names, such as "The Crowns", "The Blue Wolves" and "The King's men". They play in white shirts, with red shorts and socks. Their away kit has a blue shirt with white shorts and socks. Their equipment and kits have been supplied by the State Owned KRV since 1921. The team, coached by the Skjarnish Vilhelm Appelgren since 1934 play an attacking style of football, and were known for their above average chance conversion during qualifiers for the 1935 AFA world cup. Karjania were eliminated in the group stage by [[varahmehr]] and Vicily in the 1934 World Cup, and later sacked manager Anton Asikainen. They play their home games at the Punainen Areena in Pietari, the largest stadium in Karjania, with almost 50,000 seats. Most of the Karjanian national team play in the [[karjanian-premier-league]].
+The team have been nicknamed "The Lions" since 1920, but before that, they were known by a variety of names, such as "The Crowns", "The Blue Wolves" and "The King's men". They play in white shirts, with red shorts and socks. Their away kit has a blue shirt with white shorts and socks. Their equipment and kits have been supplied by the State Owned KRV since 1921. The team, coached by Marskapian Fabianu Andradinu since 1936 play a conservative style of football. Former coach Appelgren was relieved of his duties following failure to qualify for the 1936 World Cup.. Karjania were eliminated in the group stage by [[varahmehr]] and Vicily in the 1934 World Cup, and later sacked manager Anton Asikainen. They play their home games at the Punainen Areena in Pietari, the largest stadium in Karjania, with almost 50,000 seats. Most of the Karjanian national team play in the [[karjanian-premier-league]].
 
 ## Rivalries
 
@@ -54,7 +55,3 @@ AFA World Cup
 Karjanian Royal Shield
 
 - Champions (1886)
-
-## Records
-
-The most capped player in Karjanian history is Juhani Korpelainen, who played 97 games between 1889 and 1907, including 6 at the 1904 World Cup. Second is Taito Vaastela with 68, and third is Konsta Yrjöla with 54. The top scorer is Tim Pukki with 62 goals in 53 games including Friendlies. Karjanian manager Eesto Vaikonen holds the record for longest managerial career, having coached the team for 209 games between it's foundation in 1886 and 1911.
