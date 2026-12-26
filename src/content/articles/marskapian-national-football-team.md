@@ -1,6 +1,6 @@
 ---
 title: "Marskapian national football team"
-nativeTitle: "Marskapia Naziunelfutbolechip"
+nativeTitle: "Marskapia Naziunalfutbolechip"
 type: national-team
 nation: marskapia
 authors: [marskapia]
@@ -8,7 +8,7 @@ infobox:
   - { image: "https://i.ibb.co/7d2VC21v/AMF.png", caption: "Crest" }
   - label: "Nickname"
     value:
-      - "Il kabalkin"
+      - "Il Kabalkin"
       - "(The Horses)"
   - { label: "Association", value: "Asocacion Marskapiana di Futbol (AMF)" }
   - { label: "Confederation", value: "Western" }
@@ -34,4 +34,4 @@ infobox:
   - { label: "Best Result", value: "Quarter-finals (1908, 1930)" }
 ---
 
-The **Marskapian national football team** (marskapian: *Marskapia Naziunelfutbolechip*) represents [[marskapia]] in international football competitions since 1907.
+The **Marskapian national football team** (marskapian: *Marskapia Naziunalfutbolechip*) represents [[marskapia]] in international football competitions since 1907.
