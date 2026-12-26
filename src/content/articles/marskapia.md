@@ -1,6 +1,6 @@
 ---
 title: "Marskapia"
-nativeTitle: "Repubblika Demokratika di Marskapia"
+nativeTitle: "Demokratikarepubblika di Marskapia"
 romaji: "Democratic Republic of Marskapia"
 type: overview
 nation: marskapia
