@@ -153,9 +153,7 @@ In February 1810, fearing that the dispute would become a pretext for a costly w
 
 Elvesterian informants within the Askurian court delivered updates of the negotiation to Dunmaris, which became anxious that a resolution of the Arvernois-Askurian dispute would strengthen the former to launch a military campaign in the north against the [[holy-evrian-empire]] or repel another Elvesterian continental deployment. In April 1810, Prime Minister [[robert-kensworth]] dispatched a secret dignitary under Minister [[alfred-gilliams]] to Ciudad de Aurora, offering Askurias a line of credit and guarantees of military support in the event of a war with Arverne, including a potential opening of a front in Flandonia should Askurias hold down Arverne long enough for Elvester to remobilise and secure superiority over the Channel. Believing the Askurian army was capable of doing so thanks to the geographical barrier offered by the Ardents, along with extensive fortifications which had historically repelled invasion attempts, Fadrique IX became certain of victory against Arverne. He accepted the terms and on 3 May 1810 expelled Gallois.
 
-An angered Baudelaire correctly suspected that the abrupt end of negotiations was motivated by a backdoor deal with Elvester. After expanding mobilisation on 10 May, on 23 June 1810, Lutèce
-
-handed Ciudad de Aurora Baudelaire's first declaration of war as Emperor.
+An angered Baudelaire correctly suspected that the abrupt end of negotiations was motivated by a backdoor deal with Elvester. After expanding mobilisation on 10 May, on 23 June 1810, Lutèce handed Ciudad de Aurora Baudelaire's first declaration of war as Emperor.
 
 ## War between Arverne and Askurias, 1810-11
 
@@ -163,14 +161,10 @@ handed Ciudad de Aurora Baudelaire's first declaration of war as Emperor.
 
 Baudelaire's primary motivation in entering a war against Askurias was to disarm a hostile power on his western flank and to appease the Arvernois population and political establishment, who demanded war following the expulsion of Gallois and the failure to annul the Lemoine-Toledano Agreement through diplomacy. Additionally, failing to neutralise Askurias risked allowing Elvester a foothold on mainland Evria, which it historically lacked since the Amberdam War.
 
-Baudelaire's most viable route of invasion was through the [[saint-martin-passage|Saint-Martin Passage]] into [[tarraconia]], which hosted the best supply infrastructure of Askuria's poorly-developed border regions. Predictably, the passage would be heavily defended; the 40,000-strong [[ejercito-de-tarraconia|Ejército de Tarraconia]] was one of the largest and best-equipped armies of Askurias, under the leadership of *Capitán General*
-
-[[julen-valdovinos]].
+Baudelaire's most viable route of invasion was through the [[saint-martin-passage|Saint-Martin Passage]] into [[tarraconia]], which hosted the best supply infrastructure of Askuria's poorly-developed border regions. Predictably, the passage would be heavily defended; the 40,000-strong [[ejercito-de-tarraconia|Ejército de Tarraconia]] was one of the largest and best-equipped armies of Askurias, under the leadership of *Capitán General* [[julen-valdovinos]].
 
 ### Invasion of Tarraconia, 1810
 
-After entrusting domestic administration to his new Premier [[franck-gerin-lajoie|Franck Gérin-Lajoie]], Baudelaire arrived in the headquarters of the *Armée des Ardents*, which numbered 50,000 men, in Montceret
+After entrusting domestic administration to his new Premier [[franck-gerin-lajoie|Franck Gérin-Lajoie]], Baudelaire arrived in the headquarters of the *Armée des Ardents*, which numbered 50,000 men, in Montcereton 25 June to personally command it.
 
-on 25 June to personally command it.
-
-WIP
+WIP.
