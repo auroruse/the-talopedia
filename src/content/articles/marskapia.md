@@ -15,7 +15,7 @@ infobox:
       - "\"Fortune smiles upon the brave\""
   - label: "Anthem"
     value:
-      - "*Imnu Naziunel*"
+      - "*Naziunalimnu*"
       - "\"National Anthem\""
   - { label: "Capital", value: "[[molina]]" }
   - { label: "Largest City", value: "Molina" }
@@ -23,7 +23,7 @@ infobox:
   - { label: "Government", value: "Unitary presidential republic" }
   - label: "Legislature"
     value:
-      - "*Asamblea Naziunel*"
+      - "*Nazinualasamblei*"
       - "\"National Assembly\""
   - { section: "Demographics" }
   - { label: "Population", value: "**1936 Census**" }
@@ -93,7 +93,7 @@ The process of the instauration of a National Border Guard is currently being st
 
 ## Government
 
-Marskapia is a unitary, presidential, democratic and multi-party republic according its 1929 Political Constitution. It is divided into 24 *statel* and 1 *distritu centrale*, the states, although having local governors and municipal prefects, do not work as independent entities, their power comes directly from the Central Government, who has the authority to create and dismantle its subidivisions anytime. Legislative branch is composed by the unicamaral National Assembly (*Asamblea Naziunel*), composed by 300 members, 12 representatives (*deputati*) distributed equally between the 25 subdivisions.
+Marskapia is a unitary, presidential, democratic and multi-party republic according its 1929 Political Constitution. It is divided into 24 *statel* and 1 *distritu centrale*, the states, although having local governors and municipal prefects, do not work as independent entities, their power comes directly from the Central Government, who has the authority to create and dismantle its subidivisions anytime. Legislative branch is composed by the unicamaral National Assembly (*Nazinualasamblei*), composed by 300 members, 12 representatives (*deputati*) distributed equally between the 25 subdivisions.
 
 The Judiciary is represented by the Higher Court of Justice (*Tribunala Major de Justicia*), responsible for the interpretation of the Constitution, overseeing government actions, and ensuring constitutional legitimacy overall. The three arms (Executive, Legislative and Judiciary) are independent from each other.
 
