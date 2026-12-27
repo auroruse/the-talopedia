@@ -7,7 +7,7 @@ infobox:
   - { image: "https://i.ibb.co/svvZY334/Palacio-her-ldico-01.png", caption: "The fortress reperesents the state as the \"unbreakable center of decisions\", working as defending and defended force of Roburism and Marskapia." }
   - { label: "Type", value: "Political ideology" }
   - { label: "Founded", value: "1909" }
-  - { label: "Founder", value: "[[Andrei Aurelius]]" }
+  - { label: "Founder", value: "[[andrei-aurelius]]" }
   - { label: "Key Texts", value: "Pertubatnaziun (1909)" }
   - { section: "Politics" }
   - { label: "Political Position", value: "Auth-center" }
