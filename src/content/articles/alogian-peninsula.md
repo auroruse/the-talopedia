@@ -1,7 +1,7 @@
 ---
 title: "Alogian Peninsula"
 nativeTitle: "Peninsul Alogia (marskapian)"
-type: list
+type: continent
 nation: marskapia
 infobox:
   - { image: "https://i.ibb.co/mV7vmWsv/alogia.png", caption: "Map of the Alogian Peninsula" }
