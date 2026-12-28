@@ -11,7 +11,7 @@ infobox:
   - { image: "https://i.ibb.co/gshpkjP/Marskapia-MApa.png", caption: "Location of Marskapia" }
   - label: "Motto"
     value:
-      - "*Fortuna subridi un audacial*"
+      - "*Fortuna subridi pail audacialkin*"
       - "\"Fortune smiles upon the brave\""
   - label: "Anthem"
     value:
