@@ -10,7 +10,7 @@ infobox:
     value:
       - "*Laborantkin dil totlume, unitarane!*"
       - "\"Workers of the entire world, Unite!\""
-  - { label: "Anthem", value: "*Il Internaziunel*" }
+  - { label: "Anthem", value: "*Internaziunala*" }
   - { label: "Headquarters", value: "Kaveli St. N32, [[molina]]" }
   - { label: "Newspaper", value: "*Il Nouera* (The New Era)" }
   - { section: "Leadership" }
