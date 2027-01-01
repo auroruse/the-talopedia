@@ -16,8 +16,9 @@ infobox:
   - label: "Born"
     value:
       - "Archer Sisu Aalto"
-      - ":date[1888-06-09|age]"
+      - "June 9, 1888"
       - "Metro Regima, U.S.E"
+  - { label: "Died", value: "September 4, 1936 (48 years)" }
   - label: "Parents"
     value:
       - "Markku Aalto"
@@ -27,7 +28,7 @@ infobox:
   - { label: "Alma Mater", value: "University of Ganshowe (MA)" }
 ---
 
-**Archer Sisu Maine** (né **Aalto**; June 9, 1888) is an Elysian revolutionary, Gestaltist politician, writer and political theorist. He was the first head of government of the [[elysian-state-of-unity|Unity State]] since its founding in 1922, acting as the State’s Supreme Protector. A former member, and chairman of, the Communist Party of [[elysia]], he led the Revolutionary Guard as an important figure in the [[elysian-civil-war]], later going on to found the ideology of [[gestaltism]], and the world’s first Gestaltist state. His government won the ensuing power struggle, establishing a one-party state under the Gestaltist Party. His writings and ideas, derived from many Leftist schools of thought, gave rise to Gestaltism.
+**Archer Sisu Maine** (né **Aalto**; June 9, 1888 - September 4, 1936) was an Elysian revolutionary, Gestaltist politician, writer and political theorist. He was the first head of government of the [[elysian-state-of-unity|Unity State]] since its founding in 1922, acting as the State’s Supreme Protector. A former member, and chairman of, the Communist Party of [[elysia]], he led the Revolutionary Guard as an important figure in the [[elysian-civil-war]], later going on to found the ideology of [[gestaltism]], and the world’s first Gestaltist state. His government won the ensuing power struggle, establishing a one-party state under the Gestaltist Party. His writings and ideas, derived from many Leftist schools of thought, gave rise to Gestaltism.
 
 Maine’s career in politics began during his time studying history at the University of New Winscor, known today as Foundry. He gained an interest in socialism through personal connections of his on-campus, namely his future wife Emilie Henderson. He soon became a member of, and prominent writer for, the Democratic Socialist Party of Elysia, where he began accruing many followers. However, he was soon kicked out due to his increasingly radicalized view on the position of socialist movements and parties in the world, going on to join the Communist Party of Elysia with his followers, eventually becoming chairman. He and his family fled to [[karjania]] to escape from the national crackdowns on socialists during the Great War, eventually returning after the USE signed the Remington-Wesley treaty with Hollosend. He was one of the many socialist writers imprisoned during the Years of Oppression, and would later lead the ensuing wave of prison riots to establish the Spartacus Division of the Elysian Civil War, becoming a key figure on the side of the Revolutionary Guard.
 
@@ -70,6 +71,14 @@ He quickly assumed a position of political negotiator and figurehead for the sta
 In 1928, Maine spearheaded final negotiations for the re-entrance of Elysia into the wider Elysian doctrine. The organization had previously criticised the Unity State for its dictatorial and authoritarian practices, however after multiple months of tense standoff and legislative changes, the two sides reached a compromise, permitting Elysia’s entrance back into the Doctrine. In 1930, he would also oversee the Unity State's entrance into the Third Internationale, and later assuming its leadership following Rudania's expulsion from the organization in the midst of the MAJESTY Crisis. He would forge relations across the political spectrum as well, establishing fruitful relations with nations such as [[alemannia]] and the [[nichirin|Miyamoto Shogunate]].
 
 In July of 1934, Maine would announce his retirement from the position of Supreme Protector, citing his steadily failing health following a devastating heart attack in 1931. Among his final acts in the position, he would establish deeper diplomatic ties with the nascent Republic of Skjarnland, as well as recognize the independence of the Eirish Republic. He would formally retire on the 22nd of December, 1934, handing over the Protectorship to his administration's Minister of Defense, [[arianne-malloran]].
+
+## Death
+
+Maine had no history of documented long-term disease. Besides the scars he received during his escape from Camp Charlie, he'd not suffered many other injuries either; however, this would all change in June of 1931, during a meeting with Masashi Miyamoto regarding possible evidence regarding the location of MAJESTY's headquarters in Rudania. He would suffer his first heart attack following the end of the meeting, forcing the Politburo to briefly install the Minister of the Interior and Minister of Foreign Affairs in his stead until his medical state stabilized. Maine would return to his position a few weeks later, his heart attack being chalked up to a result of a prolonged lack of sleep.
+
+However, further medical examinations showed signs of a kind of heart disease. Following consultation with members of the Politburo, Maine would eventually retire from politics in 1934, passing the position to the newly elected Supreme Protector, Arianne Malloran.
+
+Maine would only live for one and a half years before ultimately succumbing to his heart disease, following a heart attack on the 4th of September, 1936, at the Mytileneia General Hospital. His autopsy showed his cause of death to have been a serious case of atherosclerosis caused by his heart disease, likely inherited from his mother.
 
 ## Personal Life
 

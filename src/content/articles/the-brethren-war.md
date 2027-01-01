@@ -28,9 +28,17 @@ infobox:
           - ":img[/assets/flags/use.png] United States of Elysia"
   - { section: "Commanders and Leaders" }
   - pair:
-      - items: []
       - items:
+          - ":flag[hollosend] Alexander II"
+          - ":flag[hollosend] Thomas Grenel"
+          - ":flag[hollosend] Douglas Lewisham"
+          - ":flag[hollosend] David Sykes"
+          - ":flag[elvester] Matthew Leaton"
+      - items:
+          - ":img[/assets/flags/use.png] Marilyn F. Rushvelt"
           - ":img[/assets/flags/use.png] Nicholas A. Andersen"
+          - ":img[/assets/flags/use.png] Francis R. Wallace"
+          - ":img[/assets/flags/use.png] Zachariah Davenport"
 ---
 
 **The Brethren War** is the given name for the Elysian theater of the [[great-war|Great War]], fought from September 25th, 1914, to April 21st, 1916, in Eastern Elysia, the Acadian, as well as the Sahara Sea. It was primarily fought between the [[hollosend|Kingdom of Hollosend]], a member of the Winscor Accord, and the [[united|United States of Elysia]], a member of the [[eisenpakt]]. The war came about following decades of tension between Hollosend and Elysia, exploding following Hollosend's entrance into the Great War and the beginning of raids on Eisenpakt convoys. The USE, having been sympathetic to the Eisenpakt cause since the beginning of the war on the continent, officially denounced Hollosend's actions and declared war.
@@ -48,3 +56,7 @@ The name "Brethren War" was first used by then-President Marilyn F. Rushvelt of 
 While the name has been almost unanimously adopted by both sides of the conflict after the fact, the conflict has gone by multiple other names by multiple other sources, including the Elysian Civil War, the Elysian Front, and the First Elysian-Hollosendian War.
 
 ## Background
+
+Tensions between the U.S.E. and Hollosend were as old as the countries themselves. Starting immediately after the end of the Elysian Revolutionary War, a rift soon arose between the Republican influenced elements dominating the highly developed and populated north-eastern part of the former Commonwealth and the predominantly Monarchist but still independence-leaning south-west. Disagreements over the newly independent colonial territory's mode of government threatened to boil over into a fully fledged armed conflict, which was ultimately prevented when the Continental Congress negotiated for the secession of the Monarchist-leaning territories into their own polity. While peace between the two nations would last until the 20th century, a bitter atmosphere permeated the relationship between the two states, with local and global tensions often threatening the delicate balance of peace on the continent.
+
+### Hollosend's entry into the Great War

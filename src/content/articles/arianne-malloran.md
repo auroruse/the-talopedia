@@ -24,6 +24,19 @@ infobox:
       - "Michael Malloran"
       - "Mary Newmaker"
   - { label: "Alma Mater", value: "University of Ganshowe (B.Sc.)" }
+  - { section: "Military Career" }
+  - { label: "Allegiance", value: ":flag[esu] E.S.U" }
+  - { label: "Branch", value: "[[u-s-army|U.S. Army]]" }
+  - { label: "Years of Service", value: "1921 – 1934" }
+  - { label: "Rank", value: ":flag[esu] General of the Army" }
+  - label: "Conflicts"
+    value:
+      - "Elysian Civil War"
+      - "  Battle of the Tango Line"
+      - "  Battle of Nexus"
+      - "[[majesty-crisis]]"
+    depth: 3
+    guides: true
 ---
 
 **Arianne Ellen Malloran** (born March 19th, 1896) is an [[elysian-state-of-unity|Elysian]] politician and military officer who served as a decorated officer during the civil war, the General-of-the-Army and Minister of Defense under Supreme Protector [[archer-maine]], as well as the Unity State's second Supreme Protector.
