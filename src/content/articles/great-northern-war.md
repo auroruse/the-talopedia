@@ -1,7 +1,7 @@
 ---
 title: "Great Northern War"
 nativeTitle:
-  - "Stora Nordiska"
+  - "Stora Nordiska Kriget"
   - "Северная война"
   - "Suuri Pohjan Sota"
 type: event
@@ -82,7 +82,7 @@ infobox:
   - { value: "800,000+ total deaths" }
 ---
 
-The **Great Northern War** (Skjarnish: *Stora Nordiska*; Rudanian: *Северная война*; Routan: *Suuri Pohjan Sota*) was a twelve-year-long major military conflict in Northern [[evria]] that saw the [[rudanian-empire]] succcessfully lead an international coalition to dislodge [[skjarnland]] as the dominant power in the region.
+The **Great Northern War** (Skjarnish: *Stora Nordiska Kriget*; Rudanian: *Северная война*; Routan: *Suuri Pohjan Sota*) was a twelve-year-long major military conflict in Northern [[evria]] that saw the [[rudanian-empire]] succcessfully lead an international coalition to dislodge [[skjarnland]] as the dominant power in the region.
 
 The war, which began in 1751 with a joint Rudanian-[[karjan-confederation|Karjanian]] invasion of the Skjarnish-controlled upper Suebian territories, initially ended in defeat for the anti-Skjarnish coalition. Skjarnland's new ruler, [[gustaf-v|King Gustaf V]], convinced that Rudania and Karjania had lost most of its fighting ability in the campaign and wanting to permanently end the threat posed by Skjarnland's northern neighbours, launched an invasion of Rudania in 1753.
 
